@@ -1,0 +1,18 @@
+// Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+const firebaseConfig = {
+  apiKey: "AIzaSyBX13o2L5CTXFx72Jx77n4U34o2wnbjLME",
+  authDomain: "ordo-mundi.firebaseapp.com",
+  databaseURL: "https://ordo-mundi-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "ordo-mundi",
+  storageBucket: "ordo-mundi.firebasestorage.app",
+  messagingSenderId: "172363834116",
+  appId: "1:172363834116:web:c2511d31d338cd01aa6651"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
