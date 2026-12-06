@@ -108,6 +108,13 @@ header .round{font-weight:600;font-size:14px;opacity:.85}
 .chip[aria-pressed=true]{background:var(--chipOn);border-color:var(--chipOn);color:var(--chipOnInk)}
 .pl{display:flex;align-items:center;gap:10px;margin-bottom:8px}
 .sw{width:30px;height:30px;border-radius:8px;flex:none;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.18)}
+.pl select{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--field);color:inherit;font-size:15px;padding:0 8px;max-width:48%}
+.cpu-tag{display:inline-flex;align-items:center;font:700 11px Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:2px 6px;border-radius:6px;background:var(--line);color:var(--ink);vertical-align:2px;margin-left:6px;white-space:nowrap}
+.think{display:inline-flex;gap:4px;margin-left:6px;vertical-align:middle}.think i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.3;animation:th 1s infinite}.think i:nth-child(2){animation-delay:.15s}.think i:nth-child(3){animation-delay:.3s}
+@keyframes th{50%{opacity:1}}
+#sheet.cpu .opts,#sheet.cpu #mapbox{pointer-events:none}
+.cpu-ic{display:inline-flex;vertical-align:-2px;margin-left:5px;color:var(--muted)}
+.cpusay{margin:10px 0 2px;font-weight:600;color:var(--muted)}
 .pl input{flex:1;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--field);color:inherit;font-size:16px;padding:0 12px}
 .tg{display:flex;align-items:center;gap:10px;min-height:40px;font-size:15px;cursor:pointer}
 .tg input{width:20px;height:20px;accent-color:var(--ctl)}
@@ -469,6 +476,7 @@ const ICON = {
   h_capq:'<path d="M3 21h18M5 21V10.5l4-2.8V21M9 21V4.2l6 3.2V21M15 21v-8.2h4V21"/>',
   h_lang:'<path d="M4 5h16v10.5H9.5L4 19.5z"/><path d="M8 9h8M8 12.2h5"/>',
   h_odd:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><circle cx="16.75" cy="16.75" r="3.4"/>',
+  h_cpu:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2.5v3M15 2.5v3M9 18.5v3M15 18.5v3M2.5 9h3M2.5 15h3M18.5 9h3M18.5 15h3"/>',
   trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4.5a3 3 0 0 0 3.6 4M16 6h3.5a3 3 0 0 1-3.6 4M12 13v4M8.5 20.5h7M10 17h4l.5 3.5h-5z"/>'
 };
 const flg = (c, cls = '') => `<span class="flg ${cls}" style="background-position:${(c.fi % 12) / 11 * 100}% ${Math.floor(c.fi / 12) / 16 * 100}%"></span>`;
@@ -500,7 +508,7 @@ function setPal(k, rerender) {
 const DEF_NAMES = ['Ana', 'Ben', 'Chloé', 'Dev', 'Ella', 'Finn'];
 
 let D = null, MAP = null, BY = {}, CAT = {}, S = null;
-const setup = Object.assign({ n: 3, names: ['', '', '', '', '', ''], hurdles: true, expert: false, capMode: 'choice', amodes: {}, frounds: 0, tChoice: 0, tOpen: 0, htset: 'all', htlist: [], rounds: 10, mode: 'race', cset: 'classic', clist: [], kset: 'edition2026', klist: [], hset: 'same', hlist: [] }, store.get('glob-setup2') || {});
+const setup = Object.assign({ n: 3, names: ['', '', '', '', '', ''], hurdles: true, expert: false, cpu: [], capMode: 'choice', amodes: {}, frounds: 0, tChoice: 0, tOpen: 0, htset: 'all', htlist: [], rounds: 10, mode: 'race', cset: 'classic', clist: [], kset: 'edition2026', klist: [], hset: 'same', hlist: [] }, store.get('glob-setup2') || {});
 if (setup.hurdles === false && setup.mode !== 'free') setup.mode = 'free';
 if (!setup.amodes) setup.amodes = {};
 const hOn = () => setup.mode !== 'free';
@@ -565,7 +573,8 @@ function renderSets() {
   $('#htHint').innerHTML = `<b>${ht.length} ${ht.length === 1 ? 'type' : 'types'}</b>: ${ht.map(k => HT[k].n).join(', ')}. <button class="linkb" data-edit="t">${setup.htset === 'custom' ? 'Edit' : 'Pick your own'}</button>`;
   $('#hChips').innerHTML = HSETS.map(([v, t]) => `<button class="chip" data-hs="${v}" aria-pressed="${v === setup.hset}">${t}${v === 'same' ? '' : v !== 'custom' ? `<small>${countryPool(v).length}</small>` : setup.hset === 'custom' ? `<small>${hpool.length}</small>` : ''}</button>`).join('');
   $('#hHint').innerHTML = `<b>${hpool.length} countries</b> for hurdle questions${setup.hset === 'same' ? ' – the same ones you play with' : ''}. <button class="linkb" data-edit="h">${setup.hset === 'custom' ? 'Edit' : 'Pick your own'}</button>${okH ? '' : ` <span class="warn">Choose at least ${MIN_HURDLE}.</span>`}`;
-  const b = $('#startBtn'); b.disabled = !(okC && play.length && okH); b.textContent = 'Start game';
+  const kinds = Array.from({ length: setup.n }, (_, i) => (setup.cpu || [])[i] || ''), nCpu = kinds.filter(Boolean).length, okP = nCpu < setup.n;
+  const b = $('#startBtn'); b.disabled = !(okC && play.length && okH && okP); b.textContent = 'Start game';
   if (hOn()) {
     const keys = play, base = hpool.length;
     const RULE = {
@@ -580,6 +589,7 @@ function renderSets() {
       + (ht.includes('higher') ? ' Higher or lower always asks about one of your categories.' : '');
   }
   const probs = [];
+  if (!okP) probs.push([1, 'At least one player has to be human']);
   if (!okH) probs.push([2, `Hurdles: choose at least ${MIN_HURDLE} countries for the questions`]);
   if (!okC) probs.push([3, `Choose at least ${MIN_COUNTRIES} countries`]);
   if (okC && !play.length) probs.push([3, 'No category has figures for these countries']);
@@ -590,7 +600,7 @@ function renderSets() {
   const nOpen = htPool().filter(k => !FIXED[k] && (setup.amodes[k] || 'choice') === 'open').length;
   const tinfo = [setup.tChoice ? `${setup.tChoice} s to answer` : '', setup.tOpen && (setup.capMode === 'open' || nOpen) ? `${setup.tOpen} s for expert answers` : ''].filter(Boolean).join(', ');
   const ans = setup.capMode === 'open' ? 'expert answers' : setup.capMode === 'mixed' ? `answers per type (${nOpen} expert)` : 'multiple choice';
-  $('#sum').innerHTML = `<dt>Players</dt><dd>${setup.n}${setup.expert ? ' · six countries on the table' : ''}</dd><dt>Mode</dt><dd>${mode}</dd>`
+  $('#sum').innerHTML = `<dt>Players</dt><dd>${setup.n}${nCpu ? ` (${nCpu} CPU)` : ''}${setup.expert ? ' · six countries on the table' : ''}</dd><dt>Mode</dt><dd>${mode}</dd>`
     + `<dt>Hurdles</dt><dd>${hOn() ? `${htPool().length} ${htPool().length === 1 ? 'type' : 'types'} · ${ans} · ${hpool.length} countries${tinfo ? ' · ⏱ ' + tinfo : ''}` : 'none'}</dd>`
     + `<dt>Countries</dt><dd>${pool.length}</dd><dt>Categories</dt><dd>${play.length}</dd>`;
 }
@@ -680,7 +690,8 @@ function renderSetup() {
   $('#lenChips').innerHTML = setup.mode === 'free'
     ? [[0, 'First to the finish'], [5, '5 rounds'], [10, '10 rounds'], [15, '15 rounds'], [20, '20 rounds']].map(([r, t]) => `<button class="chip" data-fr="${r}" aria-pressed="${r === (setup.frounds || 0)}">${t}</button>`).join('')
     : [[5, '5 rounds'], [10, '10 rounds'], [15, '15 rounds'], [20, '20 rounds']].map(([r, t]) => `<button class="chip" data-r="${r}" aria-pressed="${r === setup.rounds}">${t}</button>`).join('');
-  $('#names').innerHTML = Array.from({ length: setup.n }, (_, i) => `<div class="pl"><span class="sw" style="background:${PC[i].c}" title="${PC[i].n}"></span><input id="pn${i}" value="${esc(setup.names[i] || '')}" placeholder="${PC[i].n} – ${DEF_NAMES[i]}" maxlength="16" aria-label="Name of player ${i + 1}"></div>`).join('');
+  $('#names').innerHTML = Array.from({ length: setup.n }, (_, i) => `<div class="pl"><span class="sw" style="background:${PC[i].c}" title="${PC[i].n}"></span><input id="pn${i}" value="${esc(setup.names[i] || '')}" placeholder="${PC[i].n} – ${DEF_NAMES[i]}" maxlength="16" aria-label="Name of player ${i + 1}"><select id="pc${i}" class="cpusel" aria-label="Player ${i + 1}: human or CPU">${[['', 'Human'], ['easy', 'CPU · easy'], ['medium', 'CPU · medium'], ['hard', 'CPU · hard']].map(([v, t]) => `<option value="${v}"${((setup.cpu || [])[i] || '') === v ? ' selected' : ''}>${t}</option>`).join('')}</select></div>`).join('')
+    + '<p class="hint" style="margin:2px 0 0">Switch any player to a CPU – easy, medium or hard. At least one player has to be human.</p>';
   $('#oExpert').checked = setup.expert;
   renderSets();
   const saved = store.get('glob-game4');
@@ -688,10 +699,12 @@ function renderSetup() {
 }
 function readSetup() {
   for (let i = 0; i < setup.n; i++) { const el = $('#pn' + i); if (el) setup.names[i] = el.value.trim(); }
+  setup.cpu = setup.cpu || [];
+  for (let i = 0; i < setup.n; i++) { const el = $('#pc' + i); if (el) setup.cpu[i] = el.value; }
   setup.hurdles = hOn(); setup.expert = $('#oExpert').checked;
   store.set('glob-setup2', setup);
 }
-$('#setup').addEventListener('change', e => { if (e.target.id === 'oExpert') { readSetup(); renderSets(); } });
+$('#setup').addEventListener('change', e => { if (e.target.id === 'oExpert' || e.target.classList.contains('cpusel')) { readSetup(); renderSets(); } });
 $('#setup').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.n) { readSetup(); setup.n = +b.dataset.n; renderSetup(); }
@@ -717,7 +730,8 @@ $('#setup').addEventListener('click', e => {
 
 /* ---------- game state ---------- */
 function newGame() {
-  const players = Array.from({ length: setup.n }, (_, i) => ({ name: setup.names[i] || DEF_NAMES[i], ci: i, pos: 0, earned: 0, hurdles: 0, exact: 0, cleared: [], moved: 0, laps: 0, finished: false, over: 0 }));
+  stopCpu();
+  const players = Array.from({ length: setup.n }, (_, i) => ({ name: setup.names[i] || DEF_NAMES[i], cpu: (setup.cpu || [])[i] || '', ci: i, pos: 0, earned: 0, hurdles: 0, exact: 0, cleared: [], moved: 0, laps: 0, finished: false, over: 0 }));
   const pool = countryPool(), keys = playableCats(pool, catPool());
   if (pool.length < MIN_COUNTRIES || !keys.length) { goSetup(3); return; }
   const mode = ['collect', 'free'].includes(setup.mode) ? setup.mode : 'race';
@@ -781,6 +795,52 @@ function startRound() {
   save();
 }
 const save = () => store.set('glob-game4', S);
+/* ---------- CPU players ---------- */
+const CPU_SIGMA = { easy: 0.26, medium: 0.13, hard: 0.055 }, CPU_LEVEL = { easy: 'easy', medium: 'medium', hard: 'hard' };
+const isCpu = p => !!(S && S.players[p] && S.players[p].cpu);
+const cpuTag = pl => pl.cpu ? `<span class="cpu-tag">CPU · ${CPU_LEVEL[pl.cpu] || ''}</span>` : '';
+const gauss = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+const PCT = {};
+function pctOf(k, id) {
+  const vals = PCT[k] || (PCT[k] = D.countries.map(c => c.val[k]).filter(v => v != null).sort((a, b) => a - b));
+  const v = BY[id].val[k]; let less = 0, eq = 0;
+  for (const x of vals) { if (x < v) less++; else if (x === v) eq++; else break; }
+  return (less + eq / 2) / vals.length;
+}
+function cpuChoice(p) {
+  // what the CPU "knows": each country's real standing, blurred more on easier levels
+  const sig = CPU_SIGMA[S.players[p].cpu] || 0.13, k = S.cat, n = S.table.length, used = usedBy(p);
+  const belief = S.table.map(t => pctOf(k, t.id) + gauss() * sig);
+  const dist = S.table.map(() => new Array(n).fill(0)), RUNS = 300;
+  for (let r = 0; r < RUNS; r++) {
+    const smp = belief.map(b => b + gauss() * sig);
+    smp.map((v, i) => i).sort((a, b) => smp[b] - smp[a]).forEach((i, pos) => { dist[i][pos]++; });
+  }
+  let best = null;
+  S.table.forEach((t, i) => {
+    if (t.tip) return;
+    for (let r = 1; r <= n; r++) {
+      if (used.includes(r)) continue;
+      let ev = 0; for (let q = 0; q < n; q++) { const d = Math.abs(r - 1 - q); ev += dist[i][q] * (d === 0 ? 3 : d === 1 ? 2 : d === 2 ? 1 : 0); }
+      ev = ev / RUNS + Math.random() * 0.05;
+      if (!best || ev > best.ev) best = { i, r, ev };
+    }
+  });
+  return best;
+}
+let cpuTimer = null, cpuPick = null;
+function maybeCpu() {
+  if (!S || S.phase !== 'tip' || cpuTimer || $('#game').hidden || !$('#ov').hidden) return;
+  const p = cur(); if (!isCpu(p)) return;
+  cpuTimer = setTimeout(() => {
+    if (!S || S.phase !== 'tip' || cur() !== p || !isCpu(p)) { cpuTimer = null; return; }
+    const ch = cpuChoice(p); if (!ch) { cpuTimer = null; return; }
+    cpuPick = ch; S.sel = ch.i; renderGame();
+    cpuTimer = setTimeout(() => { cpuTimer = null; cpuPick = null; if (S && S.phase === 'tip' && cur() === p && isCpu(p)) place(ch.i, ch.r); }, 1000);
+  }, 700);
+}
+const stopCpu = () => { if (cpuTimer) { clearTimeout(cpuTimer); cpuTimer = null; } cpuPick = null; };
+const humanTipped = () => S.hist.some(i => S.table[i].tip && !isCpu(S.table[i].tip.p));
 const usedBy = p => S.table.filter(t => t.tip && t.tip.p === p).map(t => t.tip.n);
 const cur = () => S.order[S.turn];
 function place(i, n) {
@@ -791,8 +851,11 @@ function place(i, n) {
   save(); renderGame();
 }
 function undo() {
-  const i = S.hist.pop(); if (i === undefined) return;
-  S.table[i].tip = null; S.turn--; S.phase = 'tip'; S.sel = null; save(); renderGame();
+  // goes back to the last human tip; CPU tips after it are taken back too (the CPUs tip again)
+  if (cpuTimer) { clearTimeout(cpuTimer); cpuTimer = null; } cpuPick = null;
+  if (!humanTipped()) return;
+  while (S.hist.length) { const i = S.hist.pop(), p = S.table[i].tip.p; S.table[i].tip = null; S.turn--; if (!isCpu(p)) break; }
+  S.phase = 'tip'; S.sel = null; save(); renderGame();
 }
 
 /* ---------- rendering ---------- */
@@ -822,11 +885,17 @@ function renderGame() {
       ${t.tip ? tokHTML(t.tip.p, t.tip.n) : ''}${revealed ? `<div class="rk" title="Real rank">${t.rank}</div>${t.tip ? `<div class="pt p${t.pts}">${t.pts ? '+' + t.pts : '0'}</div>` : ''}` : ''}</div>`;
   }).join('');
   renderCtrl(); renderTrack(); renderScore();
+  maybeCpu();
 }
 function renderCtrl() {
   const el = $('#ctrl'); const n = S.table.length;
   if (S.phase === 'tip') {
     const p = cur(), pl = S.players[p], pc = PC[pl.ci], used = usedBy(p);
+    if (pl.cpu) {
+      el.innerHTML = `<div class="who"><span class="sw" style="background:${pc.c}"></span><div>${esc(pl.name)}${cpuTag(pl)}<small>${cpuPick ? `Tips <b>${cpuPick.r}</b> for ${esc(BY[S.table[cpuPick.i].id].name)}` : 'Thinking<span class="think" aria-hidden="true"><i></i><i></i><i></i></span>'}</small></div></div>
+        <button class="btn ghost" id="bUndo" ${humanTipped() ? '' : 'disabled'}>Undo</button>`;
+      return;
+    }
     const extra = S.table.length > S.players.length ? ` · ${S.table.length - S.players.length} ${S.table.length - S.players.length === 1 ? 'country stays' : 'countries stay'} without a tip` : '';
     el.innerHTML = `<div class="who"><span class="sw" style="background:${pc.c}"></span><div>${esc(pl.name)}, your tip<small>${S.sel === null ? 'Pick a country, then its rank' : 'Now pick a rank for ' + esc(BY[S.table[S.sel].id].name)} · 1 = highest${extra}</small></div></div>
       <div class="rack">${Array.from({ length: n }, (_, k) => `<button data-num="${k + 1}" style="background:${pc.c};color:${pc.t}" ${used.includes(k + 1) ? 'disabled' : ''} aria-label="Rank ${k + 1}">${k + 1}</button>`).join('')}</div>
@@ -868,13 +937,13 @@ function renderTrack() {
 function renderScore() {
   const tipping = S.phase === 'tip' ? cur() : -1;
   const col = S.mode === 'collect';
-  $('#score').innerHTML = `<h3>${col ? 'Points' : 'Players'}</h3>` + S.players.map((pl, p) => `<div class="srow ${p === tipping ? 'now' : ''}"><span class="sw" style="background:${PC[pl.ci].c}"></span><span class="nm">${esc(pl.name)}${p === S.start ? ' ⚑' : ''}${pl.finished ? ' 🏁' : ''}</span><span class="hu">${S.mode === 'free' ? `${pl.exact} exact ${pl.exact === 1 ? 'tip' : 'tips'}` : col ? `${pl.hurdles} ${pl.hurdles === 1 ? 'hurdle' : 'hurdles'}${pl.laps ? ' · lap ' + (pl.laps + 1) : ''}` : `${pl.hurdles} ${pl.hurdles === 1 ? 'hurdle' : 'hurdles'}`}</span><span class="pos">${scoreOf(pl)}</span></div>`).join('')
+  $('#score').innerHTML = `<h3>${col ? 'Points' : 'Players'}</h3>` + S.players.map((pl, p) => `<div class="srow ${p === tipping ? 'now' : ''}"><span class="sw" style="background:${PC[pl.ci].c}"></span><span class="nm">${esc(pl.name)}${pl.cpu ? `<span class="cpu-ic" title="CPU · ${CPU_LEVEL[pl.cpu]}" aria-label="CPU">${ic('h_cpu', 14, 2)}</span>` : ''}${p === S.start ? ' ⚑' : ''}${pl.finished ? ' 🏁' : ''}</span><span class="hu">${S.mode === 'free' ? `${pl.exact} exact ${pl.exact === 1 ? 'tip' : 'tips'}` : col ? `${pl.hurdles} ${pl.hurdles === 1 ? 'hurdle' : 'hurdles'}${pl.laps ? ' · lap ' + (pl.laps + 1) : ''}` : `${pl.hurdles} ${pl.hurdles === 1 ? 'hurdle' : 'hurdles'}`}</span><span class="pos">${scoreOf(pl)}</span></div>`).join('')
     + `<p class="legend" style="margin-top:6px">${col ? '⚑ start player · points = spaces moved + 3 per hurdle' : '⚑ start player · number = track space, 30 = finish'}</p>`;
 }
 
 /* ---------- interactions ---------- */
 $('#cards').addEventListener('click', e => {
-  const cc = e.target.closest('.cc'); if (!cc || S.phase !== 'tip') return;
+  const cc = e.target.closest('.cc'); if (!cc || S.phase !== 'tip' || isCpu(cur())) return;
   const i = +cc.dataset.i; if (S.table[i].tip) return;
   S.sel = S.sel === i ? null : i; renderGame();
 });
@@ -943,8 +1012,8 @@ function nextRound() {
 }
 
 /* ---------- hurdles ---------- */
-function openSheet(html, wide) { $('#sheet').style.maxWidth = wide ? '1240px' : ''; $('#sheet').innerHTML = html; $('#ov').hidden = false; const f = $('#sheet').querySelector('button,input'); if (f) f.focus(); }
-function closeSheet() { $('#ov').hidden = true; $('#sheet').innerHTML = ''; }
+function openSheet(html, wide) { $('#sheet').classList.remove('cpu'); $('#sheet').style.maxWidth = wide ? '1240px' : ''; $('#sheet').innerHTML = html; $('#ov').hidden = false; const f = $('#sheet').querySelector('button,input'); if (f) f.focus(); }
+function closeSheet() { $('#ov').hidden = true; $('#sheet').innerHTML = ''; if (S && !$('#game').hidden) maybeCpu(); }
 const HT = {
   map: { n: 'Find on the map', g: 'map', i: 'pin', d: 'Find the country on the world map.' },
   spot: { n: 'Spot the country', g: 'map', i: 'h_spot', d: 'A country lights up on the map – name it.' },
@@ -1141,10 +1210,15 @@ function hurdle(p, kind) {
     if (!id) { kind = 'cap'; id = drawHurdle(); }
     const c = BY[id], pl = S.players[p], pc = PC[pl.ci], T = HT[kind];
     const am = S.opts.capMode === 'mixed' ? ((S.opts.amodes || {})[kind] || 'choice') : (S.opts.capMode || 'choice');
-    const open = am === 'open' && !FIXED[kind];
-    const secs = (open ? S.opts.tOpen : S.opts.tChoice) || 0;
+    const bot = pl.cpu;
+    const open = !bot && am === 'open' && !FIXED[kind];
+    const secs = bot ? 0 : (open ? S.opts.tOpen : S.opts.tChoice) || 0;
+    const CH = { easy: 0.45, medium: 0.7, hard: 0.88 }, MOD = { shape: -0.1, odd: -0.1, currency: -0.1, flagname: -0.05, language: -0.05, capcountry: -0.05, spot: -0.05, neighbour: -0.05, higher: 0.05 };
+    const willOk = !!bot && Math.random() < (CH[bot] || 0.7) + (MOD[kind] || 0);
+    const whose = bot ? `${esc(pl.name)}'s pawn` : 'your pawn';
+    const thinking = bot ? `<p class="cpusay" id="cpusay">${esc(pl.name)} is thinking<span class="think" aria-hidden="true"><i></i><i></i><i></i></span></p>` : '';
     const Q = QB[kind] ? QB[kind](c, open) : null;
-    const head = `<div class="hz" data-kind="${kind}" data-q="${id}"${Q && Q.data ? Q.data : ''}><span class="badge" style="background:var(--${T.g});color:var(--${T.g}Ink)">${ic(T.i, 18, 2.2)} ${T.n}</span><span style="display:inline-flex;align-items:center;gap:8px;font-weight:700"><span class="sw" style="width:22px;height:22px;background:${pc.c}"></span>${esc(pl.name)}</span></div>`;
+    const head = `<div class="hz" data-kind="${kind}" data-q="${id}"${Q && Q.data ? Q.data : ''}><span class="badge" style="background:var(--${T.g});color:var(--${T.g}Ink)">${ic(T.i, 18, 2.2)} ${T.n}</span><span style="display:inline-flex;align-items:center;gap:8px;font-weight:700"><span class="sw" style="width:22px;height:22px;background:${pc.c}"></span>${esc(pl.name)}${cpuTag(pl)}</span></div>`;
     const tail = `<div class="res" id="hres" aria-live="polite"></div><button class="btn" id="hgo" hidden>Continue</button>`;
     let done = false, timer = null, onTimeUp = null;
     const stopT = () => { if (timer) { clearInterval(timer); timer = null; } const tb = $('#tbar'); if (tb) tb.classList.add('stop'); };
@@ -1162,24 +1236,38 @@ function hurdle(p, kind) {
     };
     const finish = (ok, det, late) => {
       if (done) return; done = true; stopT();
-      $('#hres').innerHTML = (ok ? (S.mode === 'collect' ? '✓ Correct – the hurdle is yours: +3 points.' : '✓ Correct – hurdle cleared.') : late ? "⏱ Time's up – your pawn stops here." : '✗ Not quite – your pawn stops here.') + (det ? ` <span class="det">${det}</span>` : '');
+      $('#hres').innerHTML = (ok ? (S.mode === 'collect' ? (bot ? `✓ Correct – the hurdle goes to ${esc(pl.name)}: +3 points.` : '✓ Correct – the hurdle is yours: +3 points.') : '✓ Correct – hurdle cleared.') : late ? `⏱ Time's up – ${whose} stops here.` : `✗ Not quite – ${whose} stops here.`) + (det ? ` <span class="det">${det}</span>` : '');
       $('#hres').style.color = ok ? '#2f9e63' : '#e0533f';
-      $('#hgo').hidden = false; $('#hgo').focus();
-      $('#hgo').onclick = () => { closeSheet(); resolve(ok); };
+      const go = $('#hgo'); go.hidden = false; go.focus();
+      go.onclick = () => { closeSheet(); resolve(ok); };
+      if (bot) setTimeout(() => { if (go.isConnected && !go.hidden) go.click(); }, 2200);
     };
     if (kind === 'map') {
       openSheet(`${head}<div class="hz"><div class="find">${flg(c)}Find ${esc(c.name)}</div><span style="color:var(--muted);font-size:14px">Click the country · scroll or use + / − to zoom, drag to pan</span></div>
-        <div class="mapbox" id="mapbox">${mapSVG()}${ZOOMBTNS}</div>${tail}`, true);
-      initMap(target => {
+        ${thinking}<div class="mapbox" id="mapbox">${mapSVG()}${ZOOMBTNS}</div>${tail}`, true);
+      const pickMap = target => {
         if (done || !target) return;
         const ok = target === id;
         document.querySelectorAll(`#mapbox [data-i="${id}"]`).forEach(el => el.classList.add('ok'));
         if (!ok) { document.querySelectorAll(`#mapbox [data-i="${target}"]`).forEach(el => el.classList.add('bad')); $('#zr').click(); }
         const picked = !ok && ((BY[target] && BY[target].name) || (MAP.countries.find(x => x.i === target) || {}).n);
-        finish(ok, ok ? '' : `${esc(c.name)} is shown in green${picked ? ' – you picked ' + esc(picked) : ''}.`);
-      });
+        finish(ok, ok ? '' : `${esc(c.name)} is shown in green${picked ? ` – ${bot ? esc(pl.name) + ' picked' : 'you picked'} ` + esc(picked) : ''}.`);
+      };
+      const mapApi = initMap(t => { if (!bot) pickMap(t); });
+      if (bot) {
+        $('#sheet').classList.add('cpu');
+        const near = (c.nb || []).filter(i => BY[i]), region = D.countries.filter(x => x.region === c.region && x.iso3 !== id).map(x => x.iso3);
+        const wrong = (near.length ? near : region)[Math.floor(Math.random() * (near.length ? near : region).length)] || 'ISL';
+        setTimeout(() => { const t = willOk ? id : wrong; $('#cpusay').innerHTML = `${esc(pl.name)} taps <b>${esc((BY[t] || {}).name || t)}</b>`; mapApi.focus(t); pickMap(t); }, 1400);
+      }
       onTimeUp = () => { document.querySelectorAll(`#mapbox [data-i="${id}"]`).forEach(el => el.classList.add('ok')); $('#zr').click(); finish(false, `${esc(c.name)} is shown in green.`, true); };
+      if (bot) return;
       startT();
+      return;
+    }
+    if (kind === 'pincap' && bot) {
+      openSheet(`${head}<div class="hz"><div class="find">${flg(c)}<span>Where is ${esc(c.capital)}?</span></div></div>${thinking}${tail}`);
+      setTimeout(() => finish(willOk, `${esc(c.capital)} is the capital of ${nm(c)}.`), 1400);
       return;
     }
     if (kind === 'pincap') {
@@ -1205,7 +1293,7 @@ function hurdle(p, kind) {
     }
     openSheet(`${head}${Q.ask}${open
       ? `<div class="reveal" id="rv"><p class="say">${esc(pl.name)}, ${Q.say} – then reveal.</p><button class="btn" id="hrev">${Q.rb}</button></div>`
-      : `<div class="opts ${Q.lay || ''}">${Q.choices.map(o => `<button data-c="${esc(o.k)}"${o.a ? ` aria-label="${esc(o.a)}"` : ''}>${o.h}</button>`).join('')}</div>`}${tail}`, Q.wide);
+      : `${thinking}<div class="opts ${Q.lay || ''}">${Q.choices.map(o => `<button data-c="${esc(o.k)}"${o.a ? ` aria-label="${esc(o.a)}"` : ''}>${o.h}</button>`).join('')}</div>`}${tail}`, Q.wide);
     if (Q.init) Q.init();
     const lockChoices = () => {
       document.querySelectorAll('#sheet .opts button').forEach(x => { if (Q.ans.includes(x.dataset.c)) x.classList.add('ok'); x.disabled = true; });
@@ -1233,6 +1321,17 @@ function hurdle(p, kind) {
         lockChoices();
         finish(ok, ok ? '' : Q.note);
       };
+      if (bot) {
+        $('#sheet').classList.add('cpu');
+        setTimeout(() => {
+          const bs = [...document.querySelectorAll('#sheet .opts button')];
+          const good = bs.filter(x => Q.ans.includes(x.dataset.c)), bad = bs.filter(x => !Q.ans.includes(x.dataset.c));
+          const b = willOk || !bad.length ? good[0] : bad[Math.floor(Math.random() * bad.length)];
+          if (!b) return;
+          $('#cpusay').innerHTML = `${esc(pl.name)} picks <b>${esc(b.getAttribute('aria-label') || b.textContent.trim())}</b>`;
+          b.click();
+        }, 1500);
+      }
     }
   });
 }
@@ -1313,7 +1412,7 @@ function showEnd() {
   $('#again').onclick = () => newGame();
   $('#toSetup').onclick = () => { store.del('glob-game4'); goSetup(1); };
 }
-function goSetup(step) { $('#game').hidden = true; $('#end').hidden = true; $('#setup').hidden = false; $('#bNew').hidden = true; $('#roundLbl').textContent = ''; step ? showStep(step) : showIntro(); }
+function goSetup(step) { stopCpu(); $('#game').hidden = true; $('#end').hidden = true; $('#setup').hidden = false; $('#bNew').hidden = true; $('#roundLbl').textContent = ''; step ? showStep(step) : showIntro(); }
 
 /* ---------- header dialogs ---------- */
 $('#bNew').onclick = () => openSheet(`<h2>Start a new game?</h2><p>The current game will be lost.</p><div style="display:flex;gap:10px;margin-top:16px"><button class="btn" id="yNew">New game</button><button class="btn ghost" id="nNew">Keep playing</button></div>`);
@@ -1330,6 +1429,8 @@ $('#bStyle').onclick = () => {
 };
 $('#bRules').onclick = () => openSheet(`<button class="btn ghost x">Close</button><h2>How to play</h2><div class="rules-t">
   <p>On the start screen, choose which <b>countries</b> and <b>categories</b> to play with – all of them, a preset or your own list.</p>
+  <h3>CPU players</h3>
+  <p>On the Game mode step, any player can be switched to a CPU – easy, medium or hard. CPUs place their tip and answer their hurdles by themselves (always as multiple choice, with no time limit); you see what they picked. At least one player has to be human, who taps Reveal, Move pawns and Next round. Undo goes back to the last human tip.</p>
   <h3>Three ways to play</h3>
   <p><b>Race to the finish:</b> every player has to clear each hurdle themselves. The first pawn to reach space 30 wins – there is no round limit. If several get there in the same round, the one with the most points left over wins.</p>
   <p><b>Hurdle hunt:</b> a hurdle cleared by one player is gone for everyone and worth 3 points to that player. Pawns run round the board: after 30 they carry on at Start. When every hurdle has been taken, a fresh set appears. After the chosen number of rounds, the most points win (spaces moved + 3 per hurdle).</p>
