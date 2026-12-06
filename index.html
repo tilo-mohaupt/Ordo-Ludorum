@@ -114,6 +114,19 @@ header .round{font-weight:600;font-size:14px;opacity:.85}
 @keyframes th{50%{opacity:1}}
 #sheet.cpu .opts,#sheet.cpu #mapbox{pointer-events:none}
 .cpu-ic{display:inline-flex;vertical-align:-2px;margin-left:5px;color:var(--muted)}
+.introbtns{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.olbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px;border-radius:var(--rb);background:var(--now);margin-bottom:14px}
+.olbar .code{font:800 26px/1 Inter,system-ui,sans-serif;letter-spacing:.14em}
+.olbar .grow{flex:1;min-width:180px;font-size:14px;color:var(--muted)}
+.olgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:12px}
+.olgrid section{border:1.5px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:10px}
+.olgrid h3{font-size:22px}
+.olgrid input{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--field);color:inherit;font-size:16px;padding:0 12px}
+#olCode{font:800 22px Inter,system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;width:8.5ch}
+.pl.remote input{opacity:.85}
+.olwait{max-width:640px;margin:0 auto}.olwait h2{font-size:clamp(30px,4.4vw,44px)}
+.spec{display:flex;align-items:center;gap:6px;font-size:17px;margin:16px 0 6px}
+textarea#fbcfg{width:100%;min-height:130px;border-radius:10px;border:1.5px solid var(--line);background:var(--field);color:inherit;font:13px ui-monospace,Menlo,monospace;padding:10px;margin-top:8px}
 .cpusay{margin:10px 0 2px;font-weight:600;color:var(--muted)}
 .pl input{flex:1;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--field);color:inherit;font-size:16px;padding:0 12px}
 .tg{display:flex;align-items:center;gap:10px;min-height:40px;font-size:15px;cursor:pointer}
@@ -134,11 +147,12 @@ header .round{font-weight:600;font-size:14px;opacity:.85}
       <h2>Rank the world, one round at a time</h2>
       <p class="lead">A country row, a category, a guess: which of these has the most tourists, the highest mountain, the warmest weather? The closer you tip, the further you move – and hurdles on the track test your knowledge of maps, flags, capitals and more. All figures from 2024–2025.</p>
       <ul class="facts" id="facts"><li><b>197</b>countries</li><li><b>35</b>categories</li><li><b>10</b>hurdle types</li><li><b>2–6</b>players</li></ul>
-      <button class="btn big" id="newBtn">Start new game</button>
+      <div class="introbtns"><button class="btn big" id="newBtn">Start new game</button><button class="btn ghost big" id="olBtn">Play online</button></div>
       <div class="resume" id="resume"></div>
     </div>
     <div class="fan" id="fan" aria-hidden="true"></div>
   </div>
+  <div id="olWait" hidden></div>
   <div id="wiz" hidden>
     <nav class="steps" aria-label="Game setup">
       <button data-step="1"><span class="n">1</span><span class="t">Game mode</span></button>
@@ -149,7 +163,8 @@ header .round{font-weight:600;font-size:14px;opacity:.85}
       <h2 tabindex="-1">Game mode</h2>
       <p class="sub">Who's playing, and how do you win?</p>
       <div class="panel">
-        <section><p class="lbl">Players</p>
+        <div id="olLobby" hidden></div>
+        <section><p class="lbl" id="plLbl">Players</p>
         <div class="chips" id="nChips"></div>
         <div id="names"></div></section>
         <section><p class="lbl">How to win</p>
@@ -573,7 +588,7 @@ function renderSets() {
   $('#htHint').innerHTML = `<b>${ht.length} ${ht.length === 1 ? 'type' : 'types'}</b>: ${ht.map(k => HT[k].n).join(', ')}. <button class="linkb" data-edit="t">${setup.htset === 'custom' ? 'Edit' : 'Pick your own'}</button>`;
   $('#hChips').innerHTML = HSETS.map(([v, t]) => `<button class="chip" data-hs="${v}" aria-pressed="${v === setup.hset}">${t}${v === 'same' ? '' : v !== 'custom' ? `<small>${countryPool(v).length}</small>` : setup.hset === 'custom' ? `<small>${hpool.length}</small>` : ''}</button>`).join('');
   $('#hHint').innerHTML = `<b>${hpool.length} countries</b> for hurdle questions${setup.hset === 'same' ? ' – the same ones you play with' : ''}. <button class="linkb" data-edit="h">${setup.hset === 'custom' ? 'Edit' : 'Pick your own'}</button>${okH ? '' : ` <span class="warn">Choose at least ${MIN_HURDLE}.</span>`}`;
-  const kinds = Array.from({ length: setup.n }, (_, i) => (setup.cpu || [])[i] || ''), nCpu = kinds.filter(Boolean).length, okP = nCpu < setup.n;
+  const kinds = Array.from({ length: setup.n }, (_, i) => ONLINE ? '' : (setup.cpu || [])[i] || ''), nCpu = kinds.filter(Boolean).length, okP = ONLINE ? setup.n >= 2 : nCpu < setup.n;
   const b = $('#startBtn'); b.disabled = !(okC && play.length && okH && okP); b.textContent = 'Start game';
   if (hOn()) {
     const keys = play, base = hpool.length;
@@ -589,7 +604,7 @@ function renderSets() {
       + (ht.includes('higher') ? ' Higher or lower always asks about one of your categories.' : '');
   }
   const probs = [];
-  if (!okP) probs.push([1, 'At least one player has to be human']);
+  if (!okP) probs.push([1, ONLINE ? 'Waiting for at least one more player' : 'At least one player has to be human']);
   if (!okH) probs.push([2, `Hurdles: choose at least ${MIN_HURDLE} countries for the questions`]);
   if (!okC) probs.push([3, `Choose at least ${MIN_COUNTRIES} countries`]);
   if (okC && !play.length) probs.push([3, 'No category has figures for these countries']);
@@ -600,7 +615,7 @@ function renderSets() {
   const nOpen = htPool().filter(k => !FIXED[k] && (setup.amodes[k] || 'choice') === 'open').length;
   const tinfo = [setup.tChoice ? `${setup.tChoice} s to answer` : '', setup.tOpen && (setup.capMode === 'open' || nOpen) ? `${setup.tOpen} s for expert answers` : ''].filter(Boolean).join(', ');
   const ans = setup.capMode === 'open' ? 'expert answers' : setup.capMode === 'mixed' ? `answers per type (${nOpen} expert)` : 'multiple choice';
-  $('#sum').innerHTML = `<dt>Players</dt><dd>${setup.n}${nCpu ? ` (${nCpu} CPU)` : ''}${setup.expert ? ' · six countries on the table' : ''}</dd><dt>Mode</dt><dd>${mode}</dd>`
+  $('#sum').innerHTML = `<dt>Players</dt><dd>${setup.n}${nCpu ? ` (${nCpu} CPU)` : ''}${ONLINE ? ` (online, room ${esc(ONLINE.code)})` : ''}${setup.expert ? ' · six countries on the table' : ''}</dd><dt>Mode</dt><dd>${mode}</dd>`
     + `<dt>Hurdles</dt><dd>${hOn() ? `${htPool().length} ${htPool().length === 1 ? 'type' : 'types'} · ${ans} · ${hpool.length} countries${tinfo ? ' · ⏱ ' + tinfo : ''}` : 'none'}</dd>`
     + `<dt>Countries</dt><dd>${pool.length}</dd><dt>Categories</dt><dd>${play.length}</dd>`;
 }
@@ -661,10 +676,10 @@ function cardHTML(c, extra = '') {
   return `<div class="cc ${extra}" data-id="${esc(c.iso3)}"><div class="cin"><div class="face fr">${flg(c)}<b>${esc(c.name)}</b></div><div class="face bk"></div></div></div>`;
 }
 let wstep = 1;
-function showIntro() { readSetup(); $('#intro').hidden = false; $('#wiz').hidden = true; renderSetup(); window.scrollTo(0, 0); }
+function showIntro() { readSetup(); $('#olWait').hidden = true; $('#intro').hidden = false; $('#wiz').hidden = true; renderSetup(); window.scrollTo(0, 0); }
 function showStep(n) {
   readSetup(); wstep = n;
-  $('#intro').hidden = true; $('#wiz').hidden = false;
+  $('#intro').hidden = true; $('#olWait').hidden = true; $('#wiz').hidden = false;
   document.querySelectorAll('.wstep').forEach(el => { el.hidden = +el.dataset.s !== n; });
   document.querySelectorAll('.steps button').forEach(el => { const k = +el.dataset.step; el.classList.toggle('na', k === 2 && !hOn()); el.querySelector('.t') && k === 2 && (el.querySelector('.t').textContent = hOn() ? 'Hurdles' : 'Hurdles · off'); if (k === n) el.setAttribute('aria-current', 'step'); else el.removeAttribute('aria-current'); if (k <= n) el.classList.add('seen'); });
   $('#wBack').textContent = n === 1 ? 'Start screen' : 'Back';
@@ -673,7 +688,14 @@ function showStep(n) {
   const h = document.querySelector(`.wstep[data-s="${n}"] h2`); if (h) h.focus({ preventScroll: true });
 }
 function renderSetup() {
-  $('#nChips').innerHTML = [2, 3, 4, 5, 6].map(n => `<button class="chip" data-n="${n}" aria-pressed="${n === setup.n}">${n}</button>`).join('');
+  const olh = !!(ONLINE && ONLINE.host), rem = remoteSeats();
+  if (olh) { setup.ln = Math.max(1, Math.min(setup.ln || 1, 6 - rem.length)); setup.n = setup.ln + rem.length; }
+  $('#olLobby').hidden = !olh;
+  if (olh) $('#olLobby').innerHTML = `<div class="olbar"><span>Room code</span><span class="code">${esc(ONLINE.code)}</span><span class="grow">Friends open this page, tap <b>Play online → Join</b> and enter the code. They appear below as they join.</span><button class="btn ghost" id="olEnd">End online game</button></div>`;
+  $('#plLbl').textContent = olh ? 'Players on this device' : 'Players';
+  $('#nChips').innerHTML = olh
+    ? Array.from({ length: Math.max(1, Math.min(5, 6 - rem.length)) }, (_, k) => k + 1).map(n => `<button class="chip" data-ln="${n}" aria-pressed="${n === setup.ln}">${n}</button>`).join('')
+    : [2, 3, 4, 5, 6].map(n => `<button class="chip" data-n="${n}" aria-pressed="${n === setup.n}">${n}</button>`).join('');
   $('#mChips').innerHTML = [['race', 'Race to the finish'], ['collect', 'Hurdle hunt'], ['free', 'No hurdles']].map(([m, t]) => `<button class="chip" data-m="${m}" aria-pressed="${m === setup.mode}">${t}</button>`).join('');
   $('#mHint').innerHTML = setup.mode === 'free'
     ? 'No quiz questions on the track – only the tips move the pawns. Play until someone reaches the finish, or set a round limit: then the pawn furthest ahead wins (reaching the finish still ends the game early).'
@@ -690,17 +712,24 @@ function renderSetup() {
   $('#lenChips').innerHTML = setup.mode === 'free'
     ? [[0, 'First to the finish'], [5, '5 rounds'], [10, '10 rounds'], [15, '15 rounds'], [20, '20 rounds']].map(([r, t]) => `<button class="chip" data-fr="${r}" aria-pressed="${r === (setup.frounds || 0)}">${t}</button>`).join('')
     : [[5, '5 rounds'], [10, '10 rounds'], [15, '15 rounds'], [20, '20 rounds']].map(([r, t]) => `<button class="chip" data-r="${r}" aria-pressed="${r === setup.rounds}">${t}</button>`).join('');
-  $('#names').innerHTML = Array.from({ length: setup.n }, (_, i) => `<div class="pl"><span class="sw" style="background:${PC[i].c}" title="${PC[i].n}"></span><input id="pn${i}" value="${esc(setup.names[i] || '')}" placeholder="${PC[i].n} – ${DEF_NAMES[i]}" maxlength="16" aria-label="Name of player ${i + 1}"><select id="pc${i}" class="cpusel" aria-label="Player ${i + 1}: human or CPU">${[['', 'Human'], ['easy', 'CPU · easy'], ['medium', 'CPU · medium'], ['hard', 'CPU · hard']].map(([v, t]) => `<option value="${v}"${((setup.cpu || [])[i] || '') === v ? ' selected' : ''}>${t}</option>`).join('')}</select></div>`).join('')
+  $('#names').innerHTML = olh
+    ? Array.from({ length: setup.ln }, (_, i) => `<div class="pl"><span class="sw" style="background:${PC[i].c}" title="${PC[i].n}"></span><input id="pn${i}" value="${esc(setup.names[i] || '')}" placeholder="${PC[i].n} – ${DEF_NAMES[i]}" maxlength="16" aria-label="Name of player ${i + 1}"></div>`).join('')
+      + rem.map((r, j) => `<div class="pl remote"><span class="sw" style="background:${PC[setup.ln + j].c}"></span><input value="${esc(r.name)}" disabled aria-label="Online player ${j + 1}"><span class="cpu-tag">online</span></div>`).join('')
+      + `<p class="hint" style="margin:2px 0 0">${rem.length ? 'Online players play on their own devices.' : 'Waiting for friends to join…'} No CPU players in online games.</p>`
+    : Array.from({ length: setup.n }, (_, i) => `<div class="pl"><span class="sw" style="background:${PC[i].c}" title="${PC[i].n}"></span><input id="pn${i}" value="${esc(setup.names[i] || '')}" placeholder="${PC[i].n} – ${DEF_NAMES[i]}" maxlength="16" aria-label="Name of player ${i + 1}"><select id="pc${i}" class="cpusel" aria-label="Player ${i + 1}: human or CPU">${[['', 'Human'], ['easy', 'CPU · easy'], ['medium', 'CPU · medium'], ['hard', 'CPU · hard']].map(([v, t]) => `<option value="${v}"${((setup.cpu || [])[i] || '') === v ? ' selected' : ''}>${t}</option>`).join('')}</select></div>`).join('')
     + '<p class="hint" style="margin:2px 0 0">Switch any player to a CPU – easy, medium or hard. At least one player has to be human.</p>';
   $('#oExpert').checked = setup.expert;
   renderSets();
-  const saved = store.get('glob-game4');
-  $('#resume').innerHTML = saved && saved.phase !== 'end' ? `<button class="btn ghost" id="resumeBtn" style="width:100%">Resume the game in progress (round ${saved.round}${saved.rounds ? ' of ' + saved.rounds : ', race to the finish'})</button>` : '';
+  if (olh) olLobbyPush();
+  const saved = store.get('glob-game4'), olSaved = store.get('glob-online');
+  if (olSaved && !ONLINE) { $('#resume').innerHTML = `<button class="btn ghost" id="olRejoin" style="width:100%">Rejoin online game ${esc(olSaved.code)}</button>`; return; }
+  $('#resume').innerHTML = saved && saved.phase !== 'end' && !saved.room ? `<button class="btn ghost" id="resumeBtn" style="width:100%">Resume the game in progress (round ${saved.round}${saved.rounds ? ' of ' + saved.rounds : ', race to the finish'})</button>` : '';
 }
 function readSetup() {
   for (let i = 0; i < setup.n; i++) { const el = $('#pn' + i); if (el) setup.names[i] = el.value.trim(); }
   setup.cpu = setup.cpu || [];
   for (let i = 0; i < setup.n; i++) { const el = $('#pc' + i); if (el) setup.cpu[i] = el.value; }
+  if (ONLINE && ONLINE.host) setup.n = (setup.ln || 1) + remoteSeats().length;
   setup.hurdles = hOn(); setup.expert = $('#oExpert').checked;
   store.set('glob-setup2', setup);
 }
@@ -708,6 +737,11 @@ $('#setup').addEventListener('change', e => { if (e.target.id === 'oExpert' || e
 $('#setup').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.n) { readSetup(); setup.n = +b.dataset.n; renderSetup(); }
+  else if (b.dataset.ln) { readSetup(); setup.ln = +b.dataset.ln; store.set('glob-setup2', setup); renderSetup(); }
+  else if (b.id === 'olBtn') { openOnline(); }
+  else if (b.id === 'olEnd') { endOnline(); }
+  else if (b.id === 'olRejoin') { rejoinOnline(); }
+  else if (b.id === 'olLeave2') { leaveOnline(); }
   else if (b.dataset.r) { readSetup(); setup.rounds = +b.dataset.r; renderSetup(); }
   else if (b.dataset.fr !== undefined) { readSetup(); setup.frounds = +b.dataset.fr; store.set('glob-setup2', setup); renderSetup(); }
   else if (b.dataset.tc !== undefined) { setup.tChoice = +b.dataset.tc; store.set('glob-setup2', setup); renderSets(); }
@@ -731,7 +765,11 @@ $('#setup').addEventListener('click', e => {
 /* ---------- game state ---------- */
 function newGame() {
   stopCpu();
-  const players = Array.from({ length: setup.n }, (_, i) => ({ name: setup.names[i] || DEF_NAMES[i], cpu: (setup.cpu || [])[i] || '', ci: i, pos: 0, earned: 0, hurdles: 0, exact: 0, cleared: [], moved: 0, laps: 0, finished: false, over: 0 }));
+  const rem = remoteSeats(), olh = !!(ONLINE && ONLINE.host);
+  if (olh) setup.n = (setup.ln || 1) + rem.length;
+  const nameOf = i => olh && i >= setup.ln ? rem[i - setup.ln].name : setup.names[i] || DEF_NAMES[i];
+  const devOf = i => !olh ? '' : i < setup.ln ? ONLINE.me : rem[i - setup.ln].uid;
+  const players = Array.from({ length: setup.n }, (_, i) => ({ name: nameOf(i), dev: devOf(i), cpu: olh ? '' : (setup.cpu || [])[i] || '', ci: i, pos: 0, earned: 0, hurdles: 0, exact: 0, cleared: [], moved: 0, laps: 0, finished: false, over: 0 }));
   const pool = countryPool(), keys = playableCats(pool, catPool());
   if (pool.length < MIN_COUNTRIES || !keys.length) { goSetup(3); return; }
   const mode = ['collect', 'free'].includes(setup.mode) ? setup.mode : 'race';
@@ -742,6 +780,7 @@ function newGame() {
   const hpool = hurdlePool();
   S = { phase: 'tip', players, round: 1, rounds, start: 0, deck: shuffle(pool.slice()), discard: [], pool: pool.length, hpool, hdeck: shuffle(hpool.slice()),
         mode, keys, cats: mode === 'collect' ? cats.slice(0, setup.rounds) : cats, hurdles: {}, opts: { hurdles: mode !== 'free', expert: setup.expert, capMode: setup.capMode, amodes: { ...setup.amodes }, tChoice: setup.tChoice || 0, tOpen: setup.tOpen || 0, htypes: htPool().slice() }, table: [], order: [], turn: 0, hist: [], sel: null, gain: [] };
+  if (olh) { S.room = ONLINE.code; ONLINE.done = new Set(); ONLINE.net.update(ONLINE.code, { status: 'playing', hreq: null, hres: null }).catch(() => {}); }
   placeHurdles();
   startRound(); showGame();
 }
@@ -794,7 +833,7 @@ function startRound() {
   S.turn = 0; S.hist = []; S.sel = null; S.phase = 'tip'; S.gain = [];
   save();
 }
-const save = () => store.set('glob-game4', S);
+const save = () => { if (ONLINE && !ONLINE.host) return; store.set('glob-game4', S); if (ONLINE) pushState(); };
 /* ---------- CPU players ---------- */
 const CPU_SIGMA = { easy: 0.26, medium: 0.13, hard: 0.055 }, CPU_LEVEL = { easy: 'easy', medium: 'medium', hard: 'hard' };
 const isCpu = p => !!(S && S.players[p] && S.players[p].cpu);
@@ -840,17 +879,25 @@ function maybeCpu() {
   }, 700);
 }
 const stopCpu = () => { if (cpuTimer) { clearTimeout(cpuTimer); cpuTimer = null; } cpuPick = null; };
+const canUndo = () => { if (!S.hist.length) return false; if (!ONLINE) return humanTipped(); const t = S.table[S.hist[S.hist.length - 1]].tip; return !!t && mine(t.p); };
 const humanTipped = () => S.hist.some(i => S.table[i].tip && !isCpu(S.table[i].tip.p));
 const usedBy = p => S.table.filter(t => t.tip && t.tip.p === p).map(t => t.tip.n);
 const cur = () => S.order[S.turn];
 function place(i, n) {
   const p = cur(); const t = S.table[i];
   if (!t || t.tip || usedBy(p).includes(n)) return;
+  if (ONLINE && !ONLINE.host) {
+    if (!mine(p)) return;
+    ONLINE.net.push(ONLINE.code + '/actions', { from: ONLINE.me, t: 'tip', p, i, n }).catch(() => {});
+    t.tip = { p, n }; S.hist.push(i); S.turn++; S.sel = null; if (S.turn >= S.order.length) S.phase = 'ready';
+    renderGame(); return;
+  }
   t.tip = { p, n }; S.hist.push(i); S.turn++; S.sel = null;
   if (S.turn >= S.order.length) S.phase = 'ready';
   save(); renderGame();
 }
 function undo() {
+  if (ONLINE && !ONLINE.host) { if (canUndo()) ONLINE.net.push(ONLINE.code + '/actions', { from: ONLINE.me, t: 'undo' }).catch(() => {}); return; }
   // goes back to the last human tip; CPU tips after it are taken back too (the CPUs tip again)
   if (cpuTimer) { clearTimeout(cpuTimer); cpuTimer = null; } cpuPick = null;
   if (!humanTipped()) return;
@@ -860,7 +907,7 @@ function undo() {
 
 /* ---------- rendering ---------- */
 function showGame() {
-  $('#setup').hidden = true; $('#end').hidden = true; $('#game').hidden = false; $('#bNew').hidden = false;
+  $('#setup').hidden = true; $('#end').hidden = true; $('#game').hidden = false; $('#bNew').hidden = false; $('#bNew').textContent = ONLINE && !ONLINE.host ? 'Leave game' : 'New game';
   renderGame();
 }
 function catHTML(k) {
@@ -891,6 +938,11 @@ function renderCtrl() {
   const el = $('#ctrl'); const n = S.table.length;
   if (S.phase === 'tip') {
     const p = cur(), pl = S.players[p], pc = PC[pl.ci], used = usedBy(p);
+    if (ONLINE && !mine(p)) {
+      el.innerHTML = `<div class="who"><span class="sw" style="background:${pc.c}"></span><div>Waiting for ${esc(pl.name)}<small>playing on another device<span class="think" aria-hidden="true"><i></i><i></i><i></i></span></small></div></div>
+        ${ONLINE.host ? `<button class="btn ghost" id="bTake">Play for ${esc(pl.name)}</button>` : ''}<button class="btn ghost" id="bUndo" ${canUndo() ? '' : 'disabled'}>Undo</button>`;
+      return;
+    }
     if (pl.cpu) {
       el.innerHTML = `<div class="who"><span class="sw" style="background:${pc.c}"></span><div>${esc(pl.name)}${cpuTag(pl)}<small>${cpuPick ? `Tips <b>${cpuPick.r}</b> for ${esc(BY[S.table[cpuPick.i].id].name)}` : 'Thinking<span class="think" aria-hidden="true"><i></i><i></i><i></i></span>'}</small></div></div>
         <button class="btn ghost" id="bUndo" ${humanTipped() ? '' : 'disabled'}>Undo</button>`;
@@ -899,18 +951,20 @@ function renderCtrl() {
     const extra = S.table.length > S.players.length ? ` · ${S.table.length - S.players.length} ${S.table.length - S.players.length === 1 ? 'country stays' : 'countries stay'} without a tip` : '';
     el.innerHTML = `<div class="who"><span class="sw" style="background:${pc.c}"></span><div>${esc(pl.name)}, your tip<small>${S.sel === null ? 'Pick a country, then its rank' : 'Now pick a rank for ' + esc(BY[S.table[S.sel].id].name)} · 1 = highest${extra}</small></div></div>
       <div class="rack">${Array.from({ length: n }, (_, k) => `<button data-num="${k + 1}" style="background:${pc.c};color:${pc.t}" ${used.includes(k + 1) ? 'disabled' : ''} aria-label="Rank ${k + 1}">${k + 1}</button>`).join('')}</div>
-      <button class="btn ghost" id="bUndo" ${S.hist.length ? '' : 'disabled'}>Undo</button>`;
+      <button class="btn ghost" id="bUndo" ${canUndo() ? '' : 'disabled'}>Undo</button>`;
   } else if (S.phase === 'ready') {
-    el.innerHTML = `<div class="who"><div>All tips are down.<small>Flip the cards to see who was right.</small></div></div><button class="btn ghost" id="bUndo">Undo</button><button class="btn" id="bReveal">Reveal</button>`;
+    el.innerHTML = isHost()
+      ? `<div class="who"><div>All tips are down.<small>Flip the cards to see who was right.</small></div></div><button class="btn ghost" id="bUndo" ${canUndo() ? '' : 'disabled'}>Undo</button><button class="btn" id="bReveal">Reveal</button>`
+      : `<div class="who"><div>All tips are down.<small>Waiting for the host to flip the cards…</small></div></div><button class="btn ghost" id="bUndo" ${canUndo() ? '' : 'disabled'}>Undo</button>`;
   } else if (S.phase === 'revealing' || S.phase === 'moving') {
     el.innerHTML = `<div class="who"><div>${S.phase === 'revealing' ? 'Flipping…' : 'Moving pawns…'}</div></div>`;
   } else if (S.phase === 'scored') {
-    el.innerHTML = `<div class="who"><div>Points this round<div class="sumline">${S.players.map((pl, p) => `<span><span class="sw" style="width:16px;height:16px;border-radius:4px;background:${PC[pl.ci].c}"></span>${esc(pl.name)} +${S.gain[p]}</span>`).join('')}</div></div></div><button class="btn" id="bMove">Move pawns</button>`;
+    el.innerHTML = `<div class="who"><div>Points this round<div class="sumline">${S.players.map((pl, p) => `<span><span class="sw" style="width:16px;height:16px;border-radius:4px;background:${PC[pl.ci].c}"></span>${esc(pl.name)} +${S.gain[p]}</span>`).join('')}</div></div></div>${isHost() ? '<button class="btn" id="bMove">Move pawns</button>' : '<span class="hint" style="margin:0">Waiting for the host…</span>'}`;
   } else if (S.phase === 'moved') {
     const last = gameOver();
     const fin = S.players.filter(pl => pl.finished).map(pl => esc(pl.name));
     const msg = !last ? 'Round complete.' : fin.length ? `${fin.join(' and ')} reached the finish!` : 'That was the last round.';
-    el.innerHTML = `<div class="who"><div>${msg}<small>${last ? '' : 'Next start player: ' + esc(S.players[(S.start + 1) % S.players.length].name)}</small></div></div><button class="btn" id="bNext">${last ? 'Final results' : 'Next round'}</button>`;
+    el.innerHTML = `<div class="who"><div>${msg}<small>${last ? '' : 'Next start player: ' + esc(S.players[(S.start + 1) % S.players.length].name)}</small></div></div>${isHost() ? `<button class="btn" id="bNext">${last ? 'Final results' : 'Next round'}</button>` : '<span class="hint" style="margin:0">Waiting for the host…</span>'}`;
   }
 }
 function renderTrack() {
@@ -943,7 +997,7 @@ function renderScore() {
 
 /* ---------- interactions ---------- */
 $('#cards').addEventListener('click', e => {
-  const cc = e.target.closest('.cc'); if (!cc || S.phase !== 'tip' || isCpu(cur())) return;
+  const cc = e.target.closest('.cc'); if (!cc || S.phase !== 'tip' || isCpu(cur()) || !mine(cur())) return;
   const i = +cc.dataset.i; if (S.table[i].tip) return;
   S.sel = S.sel === i ? null : i; renderGame();
 });
@@ -952,6 +1006,7 @@ $('#ctrl').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.num) { if (S.sel === null) { const free = S.table.findIndex(t => !t.tip); if (S.table.filter(t => !t.tip).length === 1) place(free, +b.dataset.num); else flash(); return; } place(S.sel, +b.dataset.num); }
   else if (b.id === 'bUndo') undo();
+  else if (b.id === 'bTake') { const p = cur(); S.players[p].dev = ONLINE.me; save(); renderGame(); }
   else if (b.id === 'bReveal') reveal();
   else if (b.id === 'bMove') movePawns();
   else if (b.id === 'bNext') nextRound();
@@ -959,7 +1014,7 @@ $('#ctrl').addEventListener('click', e => {
 function flash() { document.querySelectorAll('#cards .cc:not(.tipped) .face.fr').forEach(f => { f.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-8px)' }, { transform: 'translateY(0)' }], { duration: 320 }); }); }
 
 async function reveal() {
-  S.phase = 'revealing'; renderCtrl();
+  S.phase = 'revealing'; renderCtrl(); if (ONLINE) pushState();
   const k = S.cat;
   S.table.forEach(t => { const v = BY[t.id].val[k]; t.rank = 1 + S.table.filter(o => BY[o.id].val[k] > v).length; if (!t.tip) { t.pts = null; return; } const d = Math.abs(t.tip.n - t.rank); t.pts = d === 0 ? 3 : d === 1 ? 2 : d === 2 ? 1 : 0; });
   const els = [...document.querySelectorAll('#cards .cc')];
@@ -980,7 +1035,7 @@ async function reveal() {
 }
 
 async function movePawns() {
-  S.phase = 'moving'; renderCtrl();
+  S.phase = 'moving'; renderCtrl(); if (ONLINE) pushState();
   const P = S.players.length;
   for (let q = 0; q < P; q++) {
     const p = (S.start + q) % P, pl = S.players[p];
@@ -997,7 +1052,7 @@ async function movePawns() {
         else pl.cleared.push(next);
       }
       pl.pos = next; pl.moved++; left--; if (S.mode === 'collect' && next === 0) pl.laps++;
-      renderTrack(); renderScore();
+      renderTrack(); renderScore(); if (ONLINE) pushState();
       const pw = document.querySelector(`.pawn[data-p="${p}"]`); if (pw) pw.classList.add('go');
       await sleep(190);
     }
@@ -1203,10 +1258,11 @@ const QB = {
     };
   },
 };
-function hurdle(p, kind) {
+function hurdle(p, kind, presetId) {
+  if (ONLINE && presetId === undefined) return onlineHurdle(p, kind);
   return new Promise(resolve => {
     if (!HT[kind]) kind = 'cap';
-    let id = drawHurdle(HOK[kind]);
+    let id = presetId !== undefined ? presetId : drawHurdle(HOK[kind]);
     if (!id) { kind = 'cap'; id = drawHurdle(); }
     const c = BY[id], pl = S.players[p], pc = PC[pl.ci], T = HT[kind];
     const am = S.opts.capMode === 'mixed' ? ((S.opts.amodes || {})[kind] || 'choice') : (S.opts.capMode || 'choice');
@@ -1409,15 +1465,279 @@ function showEnd() {
     <div class="podium">${ranked.slice(0, 3).map((r, i) => `<div class="pod" style="height:${hs[i]}px;background:${PC[r.ci].c};color:${PC[r.ci].t};order:${[2, 1, 3][i]}"><b>${r.place}</b>${esc(r.name)}<span style="font-weight:500;font-size:14px">${sp(r.pos)}</span></div>`).join('')}</div>
     <div class="panel">${ranked.map((r, i) => `<div class="srow"><span style="width:22px;font-weight:800">${r.place}</span><span class="sw" style="background:${PC[r.ci].c}"></span><span class="nm">${esc(r.name)}</span><span class="hu">${r.exact} exact${S.mode === 'free' ? '' : ` · ${r.hurdles} ${r.hurdles === 1 ? 'hurdle' : 'hurdles'}`}</span><span class="pos">${r.pos}</span></div>`).join('')}</div>
     <div style="display:flex;gap:12px;margin-top:22px;flex-wrap:wrap"><button class="btn" id="again">Play again, same players</button><button class="btn ghost" id="toSetup">Change players</button></div>`;
+  if (ONLINE && !ONLINE.host) {
+    $('#again').parentNode.innerHTML = `<span class="hint" style="margin:0;align-self:center">The host can start another game in room ${esc(ONLINE.code)}.</span><button class="btn ghost" id="olLeave3">Leave online game</button>`;
+    $('#olLeave3').onclick = () => leaveOnline();
+    return;
+  }
   $('#again').onclick = () => newGame();
   $('#toSetup').onclick = () => { store.del('glob-game4'); goSetup(1); };
+  if (ONLINE) { $('#toSetup').insertAdjacentHTML('afterend', '<button class="btn ghost" id="olEnd2">End online game</button>'); $('#olEnd2').onclick = () => endOnline(); }
 }
-function goSetup(step) { stopCpu(); $('#game').hidden = true; $('#end').hidden = true; $('#setup').hidden = false; $('#bNew').hidden = true; $('#roundLbl').textContent = ''; step ? showStep(step) : showIntro(); }
+function goSetup(step) { stopCpu(); $('#olWait').hidden = true; $('#game').hidden = true; $('#end').hidden = true; $('#setup').hidden = false; $('#bNew').hidden = true; $('#roundLbl').textContent = ''; step ? showStep(step) : showIntro(); }
+
+/* ---------- online play (Firebase Realtime Database) ---------- */
+// One device hosts: it owns the full game state and publishes a copy (without the decks) to rooms/<code>/state.
+// Other devices send their tips as actions; hurdles are answered on the device that owns the player.
+let ONLINE = null;
+const FB_V = '13.2.0';
+const mine = p => !ONLINE || !!(S && S.players[p] && S.players[p].dev === ONLINE.me);
+const isHost = () => !ONLINE || ONLINE.host;
+const remoteSeats = () => !(ONLINE && ONLINE.host) ? [] : Object.entries(ONLINE.members || {}).sort((a, b) => (a[1].t || 0) - (b[1].t || 0))
+  .flatMap(([uid, m]) => { let n = []; try { n = JSON.parse(m.n || '[]'); } catch (e) {} return n.map(name => ({ uid, name: String(name).slice(0, 16) })); });
+function parseCfg(t) {
+  const m = String(t || '').match(/\{[\s\S]*\}/); if (!m) return null;
+  try { return JSON.parse(m[0]); } catch (e) {}
+  try { return JSON.parse(m[0].replace(/([{,]\s*)([A-Za-z_]\w*)\s*:/g, '$1"$2":').replace(/'/g, '"').replace(/,\s*}/g, '}')); } catch (e) { return null; }
+}
+async function loadFbConfig() {
+  try { const c = JSON.parse(localStorage.getItem('glob-fbcfg') || 'null'); if (c && c.apiKey && c.databaseURL) return c; } catch (e) {}
+  try { const r = await fetch('firebase-config.json', { cache: 'no-store' }); if (r.ok) { const c = parseCfg(await r.text()); if (c && c.apiKey && c.databaseURL) return c; } } catch (e) {}
+  return null;
+}
+async function fbNet(cfg) {
+  const base = `https://www.gstatic.com/firebasejs/${FB_V}/`;
+  const [A0, A, DB] = await Promise.all([import(base + 'firebase-app.js'), import(base + 'firebase-auth.js'), import(base + 'firebase-database.js')]);
+  const app = A0.initializeApp(cfg, 'ordo-' + Date.now());
+  const cred = await A.signInAnonymously(A.getAuth(app));
+  const db = DB.getDatabase(app), r = p => DB.ref(db, 'rooms/' + p);
+  return {
+    uid: cred.user.uid,
+    get: async p => (await DB.get(r(p))).val(),
+    set: (p, v) => DB.set(r(p), v),
+    update: (p, v) => DB.update(r(p), v),
+    remove: p => DB.remove(r(p)),
+    push: async (p, v) => (await DB.push(r(p), v)).key,
+    on: (p, cb) => DB.onValue(r(p), snap => cb(snap.val())),
+  };
+}
+let NETP = null;
+function getNet() {
+  if (!NETP) {
+    NETP = (async () => { if (window.__ordoMockNet) return window.__ordoMockNet(); const cfg = await loadFbConfig(); if (!cfg) throw new Error('nocfg'); return fbNet(cfg); })();
+    NETP.catch(() => { NETP = null; });
+  }
+  return NETP;
+}
+function olError(e) {
+  const nocfg = e && e.message === 'nocfg';
+  let saved = false; try { saved = !!localStorage.getItem('glob-fbcfg'); } catch (x) {}
+  openSheet(`<button class="btn ghost x">Close</button><h2>${nocfg ? 'Online play isn’t set up yet' : 'Could not connect'}</h2>
+    ${nocfg ? '<p>Online play needs a free Firebase project. Put its settings in a file <b>firebase-config.json</b> next to the game on GitHub – then every device finds them by itself. Or paste them here; they are then saved on this device only.</p>'
+      : `<p>The connection to Firebase failed${e && e.code ? ' (' + esc(String(e.code)) + ')' : ''}. Check the internet connection and the Firebase settings. Online play does not work inside the Claude preview – use the GitHub version.</p>`}
+    <textarea id="fbcfg" spellcheck="false" placeholder='{ "apiKey": "…", "authDomain": "…", "databaseURL": "…", "projectId": "…", "appId": "…" }'></textarea>
+    <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap"><button class="btn" id="fbSave">Save settings</button>${saved ? '<button class="btn ghost" id="fbClear">Remove saved settings</button>' : ''}</div><p class="hint" id="fbMsg" aria-live="polite"></p>`);
+  $('#fbSave').onclick = () => {
+    const c = parseCfg($('#fbcfg').value);
+    if (!c || !c.apiKey || !c.databaseURL) { $('#fbMsg').textContent = 'That doesn’t look like a Firebase config with apiKey and databaseURL.'; return; }
+    try { localStorage.setItem('glob-fbcfg', JSON.stringify(c)); } catch (x) {}
+    NETP = null; closeSheet(); openOnline();
+  };
+  if ($('#fbClear')) $('#fbClear').onclick = () => { try { localStorage.removeItem('glob-fbcfg'); } catch (x) {} NETP = null; closeSheet(); };
+}
+const CODECH = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+async function newRoomCode(net) {
+  for (let t = 0; t < 10; t++) { let c = ''; for (let i = 0; i < 4; i++) c += CODECH[Math.floor(Math.random() * CODECH.length)]; if (!(await net.get(c + '/host'))) return c; }
+  throw new Error('code');
+}
+function openOnline() {
+  if (!D) return;
+  const names = store.get('glob-olnames') || ['', '', ''], n = store.get('glob-oln') || 1;
+  const nameRows = k => Array.from({ length: k }, (_, i) => `<input id="oj${i}" maxlength="16" placeholder="Name of player ${i + 1}" value="${esc(names[i] || '')}" aria-label="Name of player ${i + 1} on this device">`).join('');
+  openSheet(`<button class="btn ghost x">Close</button><h2>Play online</h2>
+    <p style="color:var(--muted);margin:0">One device hosts and runs the game; the others join with a room code. Several players can share one device.</p>
+    <div class="olgrid">
+      <section><h3>Host a game</h3><p class="hint" style="margin:0">You choose the settings, share the code and start when everyone is in.</p><button class="btn" id="olHost">Host a game</button></section>
+      <section><h3>Join a game</h3><label class="lbl" for="olCode" style="margin:0">Room code</label><input id="olCode" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false">
+        <p class="lbl" style="margin:4px 0 0">Players on this device</p><div class="chips sm" id="olN">${[1, 2, 3].map(k => `<button class="chip" data-oln="${k}" aria-pressed="${k === n}">${k}</button>`).join('')}</div>
+        <div id="olNames" style="display:flex;flex-direction:column;gap:8px">${nameRows(n)}</div>
+        <button class="btn" id="olJoin">Join</button></section>
+    </div><p class="hint" id="olMsg" aria-live="polite"></p>`);
+  let k = n;
+  const keep = () => { for (let i = 0; i < k; i++) { const el = $('#oj' + i); if (el) names[i] = el.value.trim(); } store.set('glob-olnames', names); };
+  $('#olN').onclick = e => { const b = e.target.closest('[data-oln]'); if (!b) return; keep(); k = +b.dataset.oln; store.set('glob-oln', k); $('#olNames').innerHTML = nameRows(k); document.querySelectorAll('#olN .chip').forEach(c => c.setAttribute('aria-pressed', +c.dataset.oln === k)); };
+  $('#olHost').onclick = () => startHosting();
+  $('#olJoin').onclick = () => { keep(); joinRoom($('#olCode').value, Array.from({ length: k }, (_, i) => names[i] || `Player ${i + 1}`)); };
+}
+function olSubscribe(code) {
+  const net = ONLINE.net, on = (p, f) => ONLINE.subs.push(net.on(code + '/' + p, f));
+  on('status', v => { if (v === 'closed' && ONLINE && !ONLINE.host) { leaveOnline(true); openSheet('<button class="btn ghost x">Close</button><h2>Online game ended</h2><p>The host ended the online game.</p>'); } });
+  if (ONLINE.host) {
+    on('members', v => {
+      ONLINE.members = v || {};
+      if ($('#setup').hidden || $('#wiz').hidden) return;
+      const a = document.activeElement, id = a && a.id, pos = a && a.selectionStart;
+      readSetup(); renderSetup();
+      const el = id && document.getElementById(id); if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch (e) {} }
+    });
+    on('actions', v => hostActions(v));
+  } else {
+    on('lobby', v => { try { ONLINE.lobby = JSON.parse(v || '[]'); } catch (e) { ONLINE.lobby = []; } if (!$('#olWait').hidden) renderWait(); });
+    on('state', v => applyState(v));
+    on('hreq', v => onHreq(v));
+  }
+}
+async function startHosting() {
+  $('#olMsg').textContent = 'Connecting…';
+  let net; try { net = await getNet(); } catch (e) { return olError(e); }
+  try {
+    const code = await newRoomCode(net);
+    await net.set(code, { host: net.uid, status: 'lobby', created: Date.now() });
+    ONLINE = { code, host: true, me: net.uid, net, members: {}, subs: [], done: new Set() };
+    store.set('glob-online', { code, host: true });
+    olSubscribe(code);
+    closeSheet(); setup.ln = setup.ln || 1; showStep(1);
+  } catch (e) { olError(e); }
+}
+async function joinRoom(raw, names) {
+  const code = String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (code.length !== 4) { $('#olMsg').textContent = 'Enter the 4-character room code.'; return; }
+  $('#olMsg').textContent = 'Connecting…';
+  let net; try { net = await getNet(); } catch (e) { return olError(e); }
+  try {
+    const room = await net.get(code);
+    if (!room || !room.host || room.status === 'closed') { $('#olMsg').textContent = `No open game with the code ${code}.`; return; }
+    const isMember = !!(room.members && room.members[net.uid]);
+    if (room.status !== 'lobby' && !isMember) { $('#olMsg').textContent = 'That game has already started.'; return; }
+    let taken = 0; for (const m of Object.values(room.members || {})) { try { taken += JSON.parse(m.n || '[]').length; } catch (e) {} }
+    let lob = []; try { lob = JSON.parse(room.lobby || '[]'); } catch (e) {}
+    const hostCount = Math.max(1, lob.filter(x => x.host).length);
+    if (!isMember && taken + hostCount + names.length > 6) { $('#olMsg').textContent = 'That game is full (6 players).'; return; }
+    await net.set(code + '/members/' + net.uid, { n: JSON.stringify(names), t: Date.now() });
+    ONLINE = { code, host: false, me: net.uid, net, subs: [], lobby: lob, lastReq: 0 };
+    store.set('glob-online', { code, host: false });
+    closeSheet();
+    $('#intro').hidden = true; $('#wiz').hidden = true; $('#olWait').hidden = false; renderWait();
+    olSubscribe(code);
+  } catch (e) { olError(e); }
+}
+function renderWait() {
+  const list = ONLINE.lobby || [];
+  $('#olWait').innerHTML = `<div class="olwait"><h2>Room ${esc(ONLINE.code)}</h2><p class="lead">You're in. Waiting for the host to start the game<span class="think" aria-hidden="true"><i></i><i></i><i></i></span></p>
+    <div class="panel">${list.map((x, i) => `<div class="srow"><span class="sw" style="background:${(PC[i] || PC[0]).c}"></span><span class="nm">${esc(x.name)}</span><span class="hu">${x.uid === ONLINE.me ? 'this device' : x.host ? 'host' : ''}</span></div>`).join('') || '<p class="hint" style="margin:0">The host’s player list appears here.</p>'}</div>
+    <div style="margin-top:16px"><button class="btn ghost" id="olLeave2">Leave</button></div></div>`;
+}
+let lobbyT = null;
+function olLobbyPush() {
+  if (!ONLINE || !ONLINE.host || lobbyT) return;
+  lobbyT = setTimeout(() => {
+    lobbyT = null; if (!ONLINE) return;
+    const list = Array.from({ length: setup.ln || 1 }, (_, i) => ({ name: setup.names[i] || DEF_NAMES[i], uid: ONLINE.me, host: true })).concat(remoteSeats());
+    ONLINE.net.set(ONLINE.code + '/lobby', JSON.stringify(list)).catch(() => {});
+  }, 150);
+}
+let pushT = null;
+function pushState() {
+  if (!ONLINE || !ONLINE.host || !S || pushT) return;
+  pushT = setTimeout(() => {
+    pushT = null; if (!ONLINE || !S) return;
+    const pub = { ...S }; delete pub.deck; delete pub.discard; delete pub.hdeck; delete pub.hpool;
+    ONLINE.net.set(ONLINE.code + '/state', JSON.stringify(pub)).catch(() => {});
+  }, 60);
+}
+function applyState(json) {
+  if (!json || !ONLINE || ONLINE.host || !D) return;
+  let st; try { st = JSON.parse(json); } catch (e) { return; }
+  S = st;
+  $('#olWait').hidden = true;
+  if (S.phase === 'end') { $('#setup').hidden = true; showEnd(); return; }
+  if ($('#game').hidden) showGame(); else renderGame();
+}
+function hostActions(v) {
+  if (!v || !S || !ONLINE || !ONLINE.host || !S.players) return;
+  for (const [key, a] of Object.entries(v).sort((x, y) => x[0] < y[0] ? -1 : 1)) {
+    if (ONLINE.done.has(key)) continue;
+    ONLINE.done.add(key); ONLINE.net.remove(ONLINE.code + '/actions/' + key).catch(() => {});
+    if (!a) continue;
+    const p = a.p, pl = S.players[p];
+    if (a.t === 'tip' && S.phase === 'tip' && cur() === p && pl && pl.dev === a.from && S.table[a.i] && !S.table[a.i].tip && a.n >= 1 && a.n <= S.table.length && !usedBy(p).includes(a.n)) place(a.i, a.n);
+    else if (a.t === 'undo' && (S.phase === 'tip' || S.phase === 'ready') && S.hist.length) {
+      const last = S.table[S.hist[S.hist.length - 1]].tip;
+      if (last && S.players[last.p].dev === a.from) undo(); else pushState();
+    } else pushState();
+  }
+}
+async function onlineHurdle(p, kind) {
+  if (!HT[kind]) kind = 'cap';
+  let id = drawHurdle(HOK[kind]);
+  if (!id) { kind = 'cap'; id = drawHurdle(); }
+  const n = S.hn = (S.hn || 0) + 1, req = { n, p, kind, id };
+  pushState();
+  await ONLINE.net.set(ONLINE.code + '/hreq', JSON.stringify(req)).catch(() => {});
+  if (mine(p)) { const ok = await hurdle(p, kind, id); ONLINE.net.set(`${ONLINE.code}/hres/${n}`, { ok: !!ok }).catch(() => {}); return ok; }
+  return spectate(req);
+}
+async function onHreq(json) {
+  if (!json || !ONLINE || ONLINE.host) return;
+  let req; try { req = JSON.parse(json); } catch (e) { return; }
+  if (!(req.n > (ONLINE.lastReq || 0))) return;
+  ONLINE.lastReq = req.n;
+  if (await ONLINE.net.get(`${ONLINE.code}/hres/${req.n}`)) return;
+  if (!S || !S.players || !S.players[req.p]) return;
+  if (mine(req.p)) { const ok = await hurdle(req.p, req.kind, req.id); ONLINE.net.set(`${ONLINE.code}/hres/${req.n}`, { ok: !!ok }).catch(() => {}); }
+  else spectate(req);
+}
+function spectate(req) {
+  return new Promise(resolve => {
+    const pl = S.players[req.p], pc = PC[pl.ci], T = HT[req.kind] || HT.cap, c = BY[req.id];
+    openSheet(`<div class="hz" data-spec="${req.n}"><span class="badge" style="background:var(--${T.g});color:var(--${T.g}Ink)">${ic(T.i, 18, 2.2)} ${T.n}</span><span style="display:inline-flex;align-items:center;gap:8px;font-weight:700"><span class="sw" style="width:22px;height:22px;background:${pc.c}"></span>${esc(pl.name)}</span></div>
+      <p class="spec" id="specTxt">${esc(pl.name)} is answering on their device<span class="think" aria-hidden="true"><i></i><i></i><i></i></span></p>
+      <div class="res" id="hres" aria-live="polite"></div>${ONLINE.host ? `<button class="btn ghost" id="specSkip">${esc(pl.name)} not responding? Count it as wrong</button>` : ''}`);
+    let done = false, unsub = null;
+    const fin = ok => {
+      if (done) return; done = true; try { unsub && unsub(); } catch (e) {}
+      const tx = $('#specTxt'); if (tx) tx.textContent = ok ? `${pl.name} cleared the hurdle.` : `${pl.name}'s pawn stops here.`;
+      const r = $('#hres'); if (r) { r.innerHTML = `${ok ? '✓ Correct' : '✗ Not this time'} <span class="det">– the question was about ${esc(c ? c.name : '')}.</span>`; r.style.color = ok ? '#2f9e63' : '#e0533f'; }
+      const sk = $('#specSkip'); if (sk) sk.remove();
+      setTimeout(() => { if (document.querySelector(`#sheet [data-spec="${req.n}"]`)) closeSheet(); resolve(ok); }, 1800);
+    };
+    unsub = ONLINE.net.on(`${ONLINE.code}/hres/${req.n}`, v => { if (v) fin(!!v.ok); });
+    const sk = $('#specSkip'); if (sk) sk.onclick = () => ONLINE.net.set(`${ONLINE.code}/hres/${req.n}`, { ok: false, skipped: true }).catch(() => fin(false));
+  });
+}
+function olStop() { if (!ONLINE) return; for (const u of ONLINE.subs || []) { try { u(); } catch (e) {} } }
+async function leaveOnline(quiet) {
+  if (!ONLINE) return;
+  const o = ONLINE; olStop(); ONLINE = null;
+  if (!o.host && !quiet) { try { const st = await o.net.get(o.code + '/status'); if (st === 'lobby') await o.net.remove(o.code + '/members/' + o.me); } catch (e) {} }
+  store.del('glob-online');
+  if (!o.host) S = null;
+  closeSheet(); goSetup();
+}
+async function endOnline() {
+  if (!ONLINE) return;
+  const o = ONLINE; olStop(); ONLINE = null;
+  try { await o.net.update(o.code, { status: 'closed' }); } catch (e) {}
+  store.del('glob-online'); goSetup();
+}
+async function rejoinOnline() {
+  const saved = store.get('glob-online'); if (!saved) return;
+  let net; try { net = await getNet(); } catch (e) { return olError(e); }
+  try {
+    const room = await net.get(saved.code);
+    if (!room || room.status === 'closed') { store.del('glob-online'); renderSetup(); openSheet('<button class="btn ghost x">Close</button><h2>That online game is over</h2><p>The room no longer exists.</p>'); return; }
+    if (room.host === net.uid) {
+      ONLINE = { code: saved.code, host: true, me: net.uid, net, members: room.members || {}, subs: [], done: new Set() };
+      olSubscribe(saved.code);
+      const local = store.get('glob-game4');
+      if (room.status === 'playing' && local && local.room === saved.code) {
+        S = local; if (S.phase === 'revealing') S.phase = 'ready'; if (S.phase === 'moving') S.phase = 'scored';
+        save(); S.phase === 'end' ? showEnd() : showGame();
+      } else showStep(1);
+    } else {
+      ONLINE = { code: saved.code, host: false, me: net.uid, net, subs: [], lobby: [], lastReq: 0 };
+      if (!(room.members && room.members[net.uid])) { ONLINE = null; store.del('glob-online'); renderSetup(); return; }
+      $('#intro').hidden = true; $('#wiz').hidden = true; $('#olWait').hidden = false; renderWait();
+      olSubscribe(saved.code);
+    }
+  } catch (e) { olError(e); }
+}
 
 /* ---------- header dialogs ---------- */
-$('#bNew').onclick = () => openSheet(`<h2>Start a new game?</h2><p>The current game will be lost.</p><div style="display:flex;gap:10px;margin-top:16px"><button class="btn" id="yNew">New game</button><button class="btn ghost" id="nNew">Keep playing</button></div>`);
+$('#bNew').onclick = () => ONLINE && !ONLINE.host ? openSheet(`<h2>Leave the online game?</h2><p>The others can carry on – the host can play for you.</p><div style="display:flex;gap:10px;margin-top:16px"><button class="btn" id="yLeave">Leave</button><button class="btn ghost" id="nNew">Stay</button></div>`) : openSheet(`<h2>Start a new game?</h2><p>The current game will be lost.</p><div style="display:flex;gap:10px;margin-top:16px"><button class="btn" id="yNew">New game</button><button class="btn ghost" id="nNew">Keep playing</button></div>`);
 $('#sheet').addEventListener('click', e => {
   if (e.target.id === 'yNew') { closeSheet(); store.del('glob-game4'); goSetup(1); }
+  if (e.target.id === 'yLeave') { closeSheet(); leaveOnline(); }
   if (e.target.id === 'nNew' || e.target.closest('.x')) closeSheet();
 });
 $('#ov').addEventListener('click', e => { if (e.target.id === 'ov' && !$('#sheet .hz')) closeSheet(); });
@@ -1429,6 +1749,8 @@ $('#bStyle').onclick = () => {
 };
 $('#bRules').onclick = () => openSheet(`<button class="btn ghost x">Close</button><h2>How to play</h2><div class="rules-t">
   <p>On the start screen, choose which <b>countries</b> and <b>categories</b> to play with – all of them, a preset or your own list.</p>
+  <h3>Online</h3>
+  <p>Tap <b>Play online</b> on the start screen. One device hosts: it chooses the settings, shows a 4-character room code and starts the game; friends join with that code from their own devices – several players can share a device. Each player tips and answers hurdles on their own device while the others watch; the host taps Reveal, Move pawns and Next round. If a device drops out, the host can play for that player. Online play needs a free Firebase project (see the setup guide).</p>
   <h3>CPU players</h3>
   <p>On the Game mode step, any player can be switched to a CPU – easy, medium or hard. CPUs place their tip and answer their hurdles by themselves (always as multiple choice, with no time limit); you see what they picked. At least one player has to be human, who taps Reveal, Move pawns and Next round. Undo goes back to the last human tip.</p>
   <h3>Three ways to play</h3>
