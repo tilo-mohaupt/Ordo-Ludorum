@@ -44,6 +44,7 @@ button:focus-visible,input:focus-visible,.cc:focus-visible{outline:3px solid var
 .btn.ghost{background:transparent;color:inherit;border:1.5px solid var(--line)}
 .btn:disabled{opacity:.45;cursor:default}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.cfgdiag{margin-top:6px}.cfgurl{word-break:break-all}
 </style>
 <style>body>header{padding-top:max(10px,env(safe-area-inset-top));padding-left:max(4vw,14px,env(safe-area-inset-left));padding-right:max(4vw,14px,env(safe-area-inset-right))}body>main{padding-bottom:env(safe-area-inset-bottom)}body .ov{padding-top:max(14px,env(safe-area-inset-top));padding-bottom:max(14px,env(safe-area-inset-bottom))}body .sheet{max-height:calc(100dvh - 28px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}@media (display-mode: standalone){body>header{padding-top:calc(env(safe-area-inset-top) + 30px)}body .ov{padding-top:calc(env(safe-area-inset-top) + 30px)}body .sheet{max-height:calc(100dvh - 44px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}}html.standalone body>header{padding-top:calc(env(safe-area-inset-top) + 30px)}html.standalone body .ov{padding-top:calc(env(safe-area-inset-top) + 30px)}html.standalone body .sheet{max-height:calc(100dvh - 44px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}</style>
 <script>if (navigator.standalone) document.documentElement.classList.add("standalone");</script>
@@ -1486,13 +1487,26 @@ const isHost = () => !ONLINE || ONLINE.host;
 const remoteSeats = () => !(ONLINE && ONLINE.host) ? [] : Object.entries(ONLINE.members || {}).sort((a, b) => (a[1].t || 0) - (b[1].t || 0))
   .flatMap(([uid, m]) => { let n = []; try { n = JSON.parse(m.n || '[]'); } catch (e) {} return n.map(name => ({ uid, name: String(name).slice(0, 16) })); });
 function parseCfg(t) {
-  const m = String(t || '').match(/\{[\s\S]*\}/); if (!m) return null;
-  try { return JSON.parse(m[0]); } catch (e) {}
-  try { return JSON.parse(m[0].replace(/([{,]\s*)([A-Za-z_]\w*)\s*:/g, '$1"$2":').replace(/'/g, '"').replace(/,\s*}/g, '}')); } catch (e) { return null; }
+  // accepts JSON, the JS snippet Firebase shows (const firebaseConfig = {...}), or the whole code block with imports
+  const c = {};
+  String(t || '').replace(/["']?\b(apiKey|authDomain|databaseURL|projectId|storageBucket|messagingSenderId|appId|measurementId)["']?\s*:\s*["'`]([^"'`\s]+)["'`]/g, (_, k, v) => { if (!(k in c)) c[k] = v; });
+  if (!c.databaseURL && /^[a-z0-9-]+$/.test(c.projectId || '')) c.databaseURL = `https://${c.projectId}-default-rtdb.europe-west1.firebasedatabase.app`;
+  return okCfg(c) ? c : null;
 }
+const okCfg = c => !!(c && typeof c.apiKey === 'string' && c.apiKey.length >= 20 && /^https:\/\/[\w.-]+/.test(c.databaseURL || ''));
+let CFG_DIAG = '';
+const cfgUrl = () => { try { return new URL('firebase-config.json', location.href).href; } catch (e) { return 'firebase-config.json'; } };
 async function loadFbConfig() {
-  try { const c = JSON.parse(localStorage.getItem('glob-fbcfg') || 'null'); if (c && c.apiKey && c.databaseURL) return c; } catch (e) {}
-  try { const r = await fetch('firebase-config.json', { cache: 'no-store' }); if (r.ok) { const c = parseCfg(await r.text()); if (c && c.apiKey && c.databaseURL) return c; } } catch (e) {}
+  try { const c = JSON.parse(localStorage.getItem('glob-fbcfg') || 'null'); if (okCfg(c)) return c; } catch (e) {}
+  if (location.protocol === 'file:') { CFG_DIAG = 'file'; return null; }
+  try {
+    const r = await fetch('firebase-config.json', { cache: 'no-store' });
+    if (!r.ok) { CFG_DIAG = 'missing:' + r.status; return null; }
+    const t = await r.text();
+    if (/^\s*<(!doctype|html)/i.test(t)) { CFG_DIAG = 'net'; return null; }
+    const c = parseCfg(t); if (c) return c;
+    CFG_DIAG = 'bad';
+  } catch (e) { CFG_DIAG = 'net'; }
   return null;
 }
 async function fbNet(cfg) {
@@ -1519,17 +1533,25 @@ function getNet() {
   }
   return NETP;
 }
+function cfgDiagHtml() {
+  const u = `<b class="cfgurl">${esc(cfgUrl())}</b>`, d = CFG_DIAG;
+  const msg = d === 'file' ? 'This copy was opened as a file on this computer, so it can’t see files on GitHub. Open your GitHub page instead, or paste the settings below.'
+    : d.startsWith('missing') ? `Looked for ${u} – not found${d.split(':')[1] ? ' (' + esc(d.split(':')[1]) + ')' : ''}. Check that the name is exactly firebase-config.json and that it sits next to index.html. After a change, GitHub needs a minute or two.`
+    : d === 'bad' ? `Found ${u}, but couldn’t read the settings from it. It needs at least apiKey and projectId – paste the Config block from Firebase into it again.`
+    : d === 'net' ? 'Couldn’t load firebase-config.json – is this device online?' : '';
+  return msg ? `<p class="hint cfgdiag">${msg}</p>` : '';
+}
 function olError(e) {
   const nocfg = e && e.message === 'nocfg';
   let saved = false; try { saved = !!localStorage.getItem('glob-fbcfg'); } catch (x) {}
   openSheet(`<button class="btn ghost x">Close</button><h2>${nocfg ? 'Online play isn’t set up yet' : 'Could not connect'}</h2>
-    ${nocfg ? '<p>Online play needs a free Firebase project. Put its settings in a file <b>firebase-config.json</b> next to the game on GitHub – then every device finds them by itself. Or paste them here; they are then saved on this device only.</p>'
+    ${nocfg ? '<p>Online play needs a free Firebase project. Put its settings in a file <b>firebase-config.json</b> next to the game on GitHub – then every device finds them by itself. Or paste them here; they are then saved on this device only.</p>' + cfgDiagHtml()
       : `<p>The connection to Firebase failed${e && e.code ? ' (' + esc(String(e.code)) + ')' : ''}. Check the internet connection and the Firebase settings. Online play does not work inside the Claude preview – use the GitHub version.</p>`}
-    <textarea id="fbcfg" spellcheck="false" placeholder='{ "apiKey": "…", "authDomain": "…", "databaseURL": "…", "projectId": "…", "appId": "…" }'></textarea>
+    <textarea id="fbcfg" spellcheck="false" placeholder='Paste the code Firebase shows under “SDK setup and configuration” here'></textarea>
     <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap"><button class="btn" id="fbSave">Save settings</button>${saved ? '<button class="btn ghost" id="fbClear">Remove saved settings</button>' : ''}</div><p class="hint" id="fbMsg" aria-live="polite"></p>`);
   $('#fbSave').onclick = () => {
     const c = parseCfg($('#fbcfg').value);
-    if (!c || !c.apiKey || !c.databaseURL) { $('#fbMsg').textContent = 'That doesn’t look like a Firebase config with apiKey and databaseURL.'; return; }
+    if (!c) { $('#fbMsg').textContent = 'That doesn’t look like a Firebase config – it needs at least apiKey and projectId.'; return; }
     try { localStorage.setItem('glob-fbcfg', JSON.stringify(c)); } catch (x) {}
     NETP = null; closeSheet(); openOnline();
   };
