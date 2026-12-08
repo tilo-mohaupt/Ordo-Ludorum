@@ -1,43 +1,28 @@
-ORDO MUNDI – offline edition
-============================
+ORDO LUDORUM – Ordo Mundi and Ordo Temporum
+===========================================
 
-This folder is a complete copy of the game. Everything it needs – game, data,
-map, flags and fonts – is inside index.html. No internet connection and no
-Claude account are needed to play.
+The start screen (index.html) lets you pick a game. Each game lives in its own folder:
+  ordo-mundi/       Ordo Mundi, the geography ranking game
+  ordo-temporum/    Ordo Temporum, the history timeline game
 
-ON A COMPUTER (Mac, Windows, Linux) or an Android tablet
-  Open index.html in any modern browser (Safari, Chrome, Edge, Firefox).
-  That's it – it works with Wi-Fi switched off.
+Everything each game needs is inside its index.html. Once the site has been opened,
+both games also work offline.
 
 ON AN IPAD – install it as a home-screen app
-  The Files app only shows a preview of the game file and won't run it, so the folder has
-  to be put online once. After that the iPad keeps its own copy and plays offline.
+  1. Open https://tilo-mohaupt.github.io/ordo-ludorum/ in Safari.
+  2. Tap Share → "Add to Home Screen" → Add.
+  3. Open Ordo Ludorum from the home screen once while online.
+  From then on both games start without internet.
 
-  1. Put this folder on a free web host that uses https, for example:
-     - GitHub Pages: create a free account, make a new public repository,
-       upload all files of this folder (index.html must be at the top level),
-       then Settings → Pages → Deploy from branch "main", folder "/ (root)".
-       After a minute your game is at https://YOUR-NAME.github.io/REPOSITORY/
-     - Netlify or Cloudflare Pages: both let you drag and drop this folder.
-  2. On the iPad, open that address in Safari (not inside another app).
-  3. Tap the Share button → "Add to Home Screen" → Add.
-  4. Open Ordo Mundi from the home screen once while online.
-     From now on it starts without internet, full screen, like an app.
+Shared between both games on one device: the chosen style, saved games and pasted Firebase settings.
 
-  Good to know
-  - Saved games and player names live on that iPad only.
-  - If you delete the home-screen icon, the offline copy goes with it –
-    just add it again from the web address.
-  - The web host is only needed for installing. You can delete the site
-    afterwards, but then you can't reinstall without putting it up again.
-  - Use iPadOS 15 or newer. Turn Auto-Lock up (Settings → Display &
-    Brightness) so the screen stays on during a game.
+ONLINE PLAY AND THE SHARED HISTORY (Firebase)
+  firebase-config.json   the settings copied from the Firebase console (both games read it from here)
+  firebase-rules.json    paste into Realtime Database → Rules → Publish
+  Database paths: rooms/ and history/ (Ordo Mundi), temporum/rooms/ and temporum/history/ (Ordo Temporum).
 
 Files
-  index.html             the whole game
-  manifest.webmanifest   app name and icon for the home screen
-  sw.js                  keeps the offline copy on the iPad
-  icon-*.png             home-screen icons
+  index.html, manifest.webmanifest, icon-*.png   the start screen and home-screen app
+  sw.js                                          keeps the offline copy of the whole site
 
-Data compiled December 2026 – see the print-and-play PDF for sources.
 For private use.

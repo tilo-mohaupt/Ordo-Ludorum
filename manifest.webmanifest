@@ -1,6 +1,6 @@
 {
- "name": "Ordo Mundi",
- "short_name": "Ordo Mundi",
+ "name": "Ordo Ludorum",
+ "short_name": "Ordo Ludorum",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
