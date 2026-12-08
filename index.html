@@ -56,7 +56,7 @@ header .hb{min-height:40px;padding:0 14px;border-radius:10px;border:1.5px solid 
 header .round{font-weight:600;font-size:14px;opacity:.85}
 header .hb .ico{display:none}
 @media(max-width:600px){header h1{font-size:21px}header .hb{padding:0 10px;min-width:40px;justify-content:center}header .hb .lbx{display:none}header .hb .ico{display:inline-flex}}
-@media(max-width:480px){header #hAll{display:none}header{gap:6px;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}header h1{font-size:19px;gap:7px}header .hb{min-width:38px;padding:0 8px}}
+@media(max-width:480px){header h1 .htx{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}header #hAll{display:none}header{gap:6px;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}header h1{font-size:19px;gap:7px}header .hb{min-width:38px;padding:0 8px}}
 main{padding-bottom:env(safe-area-inset-bottom)}
 
 /* intro */
@@ -132,6 +132,7 @@ main{padding-bottom:env(safe-area-inset-bottom)}
 .tc .yr{font:var(--nw) calc(var(--cw)*.235)/1 var(--num);font-variant-numeric:tabular-nums;margin:calc(var(--cw)*.1) 4px 0;letter-spacing:-.02em;white-space:nowrap}
 .tc .yr small{font-size:.5em;font-weight:700;letter-spacing:0;margin-left:2px}
 .tc .yr small.pre,.mc .yr small.pre{margin:0 3px 0 0}
+.tc .yr small.bc{font-size:.4em;margin-left:3px}.mc .yr small.bc{font-size:.36em;margin-left:4px}
 .mc .yr small{font-size:.45em;margin-left:3px}
 .tc .yr .ca{display:block;font-size:.42em;font-weight:700;letter-spacing:.02em;margin-bottom:2px;color:var(--cardMuted)}
 .tc .tt{font:var(--dw) calc(var(--cw)*.118)/1.18 var(--display);padding:calc(var(--cw)*.06) 7px 7px;flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden}
@@ -337,6 +338,188 @@ textarea#fbcfg{width:100%;min-height:130px;border-radius:10px;border:1.5px solid
 .hi-tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:6px;border:1px solid var(--line);margin-left:8px;vertical-align:1px}
 @media(max-width:640px){.hi-bar{grid-template-columns:1fr auto;gap:4px 10px}.hi-bar .pbar{grid-column:1/-1;order:3}}
 </style>
+<script>// Ordo Ludorum start screen – German texts (keys are the English texts on the page).
+window.I18N_DE = Object.assign(window.I18N_DE || {}, {
+  'Style': 'Stil', 'Close': 'Schließen', 'Pick a game': 'Wähle ein Spiel',
+  'Two quiz games for the table – one about the world, one about history. Play together on one device, against the computer or online with friends.':
+    'Zwei Quizspiele für den Tisch – eines über die Welt, eines über die Geschichte. Spielt zusammen an einem Gerät, gegen den Computer oder online mit Freunden.',
+  '“The order of the world”': '„Die Ordnung der Welt“', '“The order of the times”': '„Die Ordnung der Zeiten“',
+  'Rank the countries on the table: which has the most tourists, the highest mountain, the warmest weather? The closer you tip, the further you move – and hurdles test maps, flags and capitals.':
+    'Bring die Länder auf dem Tisch in eine Rangfolge: Welches hat die meisten Touristen, den höchsten Berg, das wärmste Wetter? Je genauer dein Tipp, desto weiter ziehst du – und Hürden prüfen Landkarten, Flaggen und Hauptstädte.',
+  'Draw an event and slide it into your timeline – before or after the Moon landing? Place it right and keep the card. Tokens let you skip, buy, or steal a card when a rival gets it wrong.':
+    'Zieh ein Ereignis und schieb es in deine Zeitleiste – vor oder nach der Mondlandung? Liegt es richtig, behältst du die Karte. Mit Chips kannst du überspringen, kaufen oder eine Karte schnappen, wenn jemand danebenliegt.',
+  'countries': 'Länder', 'categories': 'Kategorien', 'hurdle types': 'Hürdentypen', 'events': 'Ereignisse', 'game modes': 'Spielmodi',
+  'France': 'Frankreich', 'Japan': 'Japan', 'Germany': 'Deutschland',
+  'The first powered flight': 'Der erste Motorflug', 'Columbus reaches the Americas': 'Kolumbus erreicht Amerika', 'The storming of the Bastille': 'Sturm auf die Bastille', 'Humans land on the Moon': 'Menschen landen auf dem Mond',
+  'Play Ordo Mundi': 'Ordo Mundi spielen', 'Play Ordo Temporum': 'Ordo Temporum spielen',
+  'Game in progress · round {n:d}': 'Spiel läuft · Runde {n}', 'Game in progress': 'Spiel läuft', 'Practice in progress': 'Training läuft',
+  'Both games work offline once this page has been opened. To install on an iPad, open this page in Safari, tap Share and then “Add to Home Screen”. Your style, saved games and Firebase settings are shared by both games on this device.':
+    'Beide Spiele funktionieren offline, sobald diese Seite einmal geöffnet wurde. Zum Installieren auf dem iPad öffne diese Seite in Safari, tippe auf Teilen und dann auf „Zum Home-Bildschirm“. Stil, Sprache, gespeicherte Spiele und Firebase-Einstellungen gelten auf diesem Gerät für beide Spiele.',
+  'Used by both games on this device.': 'Gilt auf diesem Gerät für beide Spiele.',
+  'Mediterranean': 'Mediterran', 'Night flight': 'Nachtflug', 'Swiss modern': 'Schweizer Moderne',
+  'Sand, Aegean blue and terracotta – warm and light.': 'Sand, Ägäisblau und Terrakotta – warm und hell.',
+  'Deep blue with mint and pink – easy on the eyes in the evening.': 'Tiefblau mit Mint und Pink – angenehm für die Augen am Abend.',
+  'White, blue and signal red – clean and sharp.': 'Weiß, Blau und Signalrot – klar und scharf.',
+});
+</script>
+<script>/* Ordo Ludorum language layer – shared by the start screen, Ordo Mundi and Ordo Temporum (keep the copies identical).
+   The language is chosen per device and stored in localStorage 'glob-lang' ('en' or 'de'); without a choice it follows the device language.
+   Pages are written in English. In German, every text the page draws is looked up in the page's dictionary as it appears:
+   - window.I18N_DE = { 'English text': 'Deutscher Text', 'Waiting for {name}…': 'Warten auf {name}…', ... }
+     {x} matches any text; {x:d} only a number; {x:t} also translates what it matched; {x:n} turns an English number into a German one.
+   - Exact matches are checked first, then patterns (longest key first).
+   - Elements with translate="no" (or inside one) are left alone, e.g. player names.
+   Data such as country names or event cards is switched by the page itself (I18N.lang), so lists sort correctly. */
+(() => {
+  const KEY = 'glob-lang';
+  const pick = () => {
+    let k = null; try { k = localStorage.getItem(KEY); } catch (e) {}
+    if (k === 'de' || k === 'en') return k;
+    const l = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
+    return /^de\b/i.test(l) ? 'de' : 'en';
+  };
+  let LANG = pick();
+  const EXACT = new Map(), PATS = [];
+  let built = false;
+  const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  function build() {
+    if (built) return; built = true;
+    const D = window.I18N_DE || {};
+    const pats = [];
+    for (const [k, v] of Object.entries(D)) {
+      if (!/\{\w+(?::\w)?\}/.test(k)) { EXACT.set(k, v); continue; }
+      const names = [];
+      const src = k.split(/(\{\w+(?::\w)?\})/).map(part => {
+        const m = part.match(/^\{(\w+)(?::(\w))?\}$/);
+        if (!m) return reEsc(part);
+        names.push([m[1], m[2] || '']); return m[2] === 'd' ? '([+\\-−]?\\d[\\d.,]*)' : '([\\s\\S]+?)';
+      }).join('');
+      pats.push({ re: new RegExp('^' + src + '$'), names, out: v, len: k.replace(/\{[^}]+\}/g, '').length });
+    }
+    pats.sort((a, b) => b.len - a.len);
+    PATS.push(...pats);
+  }
+  const deNum = s => s.replace(/(\d),(\d{3})/g, '$1\u0001$2').replace(/(\d)\.(\d)/g, '$1,$2').replace(/\u0001/g, '.');
+  // English number formats only: 1,234,567 or 1,234.5 or 13.0 / 0.32 (one or two decimals, so a German 1.001 is never touched)
+  const isNum = s => /^[+\-−]?\d{1,3}(?:,\d{3})+(?:\.\d+)?$|^[+\-−]?\d+\.\d{1,2}$/.test(s);
+  function tr(core, depth = 0) {
+    if (depth > 3) return core;
+    build();
+    const ex = EXACT.get(core); if (ex !== undefined) return ex;
+    if (isNum(core)) return deNum(core);
+    if (!/[A-Za-z]/.test(core)) return core;
+    for (const p of PATS) {
+      const m = core.match(p.re); if (!m) continue;
+      const vals = {};
+      p.names.forEach(([n, mod], i) => { let v = m[i + 1]; if (mod === 't') v = tr(v.trim(), depth + 1); else if (mod === 'n') v = deNum(v); vals[n] = v; });
+      // a year like "537 n. Chr." at the end of a sentence must not get a second full stop
+      return p.out.replace(/\{(\w+)\}/g, (_, n) => vals[n] !== undefined ? vals[n] : '').replace(/Chr\.\./g, 'Chr.');
+    }
+    return core;
+  }
+  const trText = s => {
+    const m = s.match(/^(\s*)([\s\S]*?)(\s*)$/);
+    if (!m[2]) return s;
+    const r = tr(m[2]);
+    return r === m[2] ? s : m[1] + r + m[3];
+  };
+  // translate(text, vars) for code that builds text itself; returns English when the page is in English
+  const t = (s, vars) => {
+    let r = LANG === 'de' ? tr(s) : s;
+    if (vars) r = r.replace(/\{(\w+)\}/g, (_, n) => vars[n] !== undefined ? vars[n] : '').replace(/Chr\.\./g, 'Chr.');
+    return r;
+  };
+
+  /* ---- applying it to the page ---- */
+  const ORIG = new WeakMap();     // text node -> English text, so switching back is possible
+  const OUT = new WeakMap();      // text node -> the German we put there (never translate our own output again)
+  const AORIG = new WeakMap();    // element -> { attr: English }
+  const ATTRS = ['aria-label', 'placeholder', 'title'];
+  const skip = el => !!(el && el.closest && el.closest('[translate="no"],script,style,textarea,code'));
+  let busy = false;
+  function doText(n) {
+    const s = n.data;
+    if (OUT.get(n) === s || s.length > 5000 || skip(n.parentElement)) return;
+    const r = trText(s);
+    if (r !== s) { if (!ORIG.has(n)) ORIG.set(n, s); OUT.set(n, r); n.data = r; }
+  }
+  function doAttrs(el) {
+    if (skip(el)) return;
+    for (const a of ATTRS) {
+      const v = el.getAttribute && el.getAttribute(a); if (!v) continue;
+      const o = AORIG.get(el) || {};
+      if (o['>' + a] === v) continue;                       // our own output
+      const r = trText(v);
+      if (r !== v) { if (!(a in o)) o[a] = v; o['>' + a] = r; AORIG.set(el, o); el.setAttribute(a, r); }
+    }
+  }
+  function walk(root) {
+    if (root.nodeType === 3) { doText(root); return; }
+    if (root.nodeType !== 1 && root.nodeType !== 9 && root.nodeType !== 11) return;
+    if (root.nodeType === 1) { if (skip(root)) return; doAttrs(root); }
+    const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, {
+      acceptNode: n => n.nodeType === 1 && /^(SCRIPT|STYLE|TEXTAREA)$/.test(n.tagName) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+    let n; while ((n = tw.nextNode())) { if (n.nodeType === 3) doText(n); else doAttrs(n); }
+  }
+  function restore(root) {
+    const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+    let n; while ((n = tw.nextNode())) {
+      if (n.nodeType === 3) { if (ORIG.has(n)) { n.data = ORIG.get(n); ORIG.delete(n); OUT.delete(n); } }
+      else { const o = AORIG.get(n); if (o) { for (const a in o) if (a[0] !== '>') n.setAttribute(a, o[a]); AORIG.delete(n); } }
+    }
+  }
+  const mo = new MutationObserver(list => {
+    if (LANG !== 'de' || busy) return;
+    busy = true;
+    try {
+      for (const m of list) {
+        if (m.type === 'childList') m.addedNodes.forEach(walk);
+        else if (m.type === 'characterData') doText(m.target);
+        else if (m.type === 'attributes') doAttrs(m.target);
+      }
+    } finally { busy = false; }
+  });
+  mo.observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+
+  /* ---- the flag switch ---- */
+  const FLAGS = {
+    en: '<svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="i18n-uk-s"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="i18n-uk-t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#i18n-uk-s)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#i18n-uk-t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>',
+    de: '<svg viewBox="0 0 5 3" aria-hidden="true"><path d="M0 0h5v1H0z" fill="#000"/><path d="M0 1h5v1H0z" fill="#DD0000"/><path d="M0 2h5v1H0z" fill="#FFCE00"/></svg>',
+  };
+  const flagsHTML = () => `<span class="langsw" role="group" aria-label="Language / Sprache" translate="no">${['en', 'de'].map(k => `<button type="button" class="lang-b" data-setlang="${k}" aria-pressed="${k === LANG}" aria-label="${k === 'en' ? 'English' : 'Deutsch'}" title="${k === 'en' ? 'English' : 'Deutsch'}">${FLAGS[k]}</button>`).join('')}</span>`;
+  const CSS = `.langsw{display:inline-flex;align-items:center;gap:2px;padding:2px;border-radius:10px;border:1.5px solid var(--headLine,rgba(255,255,255,.35));flex:none}
+.lang-b{width:38px;height:34px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:8px;background:transparent;padding:0;cursor:pointer;opacity:.5;transition:opacity .15s,background .15s}
+.lang-b svg{width:24px;height:16px;display:block;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.lang-b[aria-pressed=true]{opacity:1;background:rgba(255,255,255,.2)}
+.lang-b:hover{opacity:.85}.lang-b:focus-visible{outline:3px solid var(--focus,#d9a841);outline-offset:1px}
+@media(max-width:480px){.lang-b{width:32px}.lang-b svg{width:21px;height:14px}}`;
+  const listeners = [];
+  function setLang(k) {
+    if (k !== 'en' && k !== 'de') return;
+    try { localStorage.setItem(KEY, k); } catch (e) {}
+    if (k === LANG) return;
+    LANG = k;
+    document.documentElement.lang = k;
+    if (k === 'en') restore(document.documentElement);
+    document.querySelectorAll('[data-setlang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.setlang === k));
+    listeners.forEach(f => { try { f(k); } catch (e) { console.error(e); } });   // the page draws itself again …
+    if (k === 'de') walk(document.documentElement);                                 // … and anything left over is translated
+  }
+  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-setlang]'); if (b) setLang(b.dataset.setlang); });
+  window.I18N = {
+    get lang() { return LANG; },
+    t, setLang, flagsHTML,
+    onChange: f => listeners.push(f),
+    locale: () => LANG === 'de' ? 'de-DE' : 'en-GB',
+    num: n => Number(n).toLocaleString(LANG === 'de' ? 'de-DE' : 'en-GB'),
+    translateNow: () => { if (LANG === 'de') walk(document.documentElement); },
+  };
+  document.documentElement.lang = LANG;
+  const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
+  const go = () => { if (LANG === 'de') walk(document.documentElement); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
+</script>
 <style>
 /* VOICE: the lid of a games box – two games side by side on the same kitchen table.
    IDEA: the shelf you pick a game from; each tile shows the game's own cards.
@@ -387,8 +570,9 @@ textarea#fbcfg{width:100%;min-height:130px;border-radius:10px;border:1.5px solid
 </head>
 <body>
 <header>
-  <h1><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="2.8" y="6.2" width="10.5" height="14" rx="2" transform="rotate(-10 8 13)"/><rect x="10.4" y="3.8" width="10.5" height="14" rx="2" transform="rotate(8 15.6 10.8)"/></svg>Ordo Ludorum</h1>
+  <h1 translate="no"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="2.8" y="6.2" width="10.5" height="14" rx="2" transform="rotate(-10 8 13)"/><rect x="10.4" y="3.8" width="10.5" height="14" rx="2" transform="rotate(8 15.6 10.8)"/></svg>Ordo Ludorum</h1>
   <button class="hb" id="hStyle"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.6 0-1.1-1-1.5-1-2.5 0-1 .8-1.7 1.8-1.7h2.6A3.9 3.9 0 0 0 21 11.3C21 6.6 17 3 12 3z"/><circle cx="7.6" cy="11.2" r="1.15"/><circle cx="10.2" cy="7.2" r="1.15"/><circle cx="14.6" cy="7.4" r="1.15"/></svg>Style</button>
+  <span id="langSlot"></span>
 </header>
 <main class="shelf">
   <h2>Pick a game</h2>
@@ -452,6 +636,11 @@ const om = get('glob-game4'), ot = get('temp-save');
 if (om && om.phase !== 'end' && !om.room) $('#sMundi').innerHTML = `<b>●</b> Game in progress${om.round ? ' · round ' + om.round : ''}`;
 if (ot && ot.phase !== 'end' && !ot.online) $('#sTemporum').innerHTML = `<b>●</b> ${ot.mode === 'solo' ? 'Practice' : 'Game'} in progress`;
 const close = () => { $('#ov').hidden = true; };
+const L18 = window.I18N;
+if (L18) {
+  $('#langSlot').outerHTML = L18.flagsHTML();
+  L18.onChange(() => { if (!$('#ov').hidden) $('#hStyle').onclick(); });
+}
 $('#hStyle').onclick = () => {
   $('#sheet').innerHTML = `<button class="btn ghost x">Close</button><h2>Style</h2><p class="hint">Used by both games on this device.</p>
     <div class="stylelist">${STYLES.map(([k, n, d, sw]) => `<button data-pal="${k}" aria-pressed="${k === PAL}"><span class="dots">${sw.map(c => `<i style="background:${c}"></i>`).join('')}</span><span><b>${n}</b><small>${d}</small></span></button>`).join('')}</div>`;
