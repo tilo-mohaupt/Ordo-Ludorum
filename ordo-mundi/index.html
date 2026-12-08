@@ -1125,6 +1125,8 @@ textarea#fbcfg{width:100%;min-height:130px;border-radius:10px;border:1.5px solid
 .hi-lab{display:flex;align-items:center;gap:7px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hi-lab svg{flex:none}
 .hi-val{color:var(--muted);font-weight:600;text-align:right;white-space:nowrap}
 .hi-sub{grid-column:1/-1;margin:-5px 0 2px;font-size:13px;color:var(--muted);font-weight:600;padding-left:23px}
+.hi-grp{display:grid;gap:5px}.hi-grp+.hi-grp{margin-top:5px}
+.hi-subrow{font-size:13px;color:var(--muted);font-weight:600}.hi-subrow .hi-lab{padding-left:23px}.hi-subrow .pbar{height:6px;opacity:.7}
 .hi-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:420px;gap:10px;margin:0 0 12px}
 .hi-games{border-top:1px solid var(--line)}
 .hi-game{display:block;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);padding:11px 6px;color:inherit;font:inherit}
@@ -1133,7 +1135,7 @@ textarea#fbcfg{width:100%;min-height:130px;border-radius:10px;border:1.5px solid
 .hi-game .hp{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:4px;font-size:15px}
 .hi-pp b{display:inline-block;min-width:14px}.hi-pp small{color:var(--muted);font-weight:600}.hi-pp.win{font-weight:800}
 .hi-tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:6px;border:1px solid var(--line);margin-left:8px;vertical-align:1px}
-@media(max-width:640px){.hi-bar{grid-template-columns:1fr auto;gap:4px 10px}.hi-bar .pbar{grid-column:1/-1;order:3}.hi-bar .hi-sub{order:4;margin-top:0;padding-left:0}}
+@media(max-width:640px){.hi-bar{grid-template-columns:1fr auto;gap:4px 10px}.hi-bar .pbar{grid-column:1/-1;order:3}.hi-bar .hi-sub{order:4;margin-top:0;padding-left:0}.hi-subrow .pbar{margin-left:23px}}
 @media(max-width:600px){.prtypes{grid-template-columns:1fr 1fr;gap:8px}.prt{flex-direction:column;align-items:flex-start;gap:8px;padding:10px;min-height:0}.prt .prtx{width:100%}.prtop .prst#prScore{order:3;width:100%}}
 </style>
 <section id="end" hidden></section>
@@ -2871,12 +2873,14 @@ function hStats(games) {
 const hsum = hs => Object.values(hs || {}).reduce((t, v) => [t[0] + (v[0] || 0), t[1] + (v[1] || 0)], [0, 0]);
 const hExp = hs => { const o = Object.entries(hs || {}).reduce((t, [k, v]) => FIXED[k] ? t : [t[0] + (v[2] || 0), t[1] + (v[3] || 0)], [0, 0]); return o[1] ? ` <small class="hi-cpu">(expert ${o[0]} of ${o[1]})</small>` : ''; };
 const hFrac = (a, b) => `${a} of ${b} · ${pct(a, b)}`;
-function hSplit(k, v) {   // one type: multiple choice vs expert
-  if (FIXED[k]) return `${esc(FIXED[k])}`;
-  const parts = [];
-  if (v[5]) parts.push(`Multiple choice ${hFrac(v[4], v[5])}`);
-  if (v[3]) parts.push(`Expert ${hFrac(v[2], v[3])}`);
-  return parts.join('<span class="hi-dot"> · </span>');
+const hRow = (lab, v, cls = '') => `<div class="hi-bar${cls}"><span class="hi-lab">${lab}</span><span class="pbar"><i style="width:${(100 * v[0] / v[1]).toFixed(0)}%"></i></span><span class="hi-val">${hFrac(v[0], v[1])}</span></div>`;
+function hTypeRows(k, v) {   // one hurdle type: the total, then indented rows for multiple choice and expert
+  const T = HT[k] || { n: k, g: 'cap', i: 'star' };
+  const head = hRow(`<span style="color:var(--${T.g}Fg,var(--${T.g}))">${ic(T.i, 16, 2)}</span> ${esc(T.n)}`, v);
+  if (FIXED[k]) return `<div class="hi-grp">${head}<div class="hi-bar hi-subrow"><span class="hi-lab">${esc(FIXED[k])}</span></div></div>`;
+  // v = [right, asked, expert right, expert asked, multiple-choice right, multiple-choice asked]; older games have no multiple-choice fields
+  const mc = v[5] != null ? [v[4] || 0, v[5]] : [v[0] - (v[2] || 0), v[1] - (v[3] || 0)], ex = [v[2] || 0, v[3] || 0];
+  return `<div class="hi-grp">${head}${mc[1] > 0 ? hRow('Multiple choice', mc, ' hi-subrow') : ''}${ex[1] ? hRow('Expert', ex, ' hi-subrow') : ''}</div>`;
 }
 function hSplitLine(hs) {   // all types: multiple choice vs expert (tap-only types count as neither)
   let c = [0, 0], o = [0, 0];
@@ -2923,7 +2927,7 @@ function hPlayerHTML(s) {
     <div class="hi-tiles">${tiles.map(([v, l]) => `<div class="hi-tile"><b>${v}</b><span>${l}</span></div>`).join('')}</div>
     <p class="hi-sec">Recent games</p><div class="hi-recent">${recent}</div>
     <p class="hi-sec">Tips by category</p>${cats.length ? `${worst.length ? '<p class="hint" style="margin:0 0 6px">Best</p>' : ''}<div class="hi-bars">${best.map(catRow).join('')}</div>${worst.length ? `<p class="hint" style="margin:12px 0 6px">Weakest</p><div class="hi-bars">${worst.map(catRow).join('')}</div>` : ''}<p class="hint" style="margin-top:8px">Average points per tip (3 = always exact), for categories tipped at least twice.</p>` : '<p class="hint">Not enough tips yet.</p>'}
-    <p class="hi-sec">Hurdles by type</p>${hts.length ? `${hSplitLine(s.hs)}<div class="hi-bars">${hts.map(k => { const v = s.hs[k], T = HT[k] || { n: k, g: 'cap', i: 'star' }; return `<div class="hi-bar"><span class="hi-lab"><span style="color:var(--${T.g}Fg,var(--${T.g}))">${ic(T.i, 16, 2)}</span> ${esc(T.n)}</span><span class="pbar"><i style="width:${(100 * v[0] / v[1]).toFixed(0)}%"></i></span><span class="hi-val">${v[0]} of ${v[1]} · ${pct(v[0], v[1])}</span>${hSplit(k, v) ? `<span class="hi-sub">${hSplit(k, v)}</span>` : ''}</div>`; }).join('')}</div>` : '<p class="hint">No hurdles answered yet.</p>'}
+    <p class="hi-sec">Hurdles by type</p>${hts.length ? `${hSplitLine(s.hs)}<div class="hi-bars">${hts.map(k => hTypeRows(k, s.hs[k])).join('')}</div>` : '<p class="hint">No hurdles answered yet.</p>'}
     <p class="hi-sec">Head-to-head</p>${vs.length ? `<div class="hi-bars">${vs.map(v => { const n = v.w + v.l + v.d; return `<div class="hi-bar"><span class="hi-lab">vs <b>${esc(v.name)}</b></span><span class="pbar hi-h2h"><i style="width:${(100 * v.w / n).toFixed(0)}%"></i><i class="d" style="width:${(100 * v.d / n).toFixed(0)}%"></i></span><span class="hi-val">ahead ${v.w} · behind ${v.l}${v.d ? ` · level ${v.d}` : ''}</span></div>`; }).join('')}</div><p class="hint" style="margin-top:8px">Counts the games you played together: who finished higher.</p>` : '<p class="hint">No games against other people yet.</p>'}`;
 }
 function hGamesHTML(games) {
