@@ -287,8 +287,8 @@ textarea#fbcfg{width:100%;min-height:130px;border-radius:10px;border:1.5px solid
 .linkb{background:none;border:0;color:inherit;text-decoration:underline;font:inherit;font-weight:600;padding:0;min-height:0;cursor:pointer}
 
 /* history – same look as Ordo Mundi's */
-.pbar{display:block;height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:6px}
-.pbar i{display:block;height:100%;background:var(--ok);border-radius:3px;transition:width .4s}
+.hpb{display:block;height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:6px}
+.hpb i{display:block;height:100%;background:var(--ok);border-radius:3px;transition:width .4s}
 .hi-root{min-height:min(60vh,560px)}
 .hi-root h2{margin-bottom:4px}
 .hi-stat{font-size:14px;color:var(--muted);margin:0 0 12px}
@@ -322,8 +322,8 @@ textarea#fbcfg{width:100%;min-height:130px;border-radius:10px;border:1.5px solid
 .hi-place.p3{background:#b8794a;border-color:#b8794a;color:#1e1007}
 .hi-bars{display:grid;gap:9px}
 .hi-bar{display:grid;grid-template-columns:minmax(150px,230px) minmax(60px,1fr) minmax(120px,auto);gap:12px;align-items:center;font-size:14px}
-.hi-bar .pbar{margin:0;height:9px;border-radius:5px;display:flex}
-.hi-bar .pbar i{border-radius:0}
+.hi-bar .hpb{margin:0;height:9px;border-radius:5px;display:flex}
+.hi-bar .hpb i{border-radius:0}
 .hi-h2h i.d{background:var(--muted);opacity:.5}
 .hi-lab{display:flex;align-items:center;gap:7px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hi-lab .kd{width:22px;height:22px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;background:var(--k);color:var(--ki);flex:none}
@@ -337,7 +337,7 @@ textarea#fbcfg{width:100%;min-height:130px;border-radius:10px;border:1.5px solid
 .hi-pp small{color:var(--muted);font-weight:600}
 .hi-pp.win{font-weight:800}
 .hi-tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:6px;border:1px solid var(--line);margin-left:8px;vertical-align:1px}
-@media(max-width:640px){.hi-bar{grid-template-columns:1fr auto;gap:4px 10px}.hi-bar .pbar{grid-column:1/-1;order:3}}
+@media(max-width:640px){.hi-bar{grid-template-columns:1fr auto;gap:4px 10px}.hi-bar .hpb{grid-column:1/-1;order:3}}
 </style>
 <script>// Ordo Temporum – German texts. Keys are the English texts exactly as the game draws them (see lang.js for {placeholders}).
 window.I18N_DE = Object.assign(window.I18N_DE || {}, {
@@ -1834,7 +1834,7 @@ function hPlayerHTML(s) {
   const tiles = [[s.games, s.games === 1 ? 'game' : 'games'], [s.wins, s.wins === 1 ? 'win' : 'wins'], [pct(s.wins, s.games), 'win rate'], [(s.place / s.games).toFixed(1), 'average place'],
     [pct(s.pl[0], s.pl[1]), `placed right · ${hFrac(s.pl)}`], [pct(s.g[0], s.g[1]), `year guesses close · ${hFrac(s.g)}`], [s.ch[1] ? `${s.ch[0]}/${s.ch[1]}` : '–', 'challenges won'], [s.b, s.b === 1 ? 'card bought' : 'cards bought']];
   const recent = s.rec.slice(-14).reverse().map(r => `<button class="hi-place${r.place <= 3 ? ' p' + r.place : ''}" data-hg="${esc(r.id)}" title="${esc(fmtWhen(r.t))}"><b>${ordn(r.place)}</b><small>of ${r.of}</small></button>`).join('');
-  const bar = (lab, v) => `<div class="hi-bar"><span class="hi-lab">${lab}</span><span class="pbar"><i style="width:${(100 * v[0] / v[1]).toFixed(0)}%"></i></span><span class="hi-val">${v[0]} of ${v[1]} · ${pct(v[0], v[1])}</span></div>`;
+  const bar = (lab, v) => `<div class="hi-bar"><span class="hi-lab">${lab}</span><span class="hpb"><i style="width:${(100 * v[0] / v[1]).toFixed(0)}%"></i></span><span class="hi-val">${v[0]} of ${v[1]} · ${pct(v[0], v[1])}</span></div>`;
   const cats = CATS.filter(c => s.cats[c.k] && s.cats[c.k][1] >= 2).sort((a, b) => s.cats[b.k][0] / s.cats[b.k][1] - s.cats[a.k][0] / s.cats[a.k][1]);
   const eras = ERAS.filter(e => s.eras[e.k] && s.eras[e.k][1] >= 2);
   const vs = Object.values(s.vs).sort((a, b) => (b.w + b.l + b.d) - (a.w + a.l + a.d) || a.name.localeCompare(b.name));
@@ -1844,7 +1844,7 @@ function hPlayerHTML(s) {
     <p class="hi-sec">Placed right by category</p>${cats.length ? `<div class="hi-bars">${cats.map(c => bar(`<span class="kd" style="${kvar(c.k)}">${ic(c.k, 14, 2.1)}</span> ${esc(c.n)}`, s.cats[c.k])).join('')}</div>` : '<p class="hint">Not enough cards placed yet.</p>'}
     <p class="hi-sec">Placed right by era</p>${eras.length ? `<div class="hi-bars">${eras.map(e => bar(`${esc(e.n)}${e.s ? ` <small class="hi-cpu">${esc(e.s)}</small>` : ''}`, s.eras[e.k])).join('')}</div>` : '<p class="hint">Not enough cards placed yet.</p>'}
     <p class="hint" style="margin-top:8px">Counts the cards this player placed themselves (bought cards don’t count), for groups with at least two cards.</p>
-    <p class="hi-sec">Head-to-head</p>${vs.length ? `<div class="hi-bars">${vs.map(v => { const n = v.w + v.l + v.d; return `<div class="hi-bar"><span class="hi-lab">vs <b>${esc(v.name)}</b></span><span class="pbar hi-h2h"><i style="width:${(100 * v.w / n).toFixed(0)}%"></i><i class="d" style="width:${(100 * v.d / n).toFixed(0)}%"></i></span><span class="hi-val">ahead ${v.w} · behind ${v.l}${v.d ? ` · level ${v.d}` : ''}</span></div>`; }).join('')}</div><p class="hint" style="margin-top:8px">Counts the games you played together: who finished higher.</p>` : '<p class="hint">No games against other people yet.</p>'}`;
+    <p class="hi-sec">Head-to-head</p>${vs.length ? `<div class="hi-bars">${vs.map(v => { const n = v.w + v.l + v.d; return `<div class="hi-bar"><span class="hi-lab">vs <b>${esc(v.name)}</b></span><span class="hpb hi-h2h"><i style="width:${(100 * v.w / n).toFixed(0)}%"></i><i class="d" style="width:${(100 * v.d / n).toFixed(0)}%"></i></span><span class="hi-val">ahead ${v.w} · behind ${v.l}${v.d ? ` · level ${v.d}` : ''}</span></div>`; }).join('')}</div><p class="hint" style="margin-top:8px">Counts the games you played together: who finished higher.</p>` : '<p class="hint">No games against other people yet.</p>'}`;
 }
 function hGamesHTML(games) {
   if (!games.length) return H_EMPTY;
