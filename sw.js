@@ -1,8 +1,8 @@
 // Offline cache for the whole site: Ordo Mundi, the game picker and every game folder.
 // Each page is loaded from the network first (so uploads show up straight away) and from the cache when offline or slow.
 // A navigation gets the index.html of its own folder, so /ordo-temporum/ opens Ordo Temporum, not the page at the top.
-const CACHE = 'ordo-fb14662b1a';
-const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-180.png", "./icon-192.png", "./icon-512.png", "./ordo-temporum/", "./ordo-temporum/index.html", "./ordo-temporum/manifest.webmanifest", "./ordo-temporum/icon-180.png", "./ordo-temporum/icon-192.png", "./ordo-temporum/icon-512.png", "./ordo-mundi/", "./ordo-mundi/index.html", "./ordo-mundi/manifest.webmanifest", "./ordo-mundi/icon-180.png", "./ordo-mundi/icon-192.png", "./ordo-mundi/icon-512.png"];
+const CACHE = 'ordo-7db93565cb';
+const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-180.png", "./icon-192.png", "./icon-512.png", "./ordo-temporum/", "./ordo-temporum/index.html", "./ordo-temporum/manifest.webmanifest", "./ordo-temporum/icon-180.png", "./ordo-temporum/icon-192.png", "./ordo-temporum/icon-512.png", "./ordo-locorum/", "./ordo-locorum/index.html", "./ordo-locorum/manifest.webmanifest", "./ordo-locorum/icon-180.png", "./ordo-locorum/icon-192.png", "./ordo-locorum/icon-512.png", "./ordo-mundi/", "./ordo-mundi/index.html", "./ordo-mundi/manifest.webmanifest", "./ordo-mundi/icon-180.png", "./ordo-mundi/icon-192.png", "./ordo-mundi/icon-512.png"];
 const fresh = u => new Request(u, { cache: 'no-cache' });  // revalidate with the server, never take the browser's stale copy
 self.addEventListener('install', e => {
   // a file that isn't uploaded yet must not block the rest

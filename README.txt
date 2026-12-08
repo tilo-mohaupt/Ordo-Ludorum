@@ -1,25 +1,27 @@
-ORDO LUDORUM – Ordo Mundi and Ordo Temporum
-===========================================
+ORDO LUDORUM – Ordo Mundi, Ordo Temporum and Ordo Locorum
+=========================================================
 
 The start screen (index.html) lets you pick a game. Each game lives in its own folder:
   ordo-mundi/       Ordo Mundi, the geography ranking game
   ordo-temporum/    Ordo Temporum, the history timeline game
+  ordo-locorum/     Ordo Locorum, where and when: pin history on the world map
 
 Everything each game needs is inside its index.html. Once the site has been opened,
-both games also work offline.
+all three games also work offline.
 
 ON AN IPAD – install it as a home-screen app
   1. Open https://tilo-mohaupt.github.io/ordo-ludorum/ in Safari.
   2. Tap Share → "Add to Home Screen" → Add.
   3. Open Ordo Ludorum from the home screen once while online.
-  From then on both games start without internet.
+  From then on all three games start without internet.
 
-Shared between both games on one device: the chosen style, saved games and pasted Firebase settings.
+Shared between the games on one device: the chosen style, the language and pasted Firebase settings.
 
 ONLINE PLAY AND THE SHARED HISTORY (Firebase)
-  firebase-config.json   the settings copied from the Firebase console (both games read it from here)
+  firebase-config.json   the settings copied from the Firebase console (all games read it from here)
   firebase-rules.json    paste into Realtime Database → Rules → Publish
-  Database paths: rooms/ and history/ (Ordo Mundi), temporum/rooms/ and temporum/history/ (Ordo Temporum).
+  Database paths: rooms/ and history/ (Ordo Mundi), temporum/rooms/ and temporum/history/ (Ordo Temporum),
+  locorum/rooms/ and locorum/history/ (Ordo Locorum).
 
 Files
   index.html, manifest.webmanifest, icon-*.png   the start screen and home-screen app
