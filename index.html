@@ -61,6 +61,7 @@ header .round{font-weight:600;font-size:14px;opacity:.85}
   <span class="round" id="roundLbl"></span>
   <button class="hb" id="bStyle" aria-label="Change style"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg>Style</button>
   <button class="hb" id="bRules">Rules</button>
+  <button class="hb" id="bHist">History</button>
   <button class="hb" id="bDeck">All countries</button>
   <button class="hb" id="bNew" hidden>New game</button>
 </header>
@@ -148,7 +149,7 @@ textarea#fbcfg{width:100%;min-height:130px;border-radius:10px;border:1.5px solid
       <h2>Rank the world, one round at a time</h2>
       <p class="lead">A country row, a category, a guess: which of these has the most tourists, the highest mountain, the warmest weather? The closer you tip, the further you move – and hurdles on the track test your knowledge of maps, flags, capitals and more. All figures from 2024–2025.</p>
       <ul class="facts" id="facts"><li><b>197</b>countries</li><li><b>35</b>categories</li><li><b>10</b>hurdle types</li><li><b>2–6</b>players</li></ul>
-      <div class="introbtns"><button class="btn big" id="newBtn">Start new game</button><button class="btn ghost big" id="olBtn">Play online</button></div>
+      <div class="introbtns"><button class="btn big" id="newBtn">Start new game</button><button class="btn ghost big" id="olBtn">Play online</button><button class="btn ghost big" id="prBtn">Practice</button></div>
       <div class="resume" id="resume"></div>
     </div>
     <div class="fan" id="fan" aria-hidden="true"></div>
@@ -310,7 +311,78 @@ textarea#fbcfg{width:100%;min-height:130px;border-radius:10px;border:1.5px solid
 .pod{flex:1;border-radius:14px 14px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:12px 6px;color:#fff;font-weight:700;text-align:center}
 .pod b{font:var(--nw) 34px var(--num)}
 </style>
+<style>
+#practice{padding:clamp(20px,3.5vw,48px) max(5vw,16px) 48px;max-width:1120px;margin:0 auto}
+.prhead{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+.prhead h2{font-size:clamp(30px,4.4vw,44px);margin-bottom:6px;outline:none}
+.prhead .sub{color:var(--muted);font-size:16px;margin:0;max-width:62ch;line-height:1.45}
+#practice .panel section+section{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}
+.prtypes{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:10px}
+.prt{display:flex;gap:12px;align-items:center;text-align:left;padding:11px 12px;border-radius:var(--rb);border:1.5px solid var(--line);background:transparent;color:inherit;min-height:66px}
+.prt[aria-pressed=true],.prt[aria-pressed=true]:hover{border-color:var(--chipOn);box-shadow:inset 0 0 0 2px var(--chipOn)}
+.prt .kc{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none}
+.prt .prtx{flex:1;min-width:0}.prt b{display:block;font-size:15px}
+.prt small{display:block;color:var(--muted);font-size:13px;margin-top:2px;font-weight:600}
+.pbar{display:block;height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:6px}
+.pbar i{display:block;height:100%;background:#2f9e63;border-radius:3px;transition:width .4s}
+.prgo{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:20px}
+.prtop{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.prtop .badge{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:6px 12px;font-weight:800;font-size:14px}
+.prtop .prpg{flex:1;min-width:190px}
+.prtop .pbar{height:10px;border-radius:5px;margin-top:5px}.prtop .pbar i{border-radius:5px}
+.prst{font-size:14px;color:var(--muted);font-weight:600}.prst b{color:var(--ink)}
+.prq{min-height:280px}
+.prq .res .det{color:var(--ink)}
+.prnext{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.prdots{display:inline-flex;gap:4px;vertical-align:-1px;margin-right:8px}.prdots i{width:11px;height:11px;border-radius:50%;border:1.5px solid #2f9e63}.prdots i.on{background:#2f9e63}
+.prdone{text-align:center;padding:36px 16px}
+.prdone h3{font:var(--dw) clamp(28px,3.8vw,40px) var(--display);margin:0 0 8px}
+.prdone .sub{color:var(--muted);font-size:16px;margin:0 0 6px}
+.prdone .prgo{justify-content:center}
+.hi-root h2{margin-bottom:4px}
+.hi-stat{font-size:14px;color:var(--muted);margin:0 0 12px}.hi-stat.warn{color:var(--capFg,var(--cap));font-weight:600}
+.hi-tabs{margin-bottom:12px}
+.hi-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.hi-table{width:100%;border-collapse:collapse;font-size:15px}
+.hi-table th{text-align:left;font-size:13px;color:var(--muted);font-weight:700;padding:6px 10px;border-bottom:1.5px solid var(--line);white-space:nowrap}
+.hi-table td{padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.hi-table .num{text-align:right;font-variant-numeric:tabular-nums}
+.hi-table th:first-child,.hi-table td:first-child{position:sticky;left:0;background:var(--panel);z-index:1}.hi-table th:nth-child(2),.hi-table td:nth-child(2){padding-left:14px}
+.hi-root{min-height:min(60vh,560px)}
+.hi-table tr[data-hp]{cursor:pointer}.hi-table tr[data-hp]:hover td{background:var(--now)}
+.hi-table .linkb{font-weight:700;text-decoration:none}.hi-table .linkb:hover{text-decoration:underline}
+.hi-cpu{color:var(--muted);font-weight:600}
+.hi-back{margin:2px 0 12px}
+.hi-name{font:var(--dw) clamp(26px,3.4vw,34px) var(--display);margin:0 0 4px}
+.hi-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px;margin:12px 0 6px}
+.hi-tile{background:var(--field);border:1px solid var(--line);border-radius:var(--rb);padding:12px 14px}
+.hi-tile b{display:block;font:var(--nw) 26px var(--num);line-height:1.15}
+.hi-tile span{font-size:13px;color:var(--muted);font-weight:600}
+.hi-sec{margin:22px 0 10px;font-size:16px;font-weight:800}
+.hi-recent{display:flex;gap:6px;flex-wrap:wrap}
+.hi-place{min-width:50px;height:50px;padding:0 6px;border-radius:10px;border:1.5px solid var(--line);display:inline-flex;flex-direction:column;align-items:center;justify-content:center;background:transparent;color:inherit;line-height:1.1}
+.hi-place b{font-size:15px}.hi-place small{font-size:11px;font-weight:600;opacity:.75}
+.hi-place.p1{background:#d4a72c;border-color:#d4a72c;color:#241a00}.hi-place.p2{background:#a7b0bd;border-color:#a7b0bd;color:#141a22}.hi-place.p3{background:#b8794a;border-color:#b8794a;color:#1e1007}
+.hi-bars{display:grid;gap:9px}
+.hi-bar{display:grid;grid-template-columns:minmax(150px,230px) minmax(60px,1fr) minmax(120px,auto);gap:12px;align-items:center;font-size:14px}
+.hi-bar .pbar{margin:0;height:9px;border-radius:5px;display:flex}.hi-bar .pbar i{border-radius:0}
+.hi-h2h i.d{background:var(--muted);opacity:.5}
+.hi-lab{display:flex;align-items:center;gap:7px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hi-lab svg{flex:none}
+.hi-val{color:var(--muted);font-weight:600;text-align:right;white-space:nowrap}
+.hi-sub{grid-column:1/-1;margin:-5px 0 2px;font-size:13px;color:var(--muted);font-weight:600;padding-left:23px}
+.hi-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:420px;gap:10px;margin:0 0 12px}
+.hi-games{border-top:1px solid var(--line)}
+.hi-game{display:block;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);padding:11px 6px;color:inherit;font:inherit}
+.hi-game:hover{background:var(--now)}
+.hi-game .hd{display:block;font-size:13px;color:var(--muted);font-weight:600}
+.hi-game .hp{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:4px;font-size:15px}
+.hi-pp b{display:inline-block;min-width:14px}.hi-pp small{color:var(--muted);font-weight:600}.hi-pp.win{font-weight:800}
+.hi-tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:6px;border:1px solid var(--line);margin-left:8px;vertical-align:1px}
+@media(max-width:640px){.hi-bar{grid-template-columns:1fr auto;gap:4px 10px}.hi-bar .pbar{grid-column:1/-1;order:3}.hi-bar .hi-sub{order:4;margin-top:0;padding-left:0}}
+@media(max-width:600px){.prtypes{grid-template-columns:1fr 1fr;gap:8px}.prt{flex-direction:column;align-items:flex-start;gap:8px;padding:10px;min-height:0}.prt .prtx{width:100%}.prtop .prst#prScore{order:3;width:100%}}
+</style>
 <section id="end" hidden></section>
+<section id="practice" hidden><div id="prHome"></div><div id="prRun" hidden></div></section>
 </main>
 
 <style>
@@ -740,6 +812,7 @@ $('#setup').addEventListener('click', e => {
   if (b.dataset.n) { readSetup(); setup.n = +b.dataset.n; renderSetup(); }
   else if (b.dataset.ln) { readSetup(); setup.ln = +b.dataset.ln; store.set('glob-setup2', setup); renderSetup(); }
   else if (b.id === 'olBtn') { openOnline(); }
+  else if (b.id === 'prBtn') { openPractice(); }
   else if (b.id === 'olEnd') { endOnline(); }
   else if (b.id === 'olRejoin') { rejoinOnline(); }
   else if (b.id === 'olLeave2') { leaveOnline(); }
@@ -780,7 +853,7 @@ function newGame() {
   while (cats.length < want) cats = extendCats(cats, keys);
   const hpool = hurdlePool();
   S = { phase: 'tip', players, round: 1, rounds, start: 0, deck: shuffle(pool.slice()), discard: [], pool: pool.length, hpool, hdeck: shuffle(hpool.slice()),
-        mode, keys, cats: mode === 'collect' ? cats.slice(0, setup.rounds) : cats, hurdles: {}, opts: { hurdles: mode !== 'free', expert: setup.expert, capMode: setup.capMode, amodes: { ...setup.amodes }, tChoice: setup.tChoice || 0, tOpen: setup.tOpen || 0, htypes: htPool().slice() }, table: [], order: [], turn: 0, hist: [], sel: null, gain: [] };
+        mode, keys, cats: mode === 'collect' ? cats.slice(0, setup.rounds) : cats, hurdles: {}, opts: { hurdles: mode !== 'free', expert: setup.expert, capMode: setup.capMode, amodes: { ...setup.amodes }, tChoice: setup.tChoice || 0, tOpen: setup.tOpen || 0, htypes: htPool().slice() }, table: [], order: [], turn: 0, hist: [], sel: null, gain: [], gid: hId(), t0: Date.now() };
   if (olh) { S.room = ONLINE.code; ONLINE.done = new Set(); ONLINE.net.update(ONLINE.code, { status: 'playing', hreq: null, hres: null }).catch(() => {}); }
   placeHurdles();
   startRound(); showGame();
@@ -1031,7 +1104,12 @@ async function reveal() {
   }
   S.table = order.map(o => o.t);
   S.gain = S.players.map(() => 0);
-  S.table.forEach(t => { if (!t.tip) return; S.gain[t.tip.p] += t.pts; if (t.pts === 3) S.players[t.tip.p].exact++; });
+  S.table.forEach(t => {
+    if (!t.tip) return; const pl = S.players[t.tip.p];
+    S.gain[t.tip.p] += t.pts; if (t.pts === 3) pl.exact++;
+    pl.tips = (pl.tips || 0) + 1; pl.tpts = (pl.tpts || 0) + t.pts;
+    const cs = pl.cats || (pl.cats = {}), c = cs[k] || (cs[k] = [0, 0, 0]); c[0]++; c[1] += t.pts; if (t.pts === 3) c[2]++;
+  });
   S.phase = 'scored'; save(); renderGame();
 }
 
@@ -1047,6 +1125,8 @@ async function movePawns() {
       const h = S.hurdles[next];
       if (h && (S.mode === 'collect' || !pl.cleared.includes(next))) {
         const ok = await hurdle(p, h);
+        const hst = pl.hs || (pl.hs = {}), he = hst[h] || (hst[h] = [0, 0, 0, 0]); while (he.length < 4) he.push(0);
+        he[1]++; if (ok) he[0]++; if (ansMode(p, h) === 'open') { he[3]++; if (ok) he[2]++; }
         if (!ok) break;
         pl.hurdles++;
         if (S.mode === 'collect') { delete S.hurdles[next]; if (!Object.keys(S.hurdles).length) placeHurdles(); }
@@ -1063,7 +1143,7 @@ async function movePawns() {
 }
 function nextRound() {
   S.table.forEach(t => S.discard.push(t.id));
-  if (gameOver()) { S.phase = 'end'; save(); return showEnd(); }
+  if (gameOver()) { S.phase = 'end'; recordGame(); save(); return showEnd(); }
   S.round++; S.start = (S.start + 1) % S.players.length; startRound(); renderGame();
 }
 
@@ -1259,6 +1339,11 @@ const QB = {
     };
   },
 };
+// how a hurdle is answered: 'open' = expert (say it, then reveal), 'choice' = tap an option; CPUs always tap
+function ansMode(p, kind) {
+  const pl = S.players[p], am = S.opts.capMode === 'mixed' ? ((S.opts.amodes || {})[kind] || 'choice') : (S.opts.capMode || 'choice');
+  return pl && !pl.cpu && am === 'open' && !FIXED[kind] ? 'open' : 'choice';
+}
 function hurdle(p, kind, presetId) {
   if (ONLINE && presetId === undefined) return onlineHurdle(p, kind);
   return new Promise(resolve => {
@@ -1266,9 +1351,9 @@ function hurdle(p, kind, presetId) {
     let id = presetId !== undefined ? presetId : drawHurdle(HOK[kind]);
     if (!id) { kind = 'cap'; id = drawHurdle(); }
     const c = BY[id], pl = S.players[p], pc = PC[pl.ci], T = HT[kind];
-    const am = S.opts.capMode === 'mixed' ? ((S.opts.amodes || {})[kind] || 'choice') : (S.opts.capMode || 'choice');
+
     const bot = pl.cpu;
-    const open = !bot && am === 'open' && !FIXED[kind];
+    const open = ansMode(p, kind) === 'open';
     const secs = bot ? 0 : (open ? S.opts.tOpen : S.opts.tChoice) || 0;
     const CH = { easy: 0.45, medium: 0.7, hard: 0.88 }, MOD = { shape: -0.1, odd: -0.1, currency: -0.1, flagname: -0.05, language: -0.05, capcountry: -0.05, spot: -0.05, neighbour: -0.05, higher: 0.05 };
     const willOk = !!bot && Math.random() < (CH[bot] || 0.7) + (MOD[kind] || 0);
@@ -1448,13 +1533,18 @@ function initMap(onPick) {
 }
 
 /* ---------- end ---------- */
-function showEnd() {
-  $('#game').hidden = true; $('#end').hidden = false; $('#roundLbl').textContent = 'Game over';
+function rankedPlayers() {
   const col = S.mode === 'collect';
   const key = pl => col ? [scoreOf(pl), pl.hurdles] : [pl.finished ? 1 : 0, pl.finished ? pl.over : pl.pos, pl.hurdles];
   const cmp = (a, b) => { const x = key(a), y = key(b); for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return y[i] - x[i]; return 0; };
   const ranked = S.players.map((pl, p) => ({ ...pl, p })).sort((a, b) => cmp(a, b) || b.exact - a.exact);
   ranked.forEach(r => { r.place = 1 + ranked.filter(o => cmp(o, r) < 0).length; });
+  return ranked;
+}
+function showEnd() {
+  $('#game').hidden = true; $('#end').hidden = false; $('#roundLbl').textContent = 'Game over';
+  const col = S.mode === 'collect';
+  const ranked = rankedPlayers();
   const top = ranked[0]; const winners = ranked.filter(r => r.place === 1);
   const names = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a[0];
   const sp = n => col ? n + (n === 1 ? ' point' : ' points') : (n >= 30 ? 'finished' : 'space ' + n);
@@ -1465,7 +1555,9 @@ function showEnd() {
     ${!col && ranked.filter(r => r.finished).length > 1 ? '<p style="color:var(--muted);font-size:15px">Several pawns reached the finish in the same round – the one with the most points left over wins.</p>' : ''}
     <div class="podium">${ranked.slice(0, 3).map((r, i) => `<div class="pod" style="height:${hs[i]}px;background:${PC[r.ci].c};color:${PC[r.ci].t};order:${[2, 1, 3][i]}"><b>${r.place}</b>${esc(r.name)}<span style="font-weight:500;font-size:14px">${sp(r.pos)}</span></div>`).join('')}</div>
     <div class="panel">${ranked.map((r, i) => `<div class="srow"><span style="width:22px;font-weight:800">${r.place}</span><span class="sw" style="background:${PC[r.ci].c}"></span><span class="nm">${esc(r.name)}</span><span class="hu">${r.exact} exact${S.mode === 'free' ? '' : ` · ${r.hurdles} ${r.hurdles === 1 ? 'hurdle' : 'hurdles'}`}</span><span class="pos">${r.pos}</span></div>`).join('')}</div>
-    <div style="display:flex;gap:12px;margin-top:22px;flex-wrap:wrap"><button class="btn" id="again">Play again, same players</button><button class="btn ghost" id="toSetup">Change players</button></div>`;
+    <div style="display:flex;gap:12px;margin-top:22px;flex-wrap:wrap"><button class="btn" id="again">Play again, same players</button><button class="btn ghost" id="toSetup">Change players</button></div>
+    ${S.recorded && isHost() ? `<p class="hint" id="hSaved" style="margin-top:14px">${hSavedFor(S.recorded)} <button class="linkb" id="hOpen2">Open history</button></p>` : ''}`;
+  if ($('#hOpen2')) $('#hOpen2').onclick = () => openHistory();
   if (ONLINE && !ONLINE.host) {
     $('#again').parentNode.innerHTML = `<span class="hint" style="margin:0;align-self:center">The host can start another game in room ${esc(ONLINE.code)}.</span><button class="btn ghost" id="olLeave3">Leave online game</button>`;
     $('#olLeave3').onclick = () => leaveOnline();
@@ -1475,7 +1567,7 @@ function showEnd() {
   $('#toSetup').onclick = () => { store.del('glob-game4'); goSetup(1); };
   if (ONLINE) { $('#toSetup').insertAdjacentHTML('afterend', '<button class="btn ghost" id="olEnd2">End online game</button>'); $('#olEnd2').onclick = () => endOnline(); }
 }
-function goSetup(step) { stopCpu(); $('#olWait').hidden = true; $('#game').hidden = true; $('#end').hidden = true; $('#setup').hidden = false; $('#bNew').hidden = true; $('#roundLbl').textContent = ''; step ? showStep(step) : showIntro(); }
+function goSetup(step) { stopCpu(); if (typeof prStopTimer === 'function') { prStopTimer(); PS = null; } $('#practice').hidden = true; $('#olWait').hidden = true; $('#game').hidden = true; $('#end').hidden = true; $('#setup').hidden = false; $('#bNew').hidden = true; $('#roundLbl').textContent = ''; step ? showStep(step) : showIntro(); }
 
 /* ---------- online play (Firebase Realtime Database) ---------- */
 // One device hosts: it owns the full game state and publishes a copy (without the decks) to rooms/<code>/state.
@@ -1514,7 +1606,7 @@ async function fbNet(cfg) {
   const [A0, A, DB] = await Promise.all([import(base + 'firebase-app.js'), import(base + 'firebase-auth.js'), import(base + 'firebase-database.js')]);
   const app = A0.initializeApp(cfg, 'ordo-' + Date.now());
   const cred = await A.signInAnonymously(A.getAuth(app));
-  const db = DB.getDatabase(app), r = p => DB.ref(db, 'rooms/' + p);
+  const db = DB.getDatabase(app), r = p => DB.ref(db, 'rooms/' + p), h = p => DB.ref(db, 'history/' + p);
   return {
     uid: cred.user.uid,
     get: async p => (await DB.get(r(p))).val(),
@@ -1523,6 +1615,9 @@ async function fbNet(cfg) {
     remove: p => DB.remove(r(p)),
     push: async (p, v) => (await DB.push(r(p), v)).key,
     on: (p, cb) => DB.onValue(r(p), snap => cb(snap.val())),
+    hget: async p => (await DB.get(h(p))).val(),
+    hset: (p, v) => DB.set(h(p), v),
+    hremove: p => DB.remove(h(p)),
   };
 }
 let NETP = null;
@@ -1755,6 +1850,354 @@ async function rejoinOnline() {
   } catch (e) { olError(e); }
 }
 
+/* ---------- practice ---------- */
+const PR_TYPES = ['cap', 'capcountry', 'flagname', 'flagpick', 'map', 'spot', 'shape', 'neighbour', 'language', 'currency'];
+const PR_REG = [['all', 'World'], ['Africa', 'Africa'], ['Americas', 'Americas'], ['Asia', 'Asia'], ['Europe', 'Europe'], ['Oceania', 'Oceania']];
+const PR_LEARN = 2, PR_ACTIVE = 5;
+const onMap = id => !!(MAP && (MAP.countries.some(x => x.i === id && (x.d || x.di)) || MAP.tiny.some(t => t.i === id)));
+const prOk = (k, id) => k === 'map' || k === 'spot' ? onMap(id) : k !== 'capcountry' && HOK[k] ? HOK[k](id) : true;
+let PR = store.get('ordo-practice') || {}, PS = null, prTimer = null;
+const pset = Object.assign({ kind: 'cap', region: 'all', set: 'all', mode: 'choice' }, store.get('ordo-prac-setup') || {});
+const prSaveSet = () => store.set('ordo-prac-setup', pset);
+const prStreak = (k, id) => (PR[k] || {})[id] || 0;
+const prPut = (k, id, v) => { (PR[k] = PR[k] || {})[id] = v; store.set('ordo-practice', PR); };
+const prPool = (k = pset.kind) => D.countries.filter(c => (pset.region === 'all' || c.region === pset.region) && (pset.set === 'all' || c.classic) && prOk(k, c.iso3)).map(c => c.iso3);
+const prLearned = (k, pool) => pool.filter(id => prStreak(k, id) >= PR_LEARN).length;
+const prWhere = () => [pset.region === 'all' ? 'World' : pset.region, pset.set === 'classic' ? 'Classic set' : ''].filter(Boolean).join(' · ');
+const prStopTimer = () => { if (prTimer) { clearTimeout(prTimer); prTimer = null; } };
+function prReset() { const k = pset.kind; if (PR[k]) { prPool().forEach(id => { delete PR[k][id]; }); store.set('ordo-practice', PR); } }
+function openPractice() {
+  if (!D || !MAP) return;
+  readSetup(); PR = store.get('ordo-practice') || {};
+  $('#setup').hidden = true; $('#practice').hidden = false;
+  prHome(); window.scrollTo(0, 0); $('#prHome h2').focus({ preventScroll: true });
+}
+function closePractice() { prStopTimer(); PS = null; $('#practice').hidden = true; $('#setup').hidden = false; showIntro(); }
+function prHome(focusSel) {
+  prStopTimer(); PS = null;
+  $('#prRun').hidden = true; $('#prRun').innerHTML = ''; $('#prHome').hidden = false;
+  if (!PR_TYPES.includes(pset.kind)) pset.kind = 'cap';
+  const k = pset.kind, T = HT[k], pool = prPool(), done = prLearned(k, pool), left = pool.length - done;
+  $('#prHome').innerHTML = `<div class="prhead"><div><h2 tabindex="-1">Practice</h2><p class="sub">Learn capitals, flags, maps and more at your own pace. A wrong answer comes back a couple of questions later; get a country right twice in a row and it counts as learned. Your progress is saved on this device.</p></div><button class="btn ghost" id="prBack">Start screen</button></div>
+  <div class="panel">
+    <section><p class="lbl">What do you want to learn?</p><div class="prtypes">${PR_TYPES.map(t => { const p = prPool(t), n = prLearned(t, p), H = HT[t]; return `<button class="prt" data-pk="${t}" aria-pressed="${t === k}"><span class="kc" style="background:var(--${H.g});color:var(--${H.g}Ink)">${ic(H.i, 22, 2)}</span><span class="prtx"><b>${H.n}</b><small>${n} of ${p.length} learned</small><span class="pbar"><i style="width:${p.length ? (100 * n / p.length).toFixed(1) : 0}%"></i></span></span></button>`; }).join('')}</div></section>
+    <section><p class="lbl">Which countries?</p><div class="chips sm">${PR_REG.map(([v, t]) => `<button class="chip" data-pr="${v}" aria-pressed="${v === pset.region}">${t}</button>`).join('')}</div><div class="chips sm">${[['all', 'All countries'], ['classic', 'Classic set']].map(([v, t]) => `<button class="chip" data-ps="${v}" aria-pressed="${v === pset.set}">${t}</button>`).join('')}</div><p class="hint">The Classic set holds the ${D.countries.filter(c => c.classic).length} best-known countries – the ones on the print-and-play cards.</p></section>
+    <section><p class="lbl">Answers</p>${FIXED[k] ? `<p class="hint">${esc(T.n)}: ${esc(FIXED[k].toLowerCase())}.</p>` : `<div class="chips sm">${[['choice', 'Multiple choice'], ['open', 'Say it, then reveal']].map(([v, t]) => `<button class="chip" data-pm="${v}" aria-pressed="${v === pset.mode}">${t}</button>`).join('')}</div><p class="hint">${pset.mode === 'open' ? 'No choices: say or think of the answer, reveal it, and tell the game honestly whether you knew it.' : 'Pick the answer from four options. Keys 1–4 work too.'}</p>`}</section>
+    <div class="prgo"><button class="btn big" id="prStart"${pool.length ? '' : ' disabled'}>${!pool.length ? 'No countries here' : left ? `Start · ${left} to learn` : 'All learned – practise again'}</button>${done ? `<button class="linkb" id="prReset">Reset progress: ${esc(T.n)} · ${esc(prWhere())}</button>` : ''}</div>
+  </div>`;
+  if (focusSel) { const f = $('#prHome').querySelector(focusSel); if (f) f.focus({ preventScroll: true }); }
+}
+function prStart() {
+  const k = pset.kind, pool = prPool(); if (!pool.length) return;
+  let todo = pool.filter(id => prStreak(k, id) < PR_LEARN);
+  if (!todo.length) { prReset(); todo = pool.slice(); }
+  const seen = PR[k] || {};
+  PS = { kind: k, open: pset.mode === 'open' && !FIXED[k], pool, total: pool.length, queue: [...shuffle(todo.filter(id => id in seen)), ...shuffle(todo.filter(id => !(id in seen)))], active: [], due: {}, retry: new Set(), step: 0, last: null, ok: 0, bad: 0 };
+  $('#prHome').hidden = true; $('#prRun').hidden = false; window.scrollTo(0, 0);
+  prNext();
+}
+function prPick() {
+  while (PS.active.length < PR_ACTIVE && PS.queue.length) { const id = PS.queue.shift(); PS.active.push(id); PS.due[id] = PS.step; }
+  if (!PS.active.length) return null;
+  const notLast = PS.active.filter(id => id !== PS.last), list = notLast.length ? notLast : PS.active;
+  const now = list.filter(id => PS.due[id] <= PS.step), base = now.length ? now : list;
+  const re = base.filter(id => PS.retry.has(id)), cand = re.length ? re : base;
+  const m = Math.min(...cand.map(id => PS.due[id])), best = cand.filter(id => PS.due[id] === m);
+  return best[Math.floor(Math.random() * best.length)];
+}
+function prTop() {
+  const n = prLearned(PS.kind, PS.pool), T = HT[PS.kind];
+  return `<div class="prtop"><span class="badge" style="background:var(--${T.g});color:var(--${T.g}Ink)">${ic(T.i, 18, 2.2)} ${T.n}</span><div class="prpg"><div class="prst"><b id="prN">${n}</b> of ${PS.total} learned · ${esc(prWhere())}</div><span class="pbar"><i id="prBar" style="width:${(100 * n / PS.total).toFixed(1)}%"></i></span></div><span class="prst" id="prScore">This session: ✓ ${PS.ok} · ✗ ${PS.bad}</span><button class="btn ghost" id="prStop">Stop</button></div>`;
+}
+function prNext() {
+  prStopTimer();
+  const id = prPick();
+  if (!id) return prDone();
+  PS.cur = id; PS.answered = false;
+  const k = PS.kind, c = BY[id], open = PS.open;
+  const Q = k === 'map' ? null : QB[k](c, open);
+  const body = k === 'map'
+    ? `<div class="hz"><div class="find">${flg(c)}Find ${esc(c.name)}</div><span class="prst">Tap the country · zoom with + / − or pinch, drag to look around</span></div><div class="mapbox" id="mapbox">${mapSVG()}${ZOOMBTNS}</div>`
+    : Q.ask + (open
+      ? `<div class="reveal" id="prRv"><p class="say">Say or think of the answer – then reveal.</p><button class="btn" id="prRev">${Q.rb}</button></div>`
+      : `<div class="opts ${Q.lay || ''}">${Q.choices.map(o => `<button data-c="${esc(o.k)}"${o.a ? ` aria-label="${esc(o.a)}"` : ''}>${o.h}</button>`).join('')}</div>`);
+  $('#prRun').innerHTML = `${prTop()}<div class="panel prq" id="prQ" data-kind="${k}" data-q="${id}">${body}<div class="res" id="prRes" aria-live="polite"></div><div class="prnext" id="prNx" hidden><button class="btn" id="prGo">Next</button><span class="prst" id="prInfo"></span></div></div>`;
+  if (k === 'map') {
+    let api = null;
+    api = initMap(t => {
+      if (PS.answered || !t) return;
+      const ok = t === id;
+      document.querySelectorAll(`#mapbox [data-i="${id}"]`).forEach(el => el.classList.add('ok'));
+      if (!ok) { document.querySelectorAll(`#mapbox [data-i="${t}"]`).forEach(el => el.classList.add('bad')); api.focus(id); }
+      const picked = !ok && ((BY[t] && BY[t].name) || (MAP.countries.find(x => x.i === t) || {}).n);
+      prResult(ok, ok ? '' : `${nm(c)} is shown in green${picked ? ` – you tapped ${esc(picked)}` : ''}.`);
+    });
+    return;
+  }
+  if (Q.init) Q.init();
+  if (open) {
+    $('#prRev').focus({ preventScroll: true });
+    $('#prRev').onclick = () => {
+      $('#prRv').innerHTML = `<div class="capans">${Q.reveal}</div><div class="judge"><p>Did you know it?</p><button class="yes" id="prYes">✓ Yes</button><button class="no" id="prNo">✗ No</button></div>`;
+      $('#prYes').focus({ preventScroll: true });
+      const judge = ok => { if (PS.answered) return; $('#prYes').disabled = $('#prNo').disabled = true; (ok ? $('#prNo') : $('#prYes')).style.opacity = '.35'; prResult(ok, ''); };
+      $('#prYes').onclick = () => judge(true); $('#prNo').onclick = () => judge(false);
+    };
+  } else {
+    $('#prQ .opts').onclick = e => {
+      const b = e.target.closest('button'); if (!b || PS.answered) return;
+      const ok = Q.ans.includes(b.dataset.c);
+      b.classList.add(ok ? 'ok' : 'bad');
+      document.querySelectorAll('#prQ .opts button').forEach(x => { if (Q.ans.includes(x.dataset.c)) x.classList.add('ok'); x.disabled = true; });
+      document.querySelectorAll('#prQ .fl-n').forEach(x => { x.hidden = false; });
+      prResult(ok, Q.note);
+    };
+  }
+}
+function prResult(ok, note) {
+  if (!PS || PS.answered) return;
+  PS.answered = true;
+  const k = PS.kind, id = PS.cur, now = ok ? prStreak(k, id) + 1 : 0;
+  prPut(k, id, now);
+  PS.step++; PS.last = id; ok ? PS.ok++ : PS.bad++;
+  const learned = ok && now >= PR_LEARN;
+  if (learned) { PS.active = PS.active.filter(x => x !== id); delete PS.due[id]; PS.retry.delete(id); }
+  else { PS.due[id] = PS.step + (ok ? 4 : 2); ok ? PS.retry.delete(id) : PS.retry.add(id); }
+  $('#prRes').innerHTML = (ok ? '✓ Right' : '✗ Not quite') + (note ? ` <span class="det">${note}</span>` : '');
+  $('#prRes').style.color = ok ? '#2f9e63' : '#e0533f';
+  const dots = n => `<span class="prdots" aria-hidden="true">${Array.from({ length: PR_LEARN }, (_, i) => `<i${i < n ? ' class="on"' : ''}></i>`).join('')}</span>`;
+  $('#prInfo').innerHTML = learned ? `${dots(PR_LEARN)}Learned!` : ok ? `${dots(now)}One more right answer and it’s learned.` : 'It’ll come back in a moment.';
+  const n = prLearned(k, PS.pool);
+  $('#prN').textContent = n; $('#prBar').style.width = (100 * n / PS.total).toFixed(1) + '%';
+  $('#prScore').textContent = `This session: ✓ ${PS.ok} · ✗ ${PS.bad}`;
+  $('#prNx').hidden = false; $('#prGo').focus({ preventScroll: true });
+  $('#prGo').onclick = prNext;
+  if (ok) prTimer = setTimeout(prNext, k === 'map' || k === 'spot' ? 1800 : 1400);
+}
+function prDone() {
+  prStopTimer();
+  const T = HT[PS.kind];
+  $('#prRun').innerHTML = `${prTop()}<div class="panel prdone"><h3>All ${PS.total} learned!</h3><p class="sub">${esc(T.n)} · ${esc(prWhere())}${PS.ok + PS.bad ? ` – ${PS.ok} right and ${PS.bad} wrong this session` : ''}.</p><div class="prgo"><button class="btn big" id="prAgain">Practise them again</button><button class="btn ghost big" id="prOther">Learn something else</button></div><p class="hint" style="margin-top:14px">Practising again starts this set from zero.</p></div>`;
+  $('#prStop').hidden = true; $('#prAgain').focus({ preventScroll: true });
+}
+$('#practice').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return;
+  const d = b.dataset;
+  if (d.pk) { pset.kind = d.pk; prSaveSet(); prHome(`[data-pk="${d.pk}"]`); }
+  else if (d.pr) { pset.region = d.pr; prSaveSet(); prHome(`[data-pr="${d.pr}"]`); }
+  else if (d.ps) { pset.set = d.ps; prSaveSet(); prHome(`[data-ps="${d.ps}"]`); }
+  else if (d.pm) { pset.mode = d.pm; prSaveSet(); prHome(`[data-pm="${d.pm}"]`); }
+  else if (b.id === 'prBack') closePractice();
+  else if (b.id === 'prStart') prStart();
+  else if (b.id === 'prReset') {
+    if (d.sure) { prReset(); prHome('#prStart'); return; }
+    d.sure = '1'; b.textContent = 'Tap again to reset';
+    setTimeout(() => { if (b.isConnected && !PS && d.sure) prHome(); }, 3500);
+  }
+  else if (b.id === 'prStop' || b.id === 'prOther') prHome('#prStart');
+  else if (b.id === 'prAgain') { prReset(); prStart(); }
+});
+document.addEventListener('keydown', e => {
+  if (!PS || PS.answered || $('#practice').hidden || !$('#ov').hidden || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (/^[1-4]$/.test(e.key)) { const b = document.querySelectorAll('#prQ .opts button')[+e.key - 1]; if (b && !b.disabled) { e.preventDefault(); b.click(); } }
+  else if (/^[yj]$/i.test(e.key) && $('#prYes')) { e.preventDefault(); $('#prYes').click(); }
+  else if (/^n$/i.test(e.key) && $('#prNo')) { e.preventDefault(); $('#prNo').click(); }
+});
+
+/* ---------- history (shared through Firebase: history/games/<id> holds one finished game as JSON text) ---------- */
+const H_LOCAL = 'ordo-hist', H_CACHE = 'ordo-hist-cache', H_KEEP = 400;
+const hId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const hKey = n => String(n || '').trim().toLowerCase();
+const hLocal = () => { const v = store.get(H_LOCAL); return v && v.games ? { games: v.games, sent: v.sent || {} } : { games: {}, sent: {} }; };
+const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]);
+const errText = e => String((e && (e.code || e.message)) || e || '');
+const MODE_N = { race: 'Race to the finish', collect: 'Hurdle hunt', free: 'No hurdles' };
+const pct = (a, b) => b ? Math.round(100 * a / b) + '%' : '–';
+const ordn = n => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+const fmtWhen = t => { const d = new Date(t), y = d.getFullYear() !== new Date().getFullYear(); try { return d.toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', ...(y ? { year: 'numeric' } : {}), hour: '2-digit', minute: '2-digit' }); } catch (e) { return d.toISOString().slice(0, 16).replace('T', ' '); } };
+let H_LAST = { ok: false, why: 'busy' }, H_SYNC = null;
+function recordGame() {
+  if (!S || S.recorded || (ONLINE && !ONLINE.host)) return;
+  const rec = { v: 2, id: S.gid || hId(), t: Date.now(), t0: S.t0 || 0, mode: S.mode, rounds: S.round, limit: S.mode === 'race' ? 0 : S.mode === 'free' ? (S.rounds || 0) : (S.rounds || S.cats.length), online: !!S.room,
+    p: rankedPlayers().map(r => ({ n: r.name, cpu: r.cpu || '', place: r.place, score: scoreOf(r), fin: !!r.finished, exact: r.exact || 0, tips: r.tips || 0, tpts: r.tpts || 0, hurdles: r.hurdles || 0, hs: r.hs || {}, cats: r.cats || {} })) };
+  S.recorded = rec.id;
+  const L = hLocal(); L.games[rec.id] = rec;
+  Object.keys(L.games).sort((a, b) => L.games[b].t - L.games[a].t).slice(H_KEEP).forEach(id => { delete L.games[id]; delete L.sent[id]; });
+  store.set(H_LOCAL, L);
+  H_LAST = { ok: false, why: 'busy' };
+  hSync().then(() => { const el = $('#hSaved'); if (el && el.firstChild) el.firstChild.textContent = hSavedFor(rec.id) + ' '; });
+}
+const hSavedFor = id => hLocal().sent[id] ? hSavedMsg({ ok: true }) : H_SYNC ? hSavedMsg({ why: 'busy' }) : hSavedMsg(H_LAST.why === 'busy' ? { why: 'net' } : H_LAST);
+function hSavedMsg(r) {
+  return r.ok ? '✓ Saved to the shared history.' : r.why === 'busy' ? 'Saving to the history…' : r.why === 'nocfg' ? 'Saved on this device – it joins the shared history once online play is set up.'
+    : r.why === 'rules' ? 'Saved on this device – the shared history needs the new Firebase rules (see History).' : 'Saved on this device – it will be uploaded when there’s internet.';
+}
+function hSync() {
+  if (H_SYNC) return H_SYNC;
+  H_SYNC = (async () => {
+    const pend = (() => { const L = hLocal(); return Object.keys(L.games).filter(id => !L.sent[id]); })();
+    if (!pend.length) return { ok: true };
+    let net;
+    try { net = await withTimeout(getNet(), 20000); } catch (e) { return { ok: false, why: errText(e) === 'nocfg' ? 'nocfg' : 'net' }; }
+    if (!net.hset) return { ok: false, why: 'net' };
+    for (const id of pend) {
+      const L = hLocal(); if (!L.games[id] || L.sent[id]) continue;
+      try { await withTimeout(net.hset('games/' + id, JSON.stringify(L.games[id])), 15000); }
+      catch (e) {
+        if (!/denied|permission/i.test(errText(e))) return { ok: false, why: 'net' };
+        let there = null; try { there = await withTimeout(net.hget('games/' + id), 10000); } catch (x) { return { ok: false, why: 'rules' }; }
+        if (there == null) return { ok: false, why: 'rules' };   // could read but not write
+      }
+      const L2 = hLocal(); L2.sent[id] = 1; store.set(H_LOCAL, L2);
+    }
+    return { ok: true };
+  })().then(r => { H_LAST = r; return r; }, () => (H_LAST = { ok: false, why: 'net' })).finally(() => { H_SYNC = null; });
+  return H_SYNC;
+}
+let HV = { tab: 'players', view: 'list', status: 'loading', remote: {}, more: 40 };
+const hIsOpen = () => !$('#ov').hidden && !!$('#sheet .hi-root');
+function openHistory() {
+  if (!D) return;
+  const c = store.get(H_CACHE);
+  HV = { tab: HV.tab || 'players', view: 'list', status: 'loading', remote: (c && c.games) || {}, more: 40 };
+  hRender(true); hLoad();
+}
+async function hLoad() {
+  const up = await hSync();
+  try {
+    const net = await withTimeout(getNet(), 20000);
+    const all = await withTimeout(net.hget('games'), 20000) || {};
+    const games = {};
+    for (const [id, v] of Object.entries(all)) { try { const g = typeof v === 'string' ? JSON.parse(v) : v; if (g && Array.isArray(g.p) && g.t) games[id] = { ...g, id }; } catch (e) {} }
+    HV.remote = games; store.set(H_CACHE, { t: Date.now(), games });
+    HV.status = up.ok ? 'ok' : up.why === 'rules' ? 'rules' : 'ok';
+  } catch (e) { const m = errText(e); HV.status = m === 'nocfg' ? 'nocfg' : /denied|permission/i.test(m) ? 'rules' : 'net'; }
+  if (hIsOpen()) hRender();
+}
+function hGames() {
+  const L = hLocal(), out = { ...(HV.remote || {}) };
+  for (const g of Object.values(L.games)) if (!L.sent[g.id]) out[g.id] = { ...g, pending: true };
+  return Object.values(out).filter(g => g && Array.isArray(g.p)).sort((a, b) => b.t - a.t);
+}
+function hStats(games) {
+  const P = {};
+  for (const g of games.slice().sort((a, b) => a.t - b.t)) {
+    const hum = g.p.filter(x => !x.cpu);
+    for (const x of hum) {
+      const k = hKey(x.n); if (!k) continue;
+      const s = P[k] || (P[k] = { k, name: x.n, sp: {}, games: 0, wins: 0, place: 0, exact: 0, tips: 0, tpts: 0, hurd: 0, cats: {}, hs: {}, vs: {}, rec: [] });
+      s.sp[x.n] = (s.sp[x.n] || 0) + 1; s.name = Object.keys(s.sp).sort((a, b) => s.sp[b] - s.sp[a] || /^\p{Lu}/u.test(b) - /^\p{Lu}/u.test(a) || (b === x.n) - (a === x.n))[0]; s.games++; if (x.place === 1) s.wins++; s.place += x.place;
+      s.exact += x.exact || 0; s.tips += x.tips || 0; s.tpts += x.tpts || 0; s.hurd += x.hurdles || 0;
+      for (const [c, v] of Object.entries(x.cats || {})) { const t = s.cats[c] || (s.cats[c] = [0, 0, 0]); t[0] += v[0] || 0; t[1] += v[1] || 0; t[2] += v[2] || 0; }
+      for (const [h, v] of Object.entries(x.hs || {})) {
+        const t = s.hs[h] || (s.hs[h] = [0, 0, 0, 0, 0, 0]); t[0] += v[0] || 0; t[1] += v[1] || 0;
+        if (v.length >= 4) { t[2] += v[2] || 0; t[3] += v[3] || 0; t[4] += (v[0] || 0) - (v[2] || 0); t[5] += (v[1] || 0) - (v[3] || 0); }   // games saved before the split only count in the total
+      }
+      for (const y of hum) {
+        const yk = hKey(y.n); if (y === x || !yk || yk === k) continue;
+        const v = s.vs[yk] || (s.vs[yk] = { name: y.n, w: 0, l: 0, d: 0 }); v.name = y.n;
+        if (x.place < y.place) v.w++; else if (x.place > y.place) v.l++; else v.d++;
+      }
+      s.rec.push({ id: g.id, t: g.t, place: x.place, of: g.p.length });
+    }
+  }
+  for (const s of Object.values(P)) for (const [yk, v] of Object.entries(s.vs)) if (P[yk]) v.name = P[yk].name;
+  return Object.values(P);
+}
+const hsum = hs => Object.values(hs || {}).reduce((t, v) => [t[0] + (v[0] || 0), t[1] + (v[1] || 0)], [0, 0]);
+const hExp = hs => { const o = Object.entries(hs || {}).reduce((t, [k, v]) => FIXED[k] ? t : [t[0] + (v[2] || 0), t[1] + (v[3] || 0)], [0, 0]); return o[1] ? ` <small class="hi-cpu">(expert ${o[0]} of ${o[1]})</small>` : ''; };
+const hFrac = (a, b) => `${a} of ${b} · ${pct(a, b)}`;
+function hSplit(k, v) {   // one type: multiple choice vs expert
+  if (FIXED[k]) return `${esc(FIXED[k])}`;
+  const parts = [];
+  if (v[5]) parts.push(`Multiple choice ${hFrac(v[4], v[5])}`);
+  if (v[3]) parts.push(`Expert ${hFrac(v[2], v[3])}`);
+  return parts.join('<span class="hi-dot"> · </span>');
+}
+function hSplitLine(hs) {   // all types: multiple choice vs expert (tap-only types count as neither)
+  let c = [0, 0], o = [0, 0];
+  for (const [k, v] of Object.entries(hs)) { if (FIXED[k]) continue; c[0] += v[4] || 0; c[1] += v[5] || 0; o[0] += v[2] || 0; o[1] += v[3] || 0; }
+  if (!c[1] && !o[1]) return '';
+  return `<div class="hi-split">${c[1] ? `<div class="hi-tile"><b>${pct(c[0], c[1])}</b><span>multiple choice · ${c[0]} of ${c[1]}</span></div>` : ''}${o[1] ? `<div class="hi-tile"><b>${pct(o[0], o[1])}</b><span>expert · ${o[0]} of ${o[1]}</span></div>` : ''}</div>`;
+}
+function hRender(top) {
+  const games = hGames(), stats = hStats(games), pend = games.filter(g => g.pending).length;
+  const st = { loading: 'Loading the shared history…', ok: `Shared online · ${games.length} ${games.length === 1 ? 'game' : 'games'}`,
+    nocfg: 'The shared history isn’t set up on this device, so you see this device’s games only. It uses the same Firebase settings as online play.',
+    rules: 'Firebase didn’t allow the history yet: paste the new rules from firebase-rules.json into Realtime Database → Rules and tap Publish.',
+    net: 'Couldn’t reach the shared history – showing the last copy saved on this device.' }[HV.status] || '';
+  const warn = ['nocfg', 'rules', 'net'].includes(HV.status);
+  let body;
+  if (HV.view === 'player') body = hPlayerHTML(stats.find(s => s.k === HV.who));
+  else if (HV.view === 'game') body = hGameHTML(games.find(g => g.id === HV.gid));
+  else body = `<div class="chips sm hi-tabs">${[['players', 'Players'], ['games', 'Games']].map(([v, t]) => `<button class="chip" data-htab="${v}" aria-pressed="${HV.tab === v}">${t}</button>`).join('')}</div>${HV.tab === 'games' ? hGamesHTML(games) : hPlayersHTML(stats)}`;
+  const html = `<div class="hi-root"><button class="btn ghost x">Close</button><h2>History</h2><p class="hi-stat${warn ? ' warn' : ''}">${st}${pend ? ` ${pend} ${pend === 1 ? 'game' : 'games'} from this device ${pend === 1 ? 'is' : 'are'} waiting to upload.` : ''}</p>${body}</div>`;
+  if (hIsOpen()) { const sc = $('#sheet').scrollTop; $('#sheet').innerHTML = html; $('#sheet').scrollTop = top ? 0 : sc; }
+  else openSheet(html, true);
+}
+const H_EMPTY = '<p class="hint">No finished games yet. Every game that is played to the end lands here – on all devices that use your game page.</p>';
+function hPlayersHTML(stats) {
+  if (!stats.length) return H_EMPTY;
+  stats.sort((a, b) => b.wins - a.wins || b.wins / b.games - a.wins / a.games || b.games - a.games || a.name.localeCompare(b.name));
+  return `<div class="hi-wrap"><table class="hi-table"><thead><tr><th>Player</th><th class="num">Games</th><th class="num">Wins</th><th class="num">Win rate</th><th class="num">Avg. place</th><th class="num">Exact tips</th><th class="num">Points / tip</th><th class="num">Hurdles right</th></tr></thead>
+    <tbody>${stats.map(s => { const ho = hsum(s.hs); return `<tr data-hp="${esc(s.k)}"><td><button class="linkb" data-hp="${esc(s.k)}">${esc(s.name)}</button></td><td class="num">${s.games}</td><td class="num">${s.wins}</td><td class="num">${pct(s.wins, s.games)}</td><td class="num">${(s.place / s.games).toFixed(1)}</td><td class="num">${s.tips ? pct(s.exact, s.tips) : '–'}</td><td class="num">${s.tips ? (s.tpts / s.tips).toFixed(2) : '–'}</td><td class="num">${ho[1] ? pct(ho[0], ho[1]) : '–'}</td></tr>`; }).join('')}</tbody></table></div>
+    <p class="hint">Tap a player for details. Players are matched by name, so use the same name every time. CPU players appear in the games but get no stats.</p>`;
+}
+const hBack = (t = 'All players') => `<button class="btn ghost hi-back" id="hBack">← ${t}</button>`;
+function hPlayerHTML(s) {
+  if (!s) return hBack() + '<p class="hint">No games for this player.</p>';
+  const ho = hsum(s.hs);
+  const tiles = [[s.games, s.games === 1 ? 'game' : 'games'], [s.wins, s.wins === 1 ? 'win' : 'wins'], [pct(s.wins, s.games), 'win rate'], [(s.place / s.games).toFixed(1), 'average place'],
+    [s.tips ? pct(s.exact, s.tips) : '–', 'exact tips'], [s.tips ? (s.tpts / s.tips).toFixed(2) : '–', 'points per tip'], [ho[1] ? pct(ho[0], ho[1]) : '–', 'hurdles right']];
+  const recent = s.rec.slice(-14).reverse().map(r => `<button class="hi-place${r.place <= 3 ? ' p' + r.place : ''}" data-hg="${esc(r.id)}" title="${esc(fmtWhen(r.t))}"><b>${ordn(r.place)}</b><small>of ${r.of}</small></button>`).join('');
+  const cats = Object.entries(s.cats).filter(([k, v]) => CAT[k] && v[0] >= 2).map(([k, v]) => ({ k, n: v[0], avg: v[1] / v[0], ex: v[2] })).sort((a, b) => b.avg - a.avg || b.n - a.n);
+  const catRow = c => `<div class="hi-bar"><span class="hi-lab"><span style="color:${catCol(c.k)}">${ic(c.k, 16, 2)}</span> ${esc(CAT[c.k].name)}</span><span class="pbar"><i style="width:${(100 * c.avg / 3).toFixed(0)}%"></i></span><span class="hi-val">${c.avg.toFixed(1)} pts · ${c.n} tips</span></div>`;
+  const best = cats.length > 6 ? cats.slice(0, 3) : cats, worst = cats.length > 6 ? cats.slice(-3).reverse() : [];
+  const hts = HT_ORDER.concat(Object.keys(s.hs).filter(k => !HT_ORDER.includes(k))).filter(k => s.hs[k] && s.hs[k][1]);
+  const vs = Object.values(s.vs).sort((a, b) => (b.w + b.l + b.d) - (a.w + a.l + a.d) || a.name.localeCompare(b.name));
+  return `${hBack()}<h3 class="hi-name">${esc(s.name)}</h3>
+    <div class="hi-tiles">${tiles.map(([v, l]) => `<div class="hi-tile"><b>${v}</b><span>${l}</span></div>`).join('')}</div>
+    <p class="hi-sec">Recent games</p><div class="hi-recent">${recent}</div>
+    <p class="hi-sec">Tips by category</p>${cats.length ? `${worst.length ? '<p class="hint" style="margin:0 0 6px">Best</p>' : ''}<div class="hi-bars">${best.map(catRow).join('')}</div>${worst.length ? `<p class="hint" style="margin:12px 0 6px">Weakest</p><div class="hi-bars">${worst.map(catRow).join('')}</div>` : ''}<p class="hint" style="margin-top:8px">Average points per tip (3 = always exact), for categories tipped at least twice.</p>` : '<p class="hint">Not enough tips yet.</p>'}
+    <p class="hi-sec">Hurdles by type</p>${hts.length ? `${hSplitLine(s.hs)}<div class="hi-bars">${hts.map(k => { const v = s.hs[k], T = HT[k] || { n: k, g: 'cap', i: 'star' }; return `<div class="hi-bar"><span class="hi-lab"><span style="color:var(--${T.g}Fg,var(--${T.g}))">${ic(T.i, 16, 2)}</span> ${esc(T.n)}</span><span class="pbar"><i style="width:${(100 * v[0] / v[1]).toFixed(0)}%"></i></span><span class="hi-val">${v[0]} of ${v[1]} · ${pct(v[0], v[1])}</span>${hSplit(k, v) ? `<span class="hi-sub">${hSplit(k, v)}</span>` : ''}</div>`; }).join('')}</div>` : '<p class="hint">No hurdles answered yet.</p>'}
+    <p class="hi-sec">Head-to-head</p>${vs.length ? `<div class="hi-bars">${vs.map(v => { const n = v.w + v.l + v.d; return `<div class="hi-bar"><span class="hi-lab">vs <b>${esc(v.name)}</b></span><span class="pbar hi-h2h"><i style="width:${(100 * v.w / n).toFixed(0)}%"></i><i class="d" style="width:${(100 * v.d / n).toFixed(0)}%"></i></span><span class="hi-val">ahead ${v.w} · behind ${v.l}${v.d ? ` · level ${v.d}` : ''}</span></div>`; }).join('')}</div><p class="hint" style="margin-top:8px">Counts the games you played together: who finished higher.</p>` : '<p class="hint">No games against other people yet.</p>'}`;
+}
+function hGamesHTML(games) {
+  if (!games.length) return H_EMPTY;
+  return `<div class="hi-games">${games.slice(0, HV.more).map(g => `<button class="hi-game" data-hg="${esc(g.id)}"><span class="hd">${esc(fmtWhen(g.t))} · ${esc(MODE_N[g.mode] || g.mode)} · ${g.rounds} ${g.rounds === 1 ? 'round' : 'rounds'}${g.online ? '<span class="hi-tag">online</span>' : ''}${g.pending ? '<span class="hi-tag">not uploaded yet</span>' : ''}</span><span class="hp">${g.p.map(x => `<span class="hi-pp${x.place === 1 ? ' win' : ''}"><b>${x.place}</b> ${esc(x.n)}${x.cpu ? ' <small>CPU</small>' : ''} <small>${x.score}</small></span>`).join('')}</span></button>`).join('')}</div>${games.length > HV.more ? '<button class="btn ghost" id="hMore" style="margin-top:12px">Show more</button>' : ''}`;
+}
+function hGameHTML(g) {
+  const back = hBack(HV.from === 'player' ? 'Back to player' : 'All games');
+  if (!g) return back + '<p class="hint">This game isn’t in the history any more.</p>';
+  const col = g.mode === 'collect', free = g.mode === 'free';
+  return `${back}<h3 class="hi-name">${esc(MODE_N[g.mode] || g.mode)}</h3><p class="hint">${esc(fmtWhen(g.t))} · ${g.rounds} ${g.rounds === 1 ? 'round' : 'rounds'}${g.limit ? ' of ' + g.limit : ''}${g.online ? ' · online game' : ''}${g.pending ? ' · not uploaded yet' : ''}</p>
+    <div class="hi-wrap"><table class="hi-table"><thead><tr><th class="num">Place</th><th>Player</th><th class="num">${col ? 'Points' : 'Space'}</th><th class="num">Exact tips</th><th class="num">Points / tip</th>${free ? '' : '<th class="num">Hurdles</th>'}</tr></thead>
+    <tbody>${g.p.map(x => { const ho = hsum(x.hs); return `<tr><td class="num"><b>${x.place}</b></td><td>${x.cpu ? esc(x.n) + ' <small class="hi-cpu">CPU · ' + esc(x.cpu) + '</small>' : `<button class="linkb" data-hp="${esc(hKey(x.n))}">${esc(x.n)}</button>`}</td><td class="num">${x.fin && !col ? 'finish' : x.score}</td><td class="num">${x.exact}${x.tips ? ` of ${x.tips}` : ''}</td><td class="num">${x.tips ? (x.tpts / x.tips).toFixed(2) : '–'}</td>${free ? '' : `<td class="num">${col ? x.hurdles + ' taken' : x.hurdles + ' cleared'}${ho[1] ? ` · ${ho[0]} of ${ho[1]} right` : ''}${hExp(x.hs)}</td>`}</tr>`; }).join('')}</tbody></table></div>
+    <p style="margin-top:18px"><button class="linkb" id="hDel">Delete this game from the history</button> <span class="hint" id="hDelMsg"></span></p>`;
+}
+async function hDelete(id) {
+  const L = hLocal(), wasPending = L.games[id] && !L.sent[id];
+  if (!wasPending) {
+    try { const net = await withTimeout(getNet(), 20000); await withTimeout(net.hremove('games/' + id), 15000); }
+    catch (e) { $('#hDelMsg').textContent = /denied|permission/i.test(errText(e)) ? 'Firebase didn’t allow it – check the rules.' : 'Couldn’t reach the shared history – try again when online.'; return; }
+  }
+  delete L.games[id]; delete L.sent[id]; store.set(H_LOCAL, L);
+  delete HV.remote[id]; const c = store.get(H_CACHE); if (c && c.games) { delete c.games[id]; store.set(H_CACHE, c); }
+  HV.view = HV.from === 'player' ? 'player' : 'list'; HV.tab = HV.from === 'player' ? HV.tab : 'games'; hRender(true);
+}
+$('#bHist').onclick = () => openHistory();
+$('#sheet').addEventListener('click', e => {
+  if (!$('#sheet .hi-root')) return;
+  const b = e.target.closest('button, tr[data-hp]'); if (!b) return;
+  const d = b.dataset;
+  if (d.htab) { HV.tab = d.htab; hRender(); }
+  else if (d.hp) { HV.view = 'player'; HV.who = d.hp; hRender(true); }
+  else if (d.hg) { HV.from = HV.view === 'player' ? 'player' : 'list'; HV.view = 'game'; HV.gid = d.hg; hRender(true); }
+  else if (b.id === 'hBack') { HV.view = HV.view === 'game' && HV.from === 'player' ? 'player' : 'list'; HV.from = null; hRender(true); }
+  else if (b.id === 'hMore') { HV.more += 40; hRender(); }
+  else if (b.id === 'hDel') { if (d.sure) { b.disabled = true; hDelete(HV.gid); } else { d.sure = '1'; b.textContent = 'Tap again to delete it for everyone'; } }
+});
+
 /* ---------- header dialogs ---------- */
 $('#bNew').onclick = () => ONLINE && !ONLINE.host ? openSheet(`<h2>Leave the online game?</h2><p>The others can carry on – the host can play for you.</p><div style="display:flex;gap:10px;margin-top:16px"><button class="btn" id="yLeave">Leave</button><button class="btn ghost" id="nNew">Stay</button></div>`) : openSheet(`<h2>Start a new game?</h2><p>The current game will be lost.</p><div style="display:flex;gap:10px;margin-top:16px"><button class="btn" id="yNew">New game</button><button class="btn ghost" id="nNew">Keep playing</button></div>`);
 $('#sheet').addEventListener('click', e => {
@@ -1787,6 +2230,8 @@ $('#bRules').onclick = () => openSheet(`<button class="btn ghost x">Close</butto
   <li><b>Score</b>: exact 3, one off 2, two off 1. Pawns move one space per point, in turn order.</li></ol>
   <h3>Hurdles</h3><p>A pawn can't pass a hurdle it hasn't cleared yet. The symbol on the space shows the type of question, always about a fresh country from the hurdle deck: <b style="color:var(--mapFg)">maps &amp; shapes</b> – find the country on the map, name a highlighted country, name a country from its outline; <b style="color:var(--flagFg)">flags</b> – pick the right flag or name the country of a flag; <b style="color:var(--capFg)">knowledge</b> – capital, the country of a capital, a neighbouring country, an official language, the currency, which of two countries ranks higher in a category, and the odd one out of four. On the start screen you choose which types are in play. Answers are multiple choice or <b>Expert</b> – for all types, or set per type. With Expert answers there are no choices: say the answer out loud, tap Reveal, and the table judges right or wrong (Find on the map, Pick the flag, Higher or lower and Odd one out always stay tap-to-answer). With a time limit, a bar counts down – when it runs out, the answer counts as wrong. Right: the hurdle is cleared (race) or taken for 3 points (hurdle hunt) and the move goes on. Wrong: stop in front of it and lose the rest of the move – next round brings a new try. In a race, every hurdle stays on the board for the other players.</p>
   <p>You can choose a separate set of countries for the hurdle questions on the start screen.</p>
+  <h3>History</h3><p>Every game played to the end is saved: <b>History</b> in the header shows all games and a page per player – wins, win rate, tip accuracy by category, hurdles by type and head-to-head records. Players are matched by name; CPU players appear in the games but get no stats. The history is shared through your Firebase project, so every device that uses your game page sees the same list; without internet, games wait on the device and upload later.</p>
+  <h3>Practice</h3><p>Tap <b>Practice</b> on the start screen to learn one hurdle type on your own – capitals, flags, the map and more – for the whole world or one continent. Answer by multiple choice or say it and reveal. A wrong answer comes back a couple of questions later; two right answers in a row and the country counts as learned. Progress is kept on this device.</p>
 
   <p style="color:var(--muted);font-size:14px">Figures: World Bank 2024–2025, IMF, CIA World Factbook, UN Tourism, Global Carbon Project, CRU climate data, Our World in Data, Smithsonian Global Volcanism Program. ${D ? D.countries.length : 197} countries and ${D ? D.categories.length : 48} categories; the Classic set and 2026 edition match the print-and-play cards.</p></div>`);
 let sortKey = 'name', sortDir = 1;
@@ -1810,6 +2255,7 @@ renderSetup();
 Promise.resolve([JSON.parse(document.getElementById('gdata').textContent), JSON.parse(document.getElementById('gmap').textContent)]).then(([d, m]) => {
   D = d; MAP = m; d.countries.forEach(c => { BY[c.iso3] = c; }); d.categories.forEach(c => { CAT[c.key] = c; });
   renderSets();
+  if (Object.keys(hLocal().games).some(id => !hLocal().sent[id])) setTimeout(() => hSync(), 1500);
   $('#facts').innerHTML = `<li><b>${d.countries.length}</b>countries</li><li><b>${d.categories.length}</b>categories</li><li><b>${HT_ORDER.length}</b>hurdle types</li><li><b>2–6</b>players</li>`;
   const pick = shuffle(d.countries.slice()).slice(0, 5);
   $('#fan').innerHTML = pick.map((c, i) => cardHTML(c).replace('class="cc ', `style="transform:rotate(${(i - 2) * 11}deg) translateY(${Math.abs(i - 2) * 10}px)" class="cc `)).join('');

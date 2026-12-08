@@ -1,6 +1,6 @@
 // Ordo Mundi offline cache
 // The game page is loaded from the network first (so uploads show up straight away) and from the cache when offline or slow.
-const CACHE = 'ordomundi-c36e969bdd';
+const CACHE = 'ordomundi-355ffb4c5d';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 const fresh = u => new Request(u, { cache: 'no-cache' });  // revalidate with the server, never take the browser's stale copy
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(fresh))).then(() => self.skipWaiting())); });
