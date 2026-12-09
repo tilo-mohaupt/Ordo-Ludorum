@@ -65,6 +65,23 @@
           }
         }
       }
+    },
+    "quis": {
+      "rooms": {
+        "$code": {
+          ".read": "auth != null",
+          ".write": "auth != null && $code.matches(/^[A-Z0-9]{4}$/)"
+        }
+      },
+      "history": {
+        "games": {
+          ".read": "auth != null",
+          "$id": {
+            ".write": "auth != null && $id.matches(/^[a-z0-9]{6,20}$/) && (!data.exists() || !newData.exists())",
+            ".validate": "newData.isString() && newData.val().length < 40000"
+          }
+        }
+      }
     }
   }
 }

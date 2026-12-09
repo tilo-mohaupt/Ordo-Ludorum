@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Ordo Ludorum">
 <meta name="theme-color" content="#1e4d6b">
 <title>Ordo Ludorum</title>
-<meta name="claude:search" content="Ordo Ludorum, a start screen for four table games: Ordo Mundi, a geography ranking game; Ordo Temporum, a history timeline card game; Ordo Locorum, where you pin history on the world map; and Ordo Fugae, a hidden-movement chase across the world. Pick a game from four illustrated tiles; printed-card look with three switchable styles.">
+<meta name="claude:search" content="Ordo Ludorum, a start screen for five table games: Ordo Mundi, a geography ranking game; Ordo Temporum, a history timeline card game; Ordo Locorum, where you pin history on the world map; Ordo Fugae, a hidden-movement chase across the world; and Quis Sum?, a Who-am-I game about famous people. Pick a game from five illustrated tiles; printed-card look with three switchable styles.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
@@ -380,6 +380,16 @@ window.I18N_DE = Object.assign(window.I18N_DE || {}, {
   'Chase in progress': 'Jagd läuft', 'Route race in progress': 'Routenrennen läuft',
   'All four games work offline once this page has been opened. To install on an iPad, open this page in Safari, tap Share and then “Add to Home Screen”. Your style, language and Firebase settings are shared by all the games on this device.':
     'Alle vier Spiele funktionieren offline, sobald diese Seite einmal geöffnet wurde. Zum Installieren auf dem iPad öffne diese Seite in Safari, tippe auf Teilen und dann auf „Zum Home-Bildschirm“. Stil, Sprache und Firebase-Einstellungen gelten auf diesem Gerät für alle Spiele.',
+  // Quis Sum? (since 9 Dec 2026)
+  'Five games for the table – about the world, about history, about both, a chase across the map and famous people to guess. Play together on one device, against the computer or online with friends.':
+    'Fünf Spiele für den Tisch – über die Welt, über die Geschichte, über beides, eine Verfolgungsjagd über die Weltkarte und berühmte Menschen zum Erraten. Spielt zusammen an einem Gerät, gegen den Computer oder online mit Freunden.',
+  '“Who am I?”': '„Wer bin ich?“', 'Who am I?': 'Wer bin ich?',
+  'Six clues lead from vague to obvious – from Cleopatra to Taylor Swift. Bid how few you need, Name That Tune style, or wait one clue more. Name them sooner, score more.':
+    'Sechs Hinweise führen von vage bis eindeutig – von Kleopatra bis Taylor Swift. Biete, wie wenige du brauchst – wie bei „Name That Tune“ –, oder warte noch einen Hinweis ab. Wer früher richtig liegt, holt mehr Punkte.',
+  'I was born in the 18th century in Salzburg.': 'Ich wurde im 18. Jahrhundert in Salzburg geboren.', 'I wrote my first pieces at the age of five.': 'Mit fünf schrieb ich meine ersten Stücke.',
+  'people': 'Personen', 'ways to play': 'Spielarten', 'Play Quis Sum?': 'Quis Sum? spielen',
+  'All five games work offline once this page has been opened. To install on an iPad, open this page in Safari, tap Share and then “Add to Home Screen”. Your style, language and Firebase settings are shared by all the games on this device.':
+    'Alle fünf Spiele funktionieren offline, sobald diese Seite einmal geöffnet wurde. Zum Installieren auf dem iPad öffne diese Seite in Safari, tippe auf Teilen und dann auf „Zum Home-Bildschirm“. Stil, Sprache und Firebase-Einstellungen gelten auf diesem Gerät für alle Spiele.',
 });
 </script>
 <script>/* Ordo Ludorum language layer – shared by the start screen, Ordo Mundi and Ordo Temporum (keep the copies identical).
@@ -543,9 +553,9 @@ window.I18N_DE = Object.assign(window.I18N_DE || {}, {
 <style>
 /* VOICE: the lid of a games box – two games side by side on the same kitchen table.
    IDEA: the shelf you pick a game from; each tile shows the game's own cards.
-   PICTURE: Ordo Mundi's fanned flag cards, Ordo Temporum's little timeline, Ordo Locorum's pinned map and Ordo Fugae's chase board.
+   PICTURE: Ordo Mundi's fanned flag cards, Ordo Temporum's little timeline, Ordo Locorum's pinned map, Ordo Fugae's chase board and Quis Sum?'s person card with bids.
    COLOUR and TYPE: the shared three styles; the style chosen here is used by both games.
-   LAYOUT: header, title, four tiles two by two (one per row on iPads in portrait, stacked on phones), a note on installing. */
+   LAYOUT: header, title, four tiles two by two and a fifth across the full width (one per row on iPads in portrait, stacked on phones), a note on installing. */
 :root{--k-world:#b0533a;--k-europe:#2f6690;--k-science:#3d7a56;--k-tech:#6b5b95;--ki:#fff;--sea:#d3e2e1;--land:#f8efdf;--landLine:#c8ad85;--rim:#9fb9bb;--target:#b5502f}
 :root[data-pal=night]{--k-world:#ec8a6e;--k-europe:#5f93d6;--k-science:#6cc6b8;--k-tech:#a689d6;--ki:#0b1626;--sea:#0f2236;--land:#233650;--landLine:#3c557a;--rim:#2c4466;--target:#f472b6}
 :root[data-pal=swiss]{--k-world:#e3262f;--k-europe:#1b4fd1;--k-science:#2e8a83;--k-tech:#0f1a3a;--ki:#fff;--sea:#e3eafc;--land:#fff;--landLine:#b9c3dd;--rim:#a9b8e6;--target:#e3262f}
@@ -600,13 +610,29 @@ window.I18N_DE = Object.assign(window.I18N_DE || {}, {
 .cc .ci{width:32px;height:32px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--accent,#1e4d6b) 14%,transparent);color:var(--title)}
 .cc small{display:block;font:700 10.5px Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--cardMuted)}
 .cc b{font:var(--dw) 17px/1.1 var(--display)}
+/* Quis Sum? art: a person card with clues and bid tokens */
+.qcm{position:absolute;left:50%;top:50%;width:250px;margin:-112px 0 0 -150px;transform:rotate(-3deg);background:var(--card);border:1px solid var(--cardLine);border-radius:var(--rs);box-shadow:var(--shadow);overflow:hidden;color:var(--cardInk);text-align:left}
+.qcm.back{margin:-104px 0 0 -96px;transform:rotate(6deg);opacity:.9}
+.qcm .band{height:22px;background:var(--k);display:block}
+.qcm .qh2{display:flex;align-items:center;gap:9px;padding:9px 11px 7px;border-bottom:1px dashed var(--cardLine)}
+.qcm .av{width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--k) 16%,var(--card));color:var(--k);flex:none}
+.qcm b{font:var(--dw) 18px/1.1 var(--display)}
+.qcm ol{list-style:none;margin:0;padding:7px 9px 9px;display:flex;flex-direction:column;gap:4px}
+.qcm li{display:flex;align-items:center;gap:7px;font-size:11.5px;line-height:1.25;padding:4px 5px;border-radius:5px;background:color-mix(in srgb,var(--k) 7%,transparent)}
+.qcm li i{width:17px;height:17px;border-radius:50%;flex:none;display:inline-flex;align-items:center;justify-content:center;font:var(--nw) 10px var(--num);font-style:normal;background:var(--k);color:var(--ki)}
+.qcm li.off{background:none;border:1px dashed var(--cardLine);color:var(--cardMuted);min-height:22px}
+.qcm li.off i{background:none;color:var(--cardMuted);box-shadow:inset 0 0 0 1px var(--cardLine)}
+.qtoks{position:absolute;right:calc(50% - 170px);bottom:18px;display:flex;gap:7px;z-index:2}
+.qtok{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font:var(--nw) 18px var(--num);box-shadow:0 3px 8px rgba(0,0,0,.25),inset 0 0 0 2.5px rgba(255,255,255,.55)}
+.qtok.up{transform:translateY(-10px) rotate(-8deg)}
+@media(min-width:1080px){.gt.wide{grid-column:1/-1;flex-direction:row}.gt.wide .art{width:44%;height:auto;min-height:290px;border-bottom:0;border-right:1px solid var(--line);flex:none}}
 .note{margin-top:30px;font-size:14px;color:var(--muted);max-width:70ch}
 @media(max-width:1079px){.games{grid-template-columns:1fr}.gt{flex-direction:row}.gt .art{width:44%;height:auto;min-height:280px;border-bottom:0;border-right:1px solid var(--line);flex:none}.gt .body{padding:22px 24px}}
 @media(max-width:640px){.gt{flex-direction:column}.gt .art{width:auto;height:220px;min-height:0;border-right:0;border-bottom:1px solid var(--line)}}
 @media(max-width:1079px) and (min-width:641px){.gt .art{min-height:300px}.fc{margin-top:-96px}.tl3{bottom:auto;top:calc(50% - 30px);transform:translateX(-50%) scale(.88)}.yc.up{top:calc(50% - 150px);left:calc(50% - 10px)}
   .lm{width:min(290px,88%);top:calc(50% - 120px)}.yc.lc{bottom:auto;top:calc(50% + 2px);right:10px}
   .fm{width:min(300px,90%);top:calc(50% - 110px)}.cc{bottom:auto;top:calc(50% + 40px);right:8px}}
-@media(max-width:420px){.fm{width:260px}.cc{right:calc(50% - 140px)}.cc b{font-size:15px}.lm{width:250px}.yc.lc{right:calc(50% - 140px)}.yc{width:80px;height:108px}.yc .yr{font-size:19px}.yc .tt{font-size:10.5px}.tl3{gap:8px}.yc.up{left:calc(50% + 6px)}.fc{width:108px;height:146px;margin:-70px 0 0 -54px}.fc b{font-size:14px}.tok{width:32px;height:32px;font-size:18px}}
+@media(max-width:420px){.qcm{width:210px;margin-left:-125px}.qcm.back{margin-left:-80px}.qtoks{right:calc(50% - 140px)}.fm{width:260px}.cc{right:calc(50% - 140px)}.cc b{font-size:15px}.lm{width:250px}.yc.lc{right:calc(50% - 140px)}.yc{width:80px;height:108px}.yc .yr{font-size:19px}.yc .tt{font-size:10.5px}.tl3{gap:8px}.yc.up{left:calc(50% + 6px)}.fc{width:108px;height:146px;margin:-70px 0 0 -54px}.fc b{font-size:14px}.tok{width:32px;height:32px;font-size:18px}}
 </style>
 </head>
 <body>
@@ -617,7 +643,7 @@ window.I18N_DE = Object.assign(window.I18N_DE || {}, {
 </header>
 <main class="shelf">
   <h2>Pick a game</h2>
-  <p class="lead">Four games for the table – about the world, about history, about both, and a chase across the map. Play together on one device, against the computer or online with friends.</p>
+  <p class="lead">Five games for the table – about the world, about history, about both, a chase across the map and famous people to guess. Play together on one device, against the computer or online with friends.</p>
   <div class="games">
     <a class="gt" href="ordo-mundi/" id="gMundi">
       <div class="art" aria-hidden="true">
@@ -681,8 +707,23 @@ window.I18N_DE = Object.assign(window.I18N_DE || {}, {
         <div class="go"><span class="btn">Play Ordo Fugae</span><span class="saved" id="sFugae"></span></div>
       </div>
     </a>
+    <a class="gt wide" href="quis-sum/" id="gQuis">
+      <div class="art" aria-hidden="true">
+        <div class="qcm back" style="--k:var(--k-europe)"><span class="band"></span><div class="qh2"><span class="av"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 20.5c0-4 3.2-7.2 7.2-7.2s7.2 3.2 7.2 7.2"/><circle cx="12" cy="7.6" r="4.3"/></svg></span><b>Who am I?</b></div><ol><li class="off"><i>1</i></li><li class="off"><i>2</i></li><li class="off"><i>3</i></li></ol></div>
+        <div class="qcm" style="--k:var(--k-world)"><span class="band"></span><div class="qh2"><span class="av"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 20.5c0-4 3.2-7.2 7.2-7.2s7.2 3.2 7.2 7.2"/><circle cx="12" cy="7.6" r="4.3"/><path d="M10.6 6.5a1.45 1.45 0 1 1 2 1.35c-.4.2-.6.5-.6 1M12 10.4v.05"/></svg></span><b>Who am I?</b></div>
+          <ol><li><i>1</i><span>I was born in the 18th century in Salzburg.</span></li><li><i>2</i><span>I wrote my first pieces at the age of five.</span></li><li class="off"><i>3</i></li><li class="off"><i>4</i></li></ol></div>
+        <div class="qtoks"><span class="qtok" style="background:#2f6690">4</span><span class="qtok" style="background:#b0533a">2</span><span class="qtok up" style="background:#d9a841;color:#2e2208"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5.6a1.5 1.5 0 0 1 3 0V11M11 10.5V4.5a1.5 1.5 0 0 1 3 0v6M14 10.8V6.2a1.5 1.5 0 0 1 3 0v7.8c0 4-2.5 6.5-6 6.5-2.6 0-4.3-1.3-5.6-3.4L3.7 14a1.4 1.4 0 0 1 2.3-1.6L8 15"/></svg></span></div>
+      </div>
+      <div class="body">
+        <h3>Quis Sum?</h3>
+        <p class="mean">“Who am I?”</p>
+        <p>Six clues lead from vague to obvious – from Cleopatra to Taylor Swift. Bid how few you need, Name That Tune style, or wait one clue more. Name them sooner, score more.</p>
+        <ul class="facts"><li><b>315</b>people</li><li><b>6</b>categories</li><li><b>3</b>ways to play</li></ul>
+        <div class="go"><span class="btn">Play Quis Sum?</span><span class="saved" id="sQuis"></span></div>
+      </div>
+    </a>
   </div>
-  <p class="note">All four games work offline once this page has been opened. To install on an iPad, open this page in Safari, tap Share and then “Add to Home Screen”. Your style, language and Firebase settings are shared by all the games on this device.</p>
+  <p class="note">All five games work offline once this page has been opened. To install on an iPad, open this page in Safari, tap Share and then “Add to Home Screen”. Your style, language and Firebase settings are shared by all the games on this device.</p>
 </main>
 <div class="ov" id="ov" hidden><div class="sheet narrow" id="sheet" role="dialog" aria-modal="true" aria-label="Style"></div></div>
 <script>
@@ -703,11 +744,12 @@ function setPal(k) {
 { let k = null; try { k = localStorage.getItem('glob-pal'); } catch (e) {} setPal(k || (matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'med')); }
 const get = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
 // games in progress on this device
-const om = get('glob-game4'), ot = get('temp-save'), ol = get('loc-save'), of = get('fug-save');
+const om = get('glob-game4'), ot = get('temp-save'), ol = get('loc-save'), of = get('fug-save'), oq = get('quis-save');
 if (om && om.phase !== 'end' && !om.room) $('#sMundi').innerHTML = `<b>●</b> Game in progress${om.round ? ' · round ' + om.round : ''}`;
 if (ot && ot.phase !== 'end' && !ot.online) $('#sTemporum').innerHTML = `<b>●</b> ${ot.mode === 'solo' ? 'Practice' : 'Game'} in progress`;
 if (ol && ol.phase !== 'end' && !ol.online) $('#sLocorum').innerHTML = `<b>●</b> ${ol.mode === 'solo' ? 'Practice' : 'Game'} in progress`;
 if (of && of.phase !== 'end' && !of.online) $('#sFugae').innerHTML = `<b>●</b> ${of.mode === 'solo' ? 'Practice' : of.kind === 'chase' ? 'Chase' : 'Route race'} in progress`;
+if (oq && oq.phase !== 'end' && !oq.online) $('#sQuis').innerHTML = `<b>●</b> ${oq.mode === 'solo' ? 'Practice' : 'Game'} in progress`;
 const close = () => { $('#ov').hidden = true; };
 const L18 = window.I18N;
 if (L18) {
