@@ -49,8 +49,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 
 /* header – same as Ordo Mundi, with room for the iPad status bar when installed */
 header{background:var(--head);color:var(--headInk);display:flex;align-items:center;gap:12px;padding:10px max(4vw,14px);flex-wrap:wrap;padding-top:max(10px,env(safe-area-inset-top));padding-left:max(4vw,14px,env(safe-area-inset-left));padding-right:max(4vw,14px,env(safe-area-inset-right))}
-@media (display-mode: standalone){header{padding-top:max(30px, calc(env(safe-area-inset-top) + 6px))}.ov{padding-top:max(30px, calc(env(safe-area-inset-top) + 6px))!important}}
-html.standalone header{padding-top:max(30px, calc(env(safe-area-inset-top) + 6px))}html.standalone .ov{padding-top:max(30px, calc(env(safe-area-inset-top) + 6px))!important}
+@media (display-mode: standalone){header{padding-top:max(30px, calc(env(safe-area-inset-top) + 18px))}.ov{padding-top:max(30px, calc(env(safe-area-inset-top) + 18px))!important}}
+html.standalone header{padding-top:max(30px, calc(env(safe-area-inset-top) + 18px))}html.standalone .ov{padding-top:max(30px, calc(env(safe-area-inset-top) + 18px))!important}
 header h1{font-size:26px;letter-spacing:-.3px;margin-right:auto;display:flex;align-items:center;gap:10px;white-space:nowrap}
 header .hb{min-height:40px;padding:0 14px;border-radius:10px;border:1.5px solid var(--headLine);background:transparent;color:var(--headInk);font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
 header .round{font-weight:600;font-size:14px;opacity:.85}
