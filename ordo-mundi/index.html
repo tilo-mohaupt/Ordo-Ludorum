@@ -813,7 +813,7 @@ button:focus-visible,input:focus-visible,.cc:focus-visible{outline:3px solid var
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .cfgdiag{margin-top:6px}.cfgurl{word-break:break-all}
 </style>
-<style>body>header{padding-top:max(10px,env(safe-area-inset-top));padding-left:max(4vw,14px,env(safe-area-inset-left));padding-right:max(4vw,14px,env(safe-area-inset-right))}body>main{padding-bottom:env(safe-area-inset-bottom)}body .ov{padding-top:max(14px,env(safe-area-inset-top));padding-bottom:max(14px,env(safe-area-inset-bottom))}body .sheet{max-height:calc(100dvh - 28px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}@media (display-mode: standalone){body>header{padding-top:calc(env(safe-area-inset-top) + 30px)}body .ov{padding-top:calc(env(safe-area-inset-top) + 30px)}body .sheet{max-height:calc(100dvh - 44px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}}html.standalone body>header{padding-top:calc(env(safe-area-inset-top) + 30px)}html.standalone body .ov{padding-top:calc(env(safe-area-inset-top) + 30px)}html.standalone body .sheet{max-height:calc(100dvh - 44px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}</style>
+<style>body>header{padding-top:max(10px,env(safe-area-inset-top));padding-left:max(4vw,14px,env(safe-area-inset-left));padding-right:max(4vw,14px,env(safe-area-inset-right))}body>main{padding-bottom:env(safe-area-inset-bottom)}body .ov{padding-top:max(14px,env(safe-area-inset-top));padding-bottom:max(14px,env(safe-area-inset-bottom))}body .sheet{max-height:calc(100dvh - 28px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}@media (display-mode: standalone){body>header{padding-top:max(30px, calc(env(safe-area-inset-top) + 6px))}body .ov{padding-top:max(30px, calc(env(safe-area-inset-top) + 6px))}body .sheet{max-height:calc(100dvh - max(30px, calc(env(safe-area-inset-top) + 6px)) - max(14px, env(safe-area-inset-bottom)))}}html.standalone body>header{padding-top:max(30px, calc(env(safe-area-inset-top) + 6px))}html.standalone body .ov{padding-top:max(30px, calc(env(safe-area-inset-top) + 6px))}html.standalone body .sheet{max-height:calc(100dvh - max(30px, calc(env(safe-area-inset-top) + 6px)) - max(14px, env(safe-area-inset-bottom)))}</style>
 <script>if (navigator.standalone) document.documentElement.classList.add("standalone");</script>
 </head>
 <body>
@@ -1090,7 +1090,7 @@ textarea#fbcfg{width:100%;min-height:130px;border-radius:10px;border:1.5px solid
 .pod b{font:var(--nw) 34px var(--num)}
 </style>
 <style>
-#practice{padding:clamp(20px,3.5vw,48px) max(5vw,16px) 48px;max-width:1120px;margin:0 auto}
+#practice{padding:clamp(20px,3.5vw,48px) max(5vw,16px) 48px;max-width:1120px;margin:0 auto}#practice.run{padding-top:clamp(12px,1.6vw,20px)}
 .prhead{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
 .prhead h2{font-size:clamp(30px,4.4vw,44px);margin-bottom:6px;outline:none}
 .prhead .sub{color:var(--muted);font-size:16px;margin:0;max-width:62ch;line-height:1.45}
@@ -1187,7 +1187,7 @@ textarea#fbcfg{width:100%;min-height:130px;border-radius:10px;border:1.5px solid
 .mapbox .tiny.mz{display:none}.mapbox svg.zin .tiny.mz{display:inline}.mapbox svg.zoomed .ibx{display:none}
 .mapbox .c.dim{fill:var(--land2);fill-opacity:.45;stroke-opacity:.45}:root[data-pal=night] .mapbox .c.dim{fill-opacity:.25;stroke-opacity:.35}.mapbox .tiny.dim{stroke-opacity:.35}
 .mapbox.area{max-height:max(260px,calc(100dvh - 400px))}
-.zbar{position:relative;display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 8px;padding:1px 0}
+.zbar{position:relative;display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 8px;padding:1px 0;min-height:42px}
 .zbar::-webkit-scrollbar{display:none}
 .zbar .zic{flex:none;display:flex;color:var(--muted);margin-right:2px}
 .zbar button{flex:none;min-height:40px;padding:0 12px;border-radius:var(--rb);border:1.5px solid var(--line);background:transparent;color:inherit;font-weight:700;font-size:14px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
@@ -2374,8 +2374,25 @@ function mapSVG(noInset) {
   }
   return s + '</svg>';
 }
+// keep the whole question on screen: the map gets the height that is left of the window (sheet: of the sheet), with room kept for the button that appears after the answer
+function fitMap() {
+  const box = $('#mapbox'); if (!box || !box.isConnected) return;
+  const sheet = box.closest('#sheet'), minH = innerWidth < 700 ? 200 : 260;
+  let room;
+  if (sheet) {
+    const go = $('#hgo'), max = parseFloat(getComputedStyle(sheet).maxHeight) || innerHeight;
+    room = max - (sheet.scrollHeight - box.offsetHeight) - (go && go.hidden ? 52 : 0);
+  } else {
+    const panel = box.closest('.panel') || box.parentElement, nx = $('#prNx'), b = box.getBoundingClientRect();
+    room = innerHeight - (b.top + scrollY) - (panel.getBoundingClientRect().bottom - b.bottom) - (nx && nx.hidden ? 52 : 0) - 14;
+  }
+  box.style.maxHeight = Math.max(minH, Math.floor(room)) + 'px';
+}
 function initMap(onPick) {
   const svg = $('#msvg'), M = MAP, bar = $('#zbar'), o = mopt() || {};
+  fitMap();
+  const onWin = () => { if (!svg.isConnected) { removeEventListener('resize', onWin); return; } fitMap(); };
+  addEventListener('resize', onWin);
   // the view keeps the box's shape: w / h = A (the box can be taller than the world map while practising an area)
   const aspect = () => { const w = svg.clientWidth, h = svg.clientHeight; return w > 0 && h > 0 ? w / h : M.W / M.H; };
   let A = aspect(), vb = { x: 0, y: 0, w: M.W, h: M.H }, anim = 0;
@@ -2861,7 +2878,7 @@ function openPractice() {
 function closePractice() { prStopTimer(); PS = null; $('#practice').hidden = true; $('#setup').hidden = false; showIntro(); }
 function prHome(focusSel) {
   prStopTimer(); PS = null;
-  $('#prRun').hidden = true; $('#prRun').innerHTML = ''; $('#prHome').hidden = false;
+  $('#prRun').hidden = true; $('#prRun').innerHTML = ''; $('#prHome').hidden = false; $('#practice').classList.remove('run');
   if (!PR_TYPES.includes(pset.kind)) pset.kind = 'cap';
   const k = pset.kind, T = HT[k], pool = prPool(), done = prLearned(k, pool), left = pool.length - done;
   $('#prHome').innerHTML = `<div class="prhead"><div><h2 tabindex="-1">Practice</h2><p class="sub">Learn capitals, flags, maps and more at your own pace. A wrong answer comes back a couple of questions later; get a country right twice in a row and it counts as learned. Your progress is saved on this device.</p></div><button class="btn ghost" id="prBack">Start screen</button></div>
@@ -2879,7 +2896,7 @@ function prStart() {
   if (!todo.length) { prReset(); todo = pool.slice(); }
   const seen = PR[k] || {};
   PS = { kind: k, open: pset.mode === 'open' && !FIXED[k], pool, total: pool.length, queue: [...shuffle(todo.filter(id => id in seen)), ...shuffle(todo.filter(id => !(id in seen)))], active: [], due: {}, retry: new Set(), step: 0, last: null, ok: 0, bad: 0 };
-  $('#prHome').hidden = true; $('#prRun').hidden = false; window.scrollTo(0, 0);
+  $('#prHome').hidden = true; $('#prRun').hidden = false; $('#practice').classList.add('run'); window.scrollTo(0, 0);
   prNext();
 }
 function prPick() {
