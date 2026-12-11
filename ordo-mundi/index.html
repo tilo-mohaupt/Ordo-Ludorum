@@ -192,7 +192,6 @@ window.I18N_DE = Object.assign(window.I18N_DE || {}, {
   '{k} is the green dot – you were {d:t} away.': '{k} ist der grüne Punkt – du lagst {d} daneben.',
   '{k} is the green dot – you were {d:t} away; it had to be within 500 km.': '{k} ist der grüne Punkt – du lagst {d} daneben; es durften höchstens 500 km sein.',
   'less than 10 km': 'weniger als 10 km', 'about {n:n} km': 'etwa {n} km',
-  '{k} isn\'t inside the Europe box – it\'s the green dot on the world map.': '{k} liegt nicht im Europa-Ausschnitt – es ist der grüne Punkt auf der Weltkarte.',
   '{n}, {s:t} – then reveal.': '{n}, {s} – dann aufdecken.',
   'say the capital out loud': 'sag die Hauptstadt laut', 'describe the flag of {c} out loud – colours, stripes, symbols': 'beschreib die Flagge laut – Farben, Streifen, Symbole',
   'name the country out loud': 'nenn das Land laut', 'name the highlighted country out loud': 'nenn das markierte Land laut', 'name one neighbour out loud': 'nenn laut ein Nachbarland',
@@ -228,7 +227,7 @@ window.I18N_DE = Object.assign(window.I18N_DE || {}, {
   'What currency is used in': 'Nenne die Währung', 'Which currency is used in': 'Welche Währung gilt hier?',
   '{c} uses the {u}.': '{c} – die Währung ist {u}.', '{c} uses the {u} (the {v} is also in use).': '{c} – die Währung ist {u} (auch {v} ist im Umlauf).',
   '{c} uses the': '{c} – Währung:', '{x} · also in use: {y}': '{x} · auch im Umlauf: {y}',
-  'EUROPE': 'EUROPA', 'Zoom in': 'Vergrößern', 'Zoom out': 'Verkleinern', 'Reset zoom': 'Zoom zurücksetzen',
+  'Zoom in': 'Vergrößern', 'Zoom out': 'Verkleinern', 'Reset zoom': 'Zoom zurücksetzen',
 
   // end of the game
   'A shared victory!': 'Ein geteilter Sieg!', '{n} wins!': '{n} gewinnt!',
@@ -1177,14 +1176,14 @@ textarea#fbcfg{width:100%;min-height:130px;border-radius:10px;border:1.5px solid
 .hz .find .flg{width:54px}
 .mapbox{position:relative;width:100%;aspect-ratio:570/246;border-radius:12px;overflow:hidden;touch-action:none;background:var(--sea);border:1px solid var(--line)}
 .mapbox svg{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair}
-.mapbox .sea{fill:var(--sea)}.mapbox .ibox{fill:var(--card);stroke:var(--mapFrame)}.mapbox .ibx{stroke:var(--mapFrame)}.mapbox .ilab{fill:var(--mapFrame)}
+.mapbox .sea{fill:var(--sea)}
 .mapbox .c{fill:var(--land);stroke:var(--mapStroke);stroke-width:.6px;vector-effect:non-scaling-stroke}
 .mapbox .c.x{fill:var(--land2)}
 .mapbox .c:hover,.mapbox .tiny:hover{fill:var(--landHover)}
 .mapbox .ok{fill:#2f9e63!important}.mapbox .bad{fill:#e0533f!important}
 .mapbox .tiny{fill:rgba(255,255,255,.01);stroke:var(--tinyStroke);stroke-width:1.2px;vector-effect:non-scaling-stroke}
 .mapbox .tiny.ok{stroke:#2f9e63;stroke-width:3px}.mapbox .tiny.bad{stroke:#e0533f;stroke-width:3px}
-.mapbox .tiny.mz{display:none}.mapbox svg.zin .tiny.mz{display:inline}.mapbox svg.zoomed .ibx{display:none}
+.mapbox .tiny.mz{display:none}.mapbox svg.zin .tiny.mz,.mapbox .tiny.mz.ok,.mapbox .tiny.mz.bad,.mapbox .tiny.mz.hl{display:inline}
 .mapbox .c.dim{fill:var(--land2);fill-opacity:.45;stroke-opacity:.45}:root[data-pal=night] .mapbox .c.dim{fill-opacity:.25;stroke-opacity:.35}.mapbox .tiny.dim{stroke-opacity:.35}
 .mapbox.area{max-height:max(260px,calc(100dvh - 400px))}
 .zbar{position:relative;display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 8px;padding:1px 0;min-height:42px}
@@ -2292,18 +2291,19 @@ function hurdle(p, kind, presetId) {
         ${mapHTML()}${tail}`, true);
       const api = initMap((iso, pt) => {
         if (done || !pt) return;
-        const I = MAP.inset, inIn = pt.x >= I.x && pt.x <= I.x + I.w && pt.y >= I.y && pt.y <= I.y + I.h;
         let best = null;
-        for (const cp of pts) { const q = inIn ? cp.i : cp.m; if (!q) continue; const km = Math.hypot(pt.x - q[0], pt.y - q[1]) / q[2]; if (!best || km < best.km) best = { km, q }; }
+        for (const cp of pts) { const q = cp.m; if (!q) continue; const km = Math.hypot(pt.x - q[0], pt.y - q[1]) / q[2]; if (!best || km < best.km) best = { km, q }; }
+        // show the tap and the capital together (at least 1,400 km around the capital), then draw the pins at that zoom
+        if (best) { const r = 700 * best.q[2]; api.frame([Math.min(pt.x, best.q[0] - r), Math.min(pt.y, best.q[1] - r), Math.max(pt.x, best.q[0] + r), Math.max(pt.y, best.q[1] + r)]); }
         const u = api.unit(); let g = '';
-        for (const cp of pts) for (const q of [cp.m, cp.i]) if (q) g += `<circle class="pin-r" cx="${q[0]}" cy="${q[1]}" r="${(500 * q[2]).toFixed(2)}"/>`;
+        for (const cp of pts) if (cp.m) g += `<circle class="pin-r" cx="${cp.m[0]}" cy="${cp.m[1]}" r="${(500 * cp.m[2]).toFixed(2)}"/>`;
         if (best) g += `<line class="pin-l" x1="${pt.x.toFixed(2)}" y1="${pt.y.toFixed(2)}" x2="${best.q[0]}" y2="${best.q[1]}"/>`;
-        for (const cp of pts) for (const q of [cp.m, cp.i]) if (q) g += `<circle class="pin-cap" cx="${q[0]}" cy="${q[1]}" r="${(6 * u).toFixed(2)}"/>`;
+        for (const cp of pts) if (cp.m) g += `<circle class="pin-cap" cx="${cp.m[0]}" cy="${cp.m[1]}" r="${(6 * u).toFixed(2)}"/>`;
         g += `<circle class="pin-me" cx="${pt.x.toFixed(2)}" cy="${pt.y.toFixed(2)}" r="${(5 * u).toFixed(2)}"/>`;
         $('#msvg').insertAdjacentHTML('beforeend', `<g pointer-events="none">${g}</g>`);
         const ok = !!best && best.km <= 500, km = best ? Math.round(best.km / 10) * 10 : 0;
         const dist = km < 10 ? 'less than 10 km' : `about ${km.toLocaleString('en')} km`;
-        finish(ok, best ? `${esc(c.capital)} is the green dot – you were ${dist} away${ok ? '.' : '; it had to be within 500 km.'}` : `${esc(c.capital)} isn't inside the Europe box – it's the green dot on the world map.`);
+        finish(ok, best ? `${esc(c.capital)} is the green dot – you were ${dist} away${ok ? '.' : '; it had to be within 500 km.'}` : '');
       });
       return;
     }
@@ -2351,27 +2351,21 @@ function hurdle(p, kind, presetId) {
     }
   });
 }
-// map options while practising an area: zoom there first, dim the rest, hide the Europe inset (the main map has the microstates when zoomed in)
+// map options while practising an area: zoom there first and dim the rest
 const mopt = () => PS && !$('#practice').hidden ? prMapOpt() : null;
 let ZBAR = null;   // redraws the current map's zoom bar (language switch)
 function mapHTML() {
   const o = mopt();
-  return `<div class="zbar" id="zbar" role="toolbar" translate="no"></div><div class="mapbox${o && o.home ? ' area' : ''}" id="mapbox"${o && o.home ? ` style="aspect-ratio:${o.asp.toFixed(3)}"` : ''}>${mapSVG(o && o.home)}${ZOOMBTNS}</div>`;
+  return `<div class="zbar" id="zbar" role="toolbar" translate="no"></div><div class="mapbox${o && o.home ? ' area' : ''}" id="mapbox"${o && o.home ? ` style="aspect-ratio:${o.asp.toFixed(3)}"` : ''}>${mapSVG()}${ZOOMBTNS}</div>`;
 }
-function mapSVG(noInset) {
-  const M = MAP, I = M.inset;
+// the world map. No Europe inset since 11 Dec 2026: the zoom bar above the map does that job. Europe's microstates (the inset's
+// tiny entries in map.json) get a ring at their capital on the main map, shown once you zoom in or when it is marked.
+function mapSVG() {
+  const M = MAP;
   let s = `<svg id="msvg" viewBox="0 0 ${M.W} ${M.H}" preserveAspectRatio="xMidYMid meet"><rect width="${M.W}" height="${M.H}" class="sea"/>`;
   s += M.countries.filter(c => c.d).map(c => `<path class="c${c.i ? '' : ' x'}" data-i="${esc(c.i)}" d="${c.d}"/>`).join('');
-  if (!noInset) s += `<path d="${I.boxMain}" fill="none" class="ibx" stroke-width="1" stroke-dasharray="4 3" vector-effect="non-scaling-stroke" pointer-events="none"/>`;
   s += M.tiny.filter(t => !t.inset).map(t => `<circle class="tiny" data-i="${esc(t.i)}" cx="${t.x}" cy="${t.y}" r="1.6"/>`).join('');
-  // Europe's microstates live in the inset; on the main map they get a ring that shows once you zoom in
   s += M.tiny.filter(t => t.inset).map(t => { const p = ((M.caps || {})[t.i] || []).find(q => q.m); return p ? `<circle class="tiny mz" data-i="${esc(t.i)}" cx="${p.m[0]}" cy="${p.m[1]}" r="1.6"/>` : ''; }).join('');
-  if (!noInset) {
-    s += `<rect x="${I.x - 1}" y="${I.y - 1}" width="${I.w + 2}" height="${I.h + 2}" rx="1" class="ibox" stroke-width="1" vector-effect="non-scaling-stroke"/><rect x="${I.x}" y="${I.y}" width="${I.w}" height="${I.h}" class="sea"/>`;
-    s += M.countries.filter(c => c.di).map(c => `<path class="c in${c.i ? '' : ' x'}" data-i="${esc(c.i)}" d="${c.di}"/>`).join('');
-    s += M.tiny.filter(t => t.inset).map(t => `<circle class="tiny in" data-i="${esc(t.i)}" cx="${t.x}" cy="${t.y}" r="1.6"/>`).join('');
-    s += `<rect x="${I.x + 2}" y="${I.y + 2}" width="22" height="6" rx="1" class="ilab" pointer-events="none"/><text x="${I.x + 13}" y="${I.y + 6.3}" font-size="3.6" font-weight="700" fill="#fff" text-anchor="middle" font-family="Inter" pointer-events="none">EUROPE</text>`;
-  }
   return s + '</svg>';
 }
 // keep the whole question on screen: the map gets the height that is left of the window (sheet: of the sheet), with room kept for the button that appears after the answer
@@ -2407,7 +2401,7 @@ function initMap(onPick) {
     // rings for tiny countries: 8 px (6 on phones) on the world map, growing with the zoom up to 14 px so they stay easy to tap
     const cw = Math.max(svg.clientWidth, 1), ppu = cw / vb.w, r = Math.min(14, Math.max(cw < 500 ? 6 : 8, ppu)) / ppu;
     svg.querySelectorAll('.tiny').forEach(t => t.setAttribute('r', r.toFixed(2)));
-    svg.classList.toggle('zin', vb.w < M.W / 3); svg.classList.toggle('zoomed', vb.w < M.W * 0.8);
+    svg.classList.toggle('zin', vb.w < M.W / 3);
   };
   const stop = () => { if (anim) { cancelAnimationFrame(anim); anim = 0; } };
   const boxView = (b, pad = 0.12) => { const w = Math.max((b[2] - b[0]) * (1 + pad), (b[3] - b[1]) * (1 + pad) * A); return { x: (b[0] + b[2]) / 2 - w / 2, y: (b[1] + b[3]) / 2 - w / A / 2, w, h: w / A }; };
@@ -2489,9 +2483,7 @@ function initMap(onPick) {
   return {
     unit: () => vb.w / Math.max(svg.clientWidth, 1),
     focus(iso, smooth) {
-      const t = svg.querySelector(`.tiny[data-i="${iso}"]:not(.in)`);
-      let els = t ? [t] : [...svg.querySelectorAll(`[data-i="${iso}"]:not(.in)`)];
-      if (!els.length) els = [...svg.querySelectorAll(`[data-i="${iso}"]`)];
+      const t = svg.querySelector(`.tiny[data-i="${iso}"]`), els = t ? [t] : [...svg.querySelectorAll(`[data-i="${iso}"]`)];
       if (!els.length) return;
       let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
       els.forEach(el => {
@@ -2502,6 +2494,7 @@ function initMap(onPick) {
       loose();
       go({ x: (x0 + x1) / 2 - w / 2, y: (y0 + y1) / 2 - w / A / 2, w, h: w / A }, smooth ? 300 : 0);
     },
+    frame(b) { loose(); go(boxView(b, 0.25), 0); },
   };
 }
 
