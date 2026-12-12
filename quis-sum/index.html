@@ -8,9 +8,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Quis Sum?">
 <meta name="theme-color" content="#1e4d6b">
-<meta name="description" content="Who am I? Name famous people from history in as few clues as you can – bid, wait or jump in early.">
+<meta name="description" content="Who am I? Name famous people from history in as few clues as you can – wait for one more clue or jump in early.">
 <title>Quis Sum?</title>
-<meta name="claude:search" content="A Who-am-I party game about famous people from history, science, the arts and sport. Each card has six clues from vague to obvious; players bid how few clues they need in the style of Name That Tune, bid in secret, or answer clue by clue for more points the earlier they are right. Answers are typed with suggestions, picked from four, or said aloud. Computer players, solo practice, online play and a shared history. Printed-card look with three switchable styles.">
+<meta name="claude:search" content="A Who-am-I party game about famous people from history, science, the arts and sport. Each card has six clues from vague to obvious; players answer clue by clue, in secret, for more points the earlier they are right. Answers are typed with suggestions, picked from four, or said aloud. Computer players, solo practice, online play and a shared history. Printed-card look with three switchable styles.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
@@ -340,16 +340,16 @@ textarea#fbcfg{width:100%;min-height:130px;border-radius:10px;border:1.5px solid
 @media(max-width:640px){.hi-bar{grid-template-columns:1fr auto;gap:4px 10px}.hi-bar .hpb{grid-column:1/-1;order:3}}
 
 /* Quis Sum? – on top of the shared game.css (Ordo Temporum's styles).
-   VOICE: game night at the kitchen table – a "Who am I?" card read out clue by clue, bids called across the table.
-   IDEA: a big person card with six clues from vague to obvious; beside it the board where you bid, wait or answer.
+   VOICE: game night at the kitchen table – a "Who am I?" card read out clue by clue, answers locked in face down.
+   IDEA: a big person card with six clues from vague to obvious; beside it the board where you wait or answer.
    COLOUR: the three shared styles; the card band uses the same six category colours as Ordo Temporum. */
 
 /* setup */
-.modes.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.modes.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.modes.one{grid-template-columns:minmax(0,1fr);max-width:calc(50% - 5px)}
 .modes.three.sm .mode{min-height:96px;padding:12px}
 .modes.three.sm .mode b{font-size:16px}
-@media(max-width:900px){.modes.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.modes.four,.modes.three{grid-template-columns:1fr}}
+@media(max-width:640px){.modes.two,.modes.three{grid-template-columns:1fr}.modes.one{max-width:none}}
 
 /* the person card */
 .qc{position:relative;background:var(--card);color:var(--cardInk);border:1px solid var(--cardLine);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;width:100%}
@@ -376,8 +376,6 @@ textarea#fbcfg{width:100%;min-height:130px;border-radius:10px;border:1.5px solid
 .ql .qx{font-weight:600;font-size:14px;letter-spacing:.02em}
 .ql .qp{font:var(--nw) 13px/1 var(--num);font-style:normal;min-width:26px;height:24px;padding:0 6px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--coin) 22%,transparent);box-shadow:inset 0 0 0 1.5px var(--coinRim);color:var(--cardInk)}
 .ql li.off .qp{opacity:.7}
-.ql .qp.bid{background:var(--btn);color:var(--btnInk);box-shadow:none}
-.ql li.bidl{box-shadow:inset 0 -3px 0 var(--btn)}
 .qc.drawn{animation:deal .45s cubic-bezier(.2,.8,.2,1)}
 .qc.flipin .qh{animation:pop .4s ease-out}
 .ql.mini{padding:0;margin:8px 0 14px}
@@ -405,31 +403,18 @@ textarea#fbcfg{width:100%;min-height:130px;border-radius:10px;border:1.5px solid
 .rrow .rp b{font:var(--nw) 22px/1 var(--num);font-variant-numeric:tabular-nums}
 .rrow .rp small{font:700 11.5px/1 Inter,system-ui,sans-serif;color:var(--muted);margin-top:3px;white-space:nowrap}
 .rrow .rp.ok{color:var(--ok)}.rrow .rp.bad,.rrow .rp.bad b{color:var(--bad)}
-.rrow .rp.call{color:var(--btn)}
-:root[data-pal=night] .rrow .rp.call{color:var(--accent)}
-.bidhist .rrow{min-height:46px}
-.bidc{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
-.bchip{min-height:64px;border-radius:var(--rb);border:1.5px solid var(--line);background:var(--field);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px}
-.bchip b{font:var(--nw) 26px/1 var(--num)}
-.bchip small{font-size:11.5px;font-weight:600;color:var(--muted);white-space:nowrap}
-.bchip:not(:disabled):hover{border-color:var(--accent)}
-.bchip[aria-pressed=true]{background:var(--chipOn);border-color:var(--chipOn);color:var(--chipOnInk)}
-.bchip[aria-pressed=true] small{color:inherit;opacity:.85}
-.bchip:disabled{opacity:.35;cursor:default}
 .judge{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 8px;text-align:center}
 .jname{font:var(--dw) clamp(28px,3.4vw,40px)/1.1 var(--display);color:var(--title);animation:pop .35s ease-out}
 .pchip .st{font:var(--nw) 14px var(--num);padding:2px 7px;border-radius:8px;display:inline-flex;align-items:center;gap:3px;min-height:24px}
 .pchip .st.ok{background:var(--ok);color:#fff;padding:3px 4px}
 .pchip .st.rp{background:var(--ok);color:#fff}
 .pchip .st.bad{background:var(--bad);color:#fff;padding:3px 4px}
-.pchip .st.bidt{background:color-mix(in srgb,var(--coin) 22%,transparent);box-shadow:inset 0 0 0 1.5px var(--coinRim);color:var(--ink)}
-.pchip .st.bidt.call{background:var(--btn);color:var(--btnInk);box-shadow:none;padding:3px 5px}
 .pchip.won{border-color:var(--ok);box-shadow:inset 0 0 0 2px var(--ok)}
 .pchip.done .nm{opacity:.75}
 .ctrl .btn .sw.sm{width:14px;height:14px;border-radius:4px;display:inline-block}
 .ctrl .btn.alt{border:1.5px solid var(--line)}
 
-/* sheets: covers, answers, bids */
+/* sheets: covers, answers */
 .sheet.striped{background-image:repeating-linear-gradient(135deg,transparent 0 14px,color-mix(in srgb,var(--line) 35%,transparent) 14px 15px)}
 .cover{display:flex;justify-content:center;padding:26px 0 14px;clear:both}
 .hocard{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;max-width:380px;background:var(--panel);border:2px solid var(--pc);border-radius:var(--r);padding:22px 22px 20px;box-shadow:var(--shadow)}
@@ -454,7 +439,6 @@ textarea#fbcfg{width:100%;min-height:130px;border-radius:10px;border:1.5px solid
 .ptable{border-collapse:collapse;margin:6px 0 8px;font-size:15px}
 .ptable th,.ptable td{padding:5px 12px 5px 0;text-align:left;border-bottom:1px solid var(--line)}
 .ptable th{font-size:13px;color:var(--muted)}
-.wonl{margin:0;padding-left:18px}.wonl li{margin:4px 0}.wonl small{color:var(--muted)}
 .sw.sm{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px}
 
 /* start screen picture */
@@ -463,11 +447,11 @@ textarea#fbcfg{width:100%;min-height:130px;border-radius:10px;border:1.5px solid
 .hero-quis .qc .ql .qt{font-size:14px}
 .hq-back{position:absolute;left:4%;top:18px;transform:rotate(-7deg);opacity:.92}
 .hq-front{position:relative;width:fit-content;margin:34px 4% 0 auto;transform:rotate(3deg)}
-.hq-bids{position:absolute;left:8%;bottom:8px;display:flex;gap:10px}
-.tokb{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--pc);color:#fff;font:var(--nw) 24px var(--num);box-shadow:0 4px 10px rgba(0,0,0,.25),inset 0 0 0 3px rgba(255,255,255,.55)}
+.hq-toks{position:absolute;left:8%;bottom:8px;display:flex;gap:10px}
+.tokb{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--pc);color:var(--pt,#fff);font:var(--nw) 21px var(--num);letter-spacing:-.02em;box-shadow:0 4px 10px rgba(0,0,0,.25),inset 0 0 0 3px rgba(255,255,255,.55)}
 .tokb.up{transform:translateY(-14px) rotate(-8deg)}
 @media(max-width:900px){.hero-quis{max-width:560px;width:100%;margin:0 auto;order:-1}}
-@media(max-width:600px){.hero-quis{padding-bottom:14px}.hero-quis .qc{width:240px}.hero-quis .qc .ql li{min-height:0;padding:4px 6px}.hero-quis .qc .ql .qt{font-size:11.5px}.hero-quis .qnm{font-size:19px}.hq-front{margin:24px 0 0 auto}.hq-back{left:0}.tokb{width:40px;height:40px;font-size:19px}}
+@media(max-width:600px){.hero-quis{padding-bottom:14px}.hero-quis .qc{width:240px}.hero-quis .qc .ql li{min-height:0;padding:4px 6px}.hero-quis .qc .ql .qt{font-size:11.5px}.hero-quis .qnm{font-size:19px}.hq-front{margin:24px 0 0 auto}.hq-back{left:0}.tokb{width:40px;height:40px;font-size:16px}}
 
 /* end */
 .logt td{white-space:normal;vertical-align:top}
@@ -481,7 +465,7 @@ textarea#fbcfg{width:100%;min-height:130px;border-radius:10px;border:1.5px solid
 
 @media(max-width:900px){.stage.quis{grid-template-columns:1fr}.cardcol{position:static}.qb .bhead{margin-bottom:8px}}
 @media(max-width:600px){.qh{padding:12px 12px 10px;gap:10px}.qav{width:44px;height:44px;font-size:18px}.ql{padding:8px 8px 10px;gap:5px}.ql li{grid-template-columns:24px minmax(0,1fr) auto;gap:8px;padding:6px;min-height:38px}.ql .qn{width:24px;height:24px;font-size:12.5px}.ql .qt{font-size:14px}.ql .qp{min-width:22px;height:22px;font-size:12px}
-  .bidc{grid-template-columns:repeat(3,minmax(0,1fr))}.bchip{min-height:56px}.rrow{padding:6px 8px;gap:8px;min-height:46px}.rrow .rp b{font-size:19px}.opts{grid-template-columns:1fr}.opt{min-height:50px}.hocard{padding:16px}.hocard b{font-size:21px}.qb .bhead h3{font-size:18px}}
+  .rrow{padding:6px 8px;gap:8px;min-height:46px}.rrow .rp b{font-size:19px}.opts{grid-template-columns:1fr}.opt{min-height:50px}.hocard{padding:16px}.hocard b{font-size:21px}.qb .bhead h3{font-size:18px}}
 
 #sheet:focus { outline: none; }
 .facts li.factl { padding: 0; }
@@ -489,12 +473,13 @@ textarea#fbcfg{width:100%;min-height:130px;border-radius:10px;border:1.5px solid
 .facts li.factl button b { text-decoration: none; display: inline-block; }
 .facts li.factl:hover { border-color: var(--ink); }
 @media (max-width: 600px) { .facts li.factl button { padding: 6px 11px; } }
-@media(max-width:600px){.hq-front .ql li.off{display:none}.hq-back .ql li:nth-child(n+4){display:none}.hq-bids{left:0;gap:6px}.hero-quis .tokb{width:36px;height:36px;font-size:17px}}
+@media(max-width:600px){.hq-front .ql li.off{display:none}.hq-back .ql li:nth-child(n+4){display:none}.hq-toks{left:0;gap:6px}.hero-quis .tokb{width:36px;height:36px;font-size:15px}}
 @media(max-width:900px){header #hAll{display:none}}   /* the people count on the start screen opens the list instead */
 </style>
 <script>// Quis Sum? – German texts. Keys are the English texts exactly as the game draws them (see lang.js for {placeholders}).
 // Keys passed through the game's T() use plain {x} placeholders. The rules are one block: window.QUIS_RULES_DE.
-// Words: clue = Hinweis, bid = Gebot / bieten, “Name it!” = „Raus damit!“, Lock it in = Festlegen, Reveal = Aufdecken, card = Karte, person = Person.
+// Words: clue = Hinweis, Lock it in = Festlegen, Reveal = Aufdecken, card = Karte, person = Person. (Bidding duel = Bietduell, Secret bids = Geheime Gebote,
+// bid = Gebot, “Name it!” = „Raus damit!“ – only for old games in the history.)
 window.I18N_DE = Object.assign(window.I18N_DE || {}, {
   // shared with Ordo Locorum (header, levels, styles, setup, menu, online play, history)
   'Games': 'Spiele', 'Style': 'Stil', 'Rules': 'Regeln', 'History': 'Verlauf', 'All events': 'Alle Ereignisse', 'Menu': 'Menü',
@@ -568,111 +553,85 @@ window.I18N_DE = Object.assign(window.I18N_DE || {}, {
   'Person': 'Person', '1 person': '1 Person', '{n} people': '{n} Personen', 'people': 'Personen', 'All people': 'Alle Personen',
   'Leaders & rulers': 'Herrscher & Politik', 'Thinkers & writers': 'Denker & Dichter', 'Science & discovery': 'Wissenschaft & Entdeckung',
   'Inventors & founders': 'Erfinder & Gründer', 'Art, music & film': 'Kunst, Musik & Film', 'Sport': 'Sport',
-  '1900 to today': '1900 bis heute', 'Everyone': 'Alle', 'categories': 'Kategorien', 'ways to play': 'Spielarten', 'players': 'Spieler',
+  '1900 to today': '1900 bis heute', 'Everyone': 'Alle', 'categories': 'Kategorien', 'ways to answer': 'Antwortarten', 'players': 'Spieler',
   // start screen
   'Name them in fewer clues': 'Nenn sie mit weniger Hinweisen',
-  'Every card is a famous person – from Cleopatra to Taylor Swift. Six clues lead from vague to obvious. Bid how few you need, wait for one more, or jump in early: the sooner you name them, the more you score.':
-    'Jede Karte ist eine berühmte Person – von Kleopatra bis Taylor Swift. Sechs Hinweise führen von vage bis eindeutig. Biete, wie wenige du brauchst, warte noch einen ab oder leg früh los: Je eher du den Namen weißt, desto mehr Punkte holst du.',
+  'Every card is a famous person – from Cleopatra to Taylor Swift. Six clues lead from vague to obvious. Wait for one more, or jump in early: the sooner you name them, the more you score.':
+    'Jede Karte ist eine berühmte Person – von Kleopatra bis Taylor Swift. Sechs Hinweise führen von vage bis eindeutig. Warte noch einen ab oder leg früh los: Je eher du den Namen weißt, desto mehr Punkte holst du.',
   'Start new game': 'Neues Spiel', 'Play online': 'Online spielen', 'Practice': 'Training', 'Continue saved game': 'Gespeichertes Spiel fortsetzen',
-  'Rejoin room {c}': 'Raum {c} wieder beitreten', 'Forget': 'Vergessen',
-  'bidding duel': 'Bietduell', 'secret bids': 'geheime Gebote', 'clue by clue': 'Hinweis für Hinweis', 'practice': 'Training',
+  'Rejoin room {c}': 'Raum {c} wieder beitreten', 'Forget': 'Vergessen', 'clue by clue': 'Hinweis für Hinweis', 'practice': 'Training',
   // setup
   'New game': 'Neues Spiel', 'Online game': 'Online-Spiel', 'How to play': 'Spielart', 'Answers': 'Antworten',
   'Name each person with as few clues as you can: 6 points with one clue, 1 point with all six. Your best score is kept.':
     'Nenn jede Person mit so wenigen Hinweisen wie möglich: 6 Punkte mit einem Hinweis, 1 Punkt mit allen sechs. Deine Bestleistung wird gespeichert.',
   'Choose how to play, the players and which people are in the deck.': 'Wähle die Spielart, die Spieler und welche Personen im Stapel sind.',
-  'Bidding duel': 'Bietduell', 'Bid in turn – “I can name them in 3!” – or call “Name it!”. The lowest bid must answer.': 'Bietet reihum – „Ich schaff es mit 3!“ – oder ruft „Raus damit!“. Das niedrigste Gebot muss antworten.',
-  'Secret bids': 'Geheime Gebote', 'Everyone bids in secret. The lowest bid answers first – fewer clues, more points.': 'Alle bieten geheim. Das niedrigste Gebot antwortet zuerst – weniger Hinweise, mehr Punkte.',
   'Clue by clue': 'Hinweis für Hinweis', 'One clue at a time. Answer when you’re sure – the sooner you’re right, the more points.': 'Ein Hinweis nach dem anderen. Antworte, wenn du sicher bist – je früher richtig, desto mehr Punkte.',
   'Solo practice': 'Solo-Training', 'Just you and the clues. How few do you need?': 'Nur du und die Hinweise. Wie wenige brauchst du?',
-  'Mix people and computer players. Secret bids and answers are made in turn on this device – the others look away.': 'Mische Menschen und Computer. Geheime Gebote und Antworten gebt ihr nacheinander auf diesem Gerät ab – die anderen schauen weg.',
+  'Mix people and computer players. Answers are made in turn on this device – the others look away.': 'Mische Menschen und Computer. Antworten gebt ihr nacheinander auf diesem Gerät ab – die anderen schauen weg.',
   'Type the name': 'Namen tippen', 'Start typing and pick from the list of all names.': 'Tipp los und wähle aus der Liste aller Namen.',
   'Pick 1 of 4': '1 aus 4', 'Four names to choose from – easier and quicker.': 'Vier Namen zur Auswahl – leichter und schneller.',
   'Say it aloud': 'Laut sagen', 'The table checks the answer. One device only.': 'Der Tisch prüft die Antwort. Nur an einem Gerät.',
   'Say your answer out loud, then check it together. The check shows who it was, so the first answer ends the card.': 'Sag deine Antwort laut und prüft sie dann gemeinsam. Beim Prüfen seht ihr, wer es war – deshalb beendet die erste Antwort die Karte.',
-  'Cards to win': 'Karten zum Sieg', 'People in the game': 'Personen im Spiel',
-  'Win the bid and name them: the card is yours. Get it wrong and the player who called “Name it!” takes it.': 'Gewinnst du das Bieten und nennst den Namen, gehört die Karte dir. Liegst du falsch, bekommt sie, wer „Raus damit!“ gerufen hat.',
+  'People in the game': 'Personen im Spiel',
   'A right answer scores 6 points with one clue, 5 with two … 1 with all six.': 'Eine richtige Antwort bringt 6 Punkte mit einem Hinweis, 5 mit zweien … 1 mit allen sechs.',
   'Only {n:d} people – choose more categories or eras.': 'Nur {n} Personen – wähle mehr Kategorien oder Epochen.',
   '{n:d} people – the deck may run out first; then the leader wins.': '{n} Personen – der Stapel könnte vorher ausgehen; dann gewinnt, wer vorne liegt.',
   'At least one player has to be a person.': 'Mindestens ein Spieler muss ein Mensch sein.',
   '{n:d} people in the deck': '{n} Personen im Stapel', 'Start game': 'Spiel starten', 'Start practice': 'Training starten',
   // the game
-  'Card {n} · first to {t} cards': 'Karte {n} · Ziel: {t} Karten', 'Person {n} of {t}': 'Person {n} von {t}',
-  'Results': 'Ergebnis', 'Check the answer': 'Antwort prüfen', 'Bidding': 'Bieten', 'Lowest bid: {n}': 'Niedrigstes Gebot: {n}', 'No bid yet': 'Noch kein Gebot',
-  '{a} answers with {n}': '{a} antwortet mit {n}', '{a} of {b} bids in': '{a} von {b} Geboten abgegeben', 'Answering with {n}': 'Antworten mit {n}',
-  'A right answer scores {n}': 'Eine richtige Antwort bringt {n}', 'Clue {a} of {b}': 'Hinweis {a} von {b}', 'A right answer now scores {n}': 'Eine richtige Antwort bringt jetzt {n}',
-  '{a} has said the answer. Here it is – was it right?': '{a} hat die Antwort gesagt. Hier ist sie – stimmt es?',
-  'bids {n}': 'bietet {n}', 'can’t go lower – “Name it!”': 'kann nicht tiefer – „Raus damit!“', 'calls “Name it!”': 'ruft „Raus damit!“', 'called “Name it!”': 'rief „Raus damit!“',
-  'Everyone has seen the first clue. Bid how many clues you need in all – the next player bids lower or calls “Name it!”.': 'Alle haben den ersten Hinweis gesehen. Biete, wie viele Hinweise du insgesamt brauchst – wer als Nächstes dran ist, bietet weniger oder ruft „Raus damit!“.',
-  'Your bid': 'Dein Gebot', 'Right: {a} takes the card. Wrong: {b} takes it.': 'Richtig: {a} bekommt die Karte. Falsch: {b} bekommt sie.',
-  'bid placed': 'Gebot abgegeben', 'thinking …': 'überlegt …', 'still to bid': 'muss noch bieten',
-  'Everyone has seen the first clue. How many clues do you need? The lowest bid answers first – 6 points with one clue, 1 with all six.': 'Alle haben den ersten Hinweis gesehen. Wie viele Hinweise brauchst du? Das niedrigste Gebot antwortet zuerst – 6 Punkte mit einem Hinweis, 1 mit allen sechs.',
-  'wrong': 'falsch', 'answering now': 'antwortet gerade', 'waiting': 'wartet', 'locked in with {n}': 'festgelegt mit {n}', 'waiting for the next clue': 'wartet auf den nächsten Hinweis', 'still in': 'noch dabei',
+  'Person {n} of {t}': 'Person {n} von {t}',
+  'Results': 'Ergebnis', 'Check the answer': 'Antwort prüfen', 'Clue {a} of {b}': 'Hinweis {a} von {b}', 'A right answer now scores {n}': 'Eine richtige Antwort bringt jetzt {n}',
+  '{a} has said the answer. Here it is – was it right?': '{a} hat die Antwort gesagt. Hier ist sie – stimmt es?', 'locked in with {n}': 'festgelegt mit {n}', 'waiting for the next clue': 'wartet auf den nächsten Hinweis', 'still in': 'noch dabei',
   'One answer each. Answers stay secret until the card is revealed.': 'Jeder hat eine Antwort. Die Antworten bleiben geheim, bis die Karte aufgedeckt wird.',
   'no answer': 'keine Antwort', 'said it – right, with {n}': 'laut gesagt – richtig, mit {n}', 'said it – wrong, with {n}': 'laut gesagt – falsch, mit {n}',
   'Tap the card to see it large.': 'Tippe auf die Karte, um sie groß zu sehen.',
   '{a} is thinking': '{a} überlegt', '{a} are thinking': '{a} überlegen', 'Waiting for {a}': 'Warten auf {a}', 'Everyone plays on their own device.': 'Alle spielen auf ihrem eigenen Gerät.',
-  'It was {a}.': 'Es war {a}.', 'See the result': 'Zum Ergebnis', 'Next card': 'Nächste Karte', 'Next person': 'Nächste Person',
-  'Was {a} right?': 'Hatte {a} recht?', 'Decide together.': 'Entscheidet gemeinsam.', 'Wrong': 'Falsch', 'Right': 'Richtig', 'Answer': 'Antworten', 'Reveal now': 'Jetzt aufdecken',
-  '{a}, bid lower or call “Name it!”': '{a}, biete weniger oder ruf „Raus damit!“', '{a}, how many clues do you need?': '{a}, wie viele Hinweise brauchst du?',
-  '{b} says {n}.': '{b} sagt {n}.', 'Bid 1 to 6 – in all, including the first clue.': 'Biete 1 bis 6 – insgesamt, den ersten Hinweis mitgezählt.', 'Name it!': 'Raus damit!',
-  '{a}, say who it is!': '{a}, sag, wer es ist!', '{a}, who am I?': '{a}, wer bin ich?', 'Then check the answer together.': 'Dann prüft die Antwort gemeinsam.', 'You bid {n}.': 'Du hast {n} geboten.',
-  'Your bid stays secret – the others look away.': 'Dein Gebot bleibt geheim – die anderen schauen weg.', 'Your bid stays secret until everyone has bid.': 'Dein Gebot bleibt geheim, bis alle geboten haben.',
-  'Place your bid': 'Gebot abgeben', 'You bid {n} – a right answer scores {p}.': 'Du hast {n} geboten – eine richtige Antwort bringt {p}.',
+  'It was {a}.': 'Es war {a}.', 'See the result': 'Zum Ergebnis', 'Next person': 'Nächste Person',
+  'Was {a} right?': 'Hatte {a} recht?', 'Decide together.': 'Entscheidet gemeinsam.', 'Wrong': 'Falsch', 'Right': 'Richtig', 'Answer': 'Antworten', 'Reveal now': 'Jetzt aufdecken', '{a}, who am I?': '{a}, wer bin ich?',
   'I know it!': 'Ich weiß es!', '{a} knows it': '{a} weiß es', '{a} answers': '{a} antwortet', 'Show the answer': 'Auflösung zeigen', 'Next clue': 'Nächster Hinweis',
   'Answer now for {p} – or wait for another clue.': 'Jetzt antworten für {p} – oder auf einen weiteren Hinweis warten.',
-  'Nobody bid – the card is put aside.': 'Niemand hat geboten – die Karte wird beiseitegelegt.', 'Nobody gets the card.': 'Niemand bekommt die Karte.',
-  '{a} named them with {n} and takes the card.': '{a} wusste es mit {n} und bekommt die Karte.', '{a} got it wrong.': '{a} lag falsch.', '{b} takes the card.': '{b} bekommt die Karte.',
   'Right with {n} – {p}.': 'Richtig mit {n} – {p}.', 'Not this time.': 'Diesmal nicht.', 'Nobody got it.': 'Niemand wusste es.', '{a} got it – {p}.': '{a} wusste es – {p}.', '{a} got it.': '{a} wussten es.',
   // sheets
   'Pass to {a}': 'Weiter an {a}', 'I’m {a} – show me': 'Ich bin {a} – zeig es mir',
-  'The others look away – your answer stays secret until the card is revealed.': 'Die anderen schauen weg – deine Antwort bleibt geheim, bis die Karte aufgedeckt wird.',
-  'With {n} – right, and the card is yours.': 'Mit {n} – richtig, und die Karte gehört dir.', 'With {n} – a right answer scores {p}.': 'Mit {n} – eine richtige Antwort bringt {p}.',
+  'The others look away – your answer stays secret until the card is revealed.': 'Die anderen schauen weg – deine Antwort bleibt geheim, bis die Karte aufgedeckt wird.', 'With {n} – a right answer scores {p}.': 'Mit {n} – eine richtige Antwort bringt {p}.',
   'Lock it in': 'Festlegen', 'Not yet': 'Noch nicht', 'Start typing a name': 'Namen eintippen', 'Name': 'Name',
   'Pick a name from the list – everyone in the deck is there.': 'Wähle einen Namen aus der Liste – alle Personen im Stapel stehen darauf.', 'Nobody in the deck by that name.': 'Niemand im Stapel heißt so.',
-  'The others look away – your bid stays secret until everyone has bid.': 'Die anderen schauen weg – dein Gebot bleibt geheim, bis alle geboten haben.',
-  'The lowest bid answers first, with that many clues. Wrong? The next bid gets a go.': 'Das niedrigste Gebot antwortet zuerst, mit so vielen Hinweisen. Falsch? Dann ist das nächste Gebot dran.',
-  'Search people': 'Personen suchen', 'All': 'Alle', '{a} of {b} cards': '{a} von {b} Karten',
-  'right answers': 'richtige Antworten', 'clues needed on average': 'Hinweise im Schnitt', 'bids won': 'gewonnene Gebote', 'cards won by “Name it!”': 'Karten durch „Raus damit!“', 'Cards won': 'Gewonnene Karten',
+  'Search people': 'Personen suchen', 'All': 'Alle',
+  'right answers': 'richtige Antworten', 'clues needed on average': 'Hinweise im Schnitt', 'bids won': 'gewonnene Gebote', 'cards won by “Name it!”': 'Karten durch „Raus damit!“',
   // end
   '{a} of {b} points': '{a} von {b} Punkten', 'New best – your previous best with these cards was {n}.': 'Neuer Rekord – deine bisherige Bestleistung mit diesen Karten war {n}.',
   'Your first score with these cards.': 'Dein erstes Ergebnis mit diesen Karten.', 'Your best with these cards: {n}.': 'Deine Bestleistung mit diesen Karten: {n}.',
-  '{a} share the win!': '{a} teilen sich den Sieg!', '{a} wins!': '{a} gewinnt!', 'The deck ran out, so the leader wins.': 'Der Stapel ist leer, also gewinnt, wer vorne liegt.',
-  'First to {t} cards, after {n}.': 'Ziel von {t} Karten erreicht – nach {n}.', '{p} after {n}.': '{p} nach {n}.',
-  'Card by card': 'Karte für Karte', '(points – small number: clues)': '(Punkte – kleine Zahl: Hinweise)', '(answers and cards won – small number: clues)': '(Antworten und gewonnene Karten – kleine Zahl: Hinweise)',
+  '{a} share the win!': '{a} teilen sich den Sieg!', '{a} wins!': '{a} gewinnt!', 'The deck ran out, so the leader wins.': 'Der Stapel ist leer, also gewinnt, wer vorne liegt.', '{p} after {n}.': '{p} nach {n}.',
+  'Card by card': 'Karte für Karte', '(points – small number: clues)': '(Punkte – kleine Zahl: Hinweise)',
   'Play again': 'Nochmal spielen', 'Change settings': 'Einstellungen ändern', 'Start screen': 'Startbildschirm', 'Leave': 'Verlassen',
   'The host can start a new game.': 'Der Host kann ein neues Spiel starten.', 'The host’s device saves this game to the history.': 'Das Gerät des Hosts speichert dieses Spiel im Verlauf.',
   '✓ Saved to the shared history.': '✓ Im gemeinsamen Verlauf gespeichert.', 'Saving to the history…': 'Wird im Verlauf gespeichert …',
   'Saved on this device – it joins the shared history once online play is set up.': 'Auf diesem Gerät gespeichert – es kommt in den gemeinsamen Verlauf, sobald Online-Spielen eingerichtet ist.',
   'Saved on this device – the shared history needs the new Firebase rules.': 'Auf diesem Gerät gespeichert – der gemeinsame Verlauf braucht die neuen Firebase-Regeln.',
   'Saved on this device – it will be uploaded when there’s internet.': 'Auf diesem Gerät gespeichert – es wird hochgeladen, sobald es Internet gibt.',
-  // online and history (Quis Sum? only)
-  'One device hosts and runs the game; the others join with a room code. Everyone bids and answers on their own device.': 'Ein Gerät hostet und führt das Spiel; die anderen treten mit einem Raumcode bei. Alle bieten und antworten auf ihrem eigenen Gerät.',
+  // online and history (Quis Sum? only; the bidding words stay for games from before 12 Dec 2026 in the history)
+  'One device hosts and runs the game; the others join with a room code. Everyone answers on their own device.': 'Ein Gerät hostet und führt das Spiel; die anderen treten mit einem Raumcode bei. Alle antworten auf ihrem eigenen Gerät.',
   'Right answers': 'Richtige Antworten', 'Clues needed': 'Hinweise nötig',
   'Tap a player for details. Players are matched by name, so use the same name every time. CPU players appear in the games but get no stats. “Clues needed” is the average number of clues for a right answer.':
     'Tippe auf einen Spieler für Details. Spieler werden am Namen erkannt – nimm also immer denselben Namen. CPU-Spieler stehen in den Spielen, bekommen aber keine Statistik. „Hinweise nötig“ ist die durchschnittliche Zahl der Hinweise für eine richtige Antwort.',
   'Right answers by category': 'Richtige Antworten nach Kategorie', 'Right answers by era': 'Richtige Antworten nach Epoche', 'Not enough answers yet.': 'Noch nicht genug Antworten.',
   'Answers this player gave, for groups with at least two answers.': 'Antworten dieses Spielers, für Gruppen mit mindestens zwei Antworten.',
-  '{a:d} of {b:d} · {c}': '{a} von {b} · {c}', 'Bids won': 'Gewonnene Gebote', '“Name it!”': '„Raus damit!“',
+  '{a:d} of {b:d} · {c}': '{a} von {b} · {c}', 'Bidding duel': 'Bietduell', 'Secret bids': 'Geheime Gebote', 'Bids won': 'Gewonnene Gebote', '“Name it!”': '„Raus damit!“',
   'answers {x:t}': 'Antworten: {x}', 'typed': 'getippt', 'pick 1 of 4': '1 aus 4', 'said aloud': 'laut gesagt',
 });
 
 window.QUIS_RULES_DE = `<h2>So wird gespielt</h2>
   <p>Jede Karte ist eine berühmte Person. Sechs Hinweise führen von vage bis eindeutig – je weniger du brauchst, desto besser.</p>
-  <h3>Drei Spielarten</h3><ul>
-    <li><b>Bietduell</b> – alle sehen den ersten Hinweis. Dann bietet ihr reihum, wie viele Hinweise ihr insgesamt braucht: „Ich schaff es mit 4!“ Wer als Nächstes dran ist, bietet weniger oder ruft <b>„Raus damit!“</b>. Das niedrigste Gebot sieht so viele Hinweise und antwortet. Richtig: Die Karte gehört dir. Falsch: Wer „Raus damit!“ gerufen hat, bekommt sie. Ein Gebot von 1 kann niemand unterbieten. Wer zuerst das Ziel erreicht, gewinnt.</li>
-    <li><b>Geheime Gebote</b> – alle sehen den ersten Hinweis und bieten geheim. Das niedrigste Gebot antwortet zuerst, mit so vielen Hinweisen; bei Gleichstand antworten alle zugleich. Richtig bringt 7 minus Gebot. Liegt niemand richtig, ist das nächste Gebot mit mehr Hinweisen dran.</li>
-    <li><b>Hinweis für Hinweis</b> – ein Hinweis nach dem anderen. Antworte, sobald du sicher bist, oder warte auf den nächsten Hinweis. Jeder hat eine Antwort pro Karte, und die Antworten bleiben geheim, bis die Karte aufgedeckt wird.</li>
+  <h3>Spielarten</h3><ul>
+    <li><b>Hinweis für Hinweis</b> – ein Hinweis nach dem anderen. Antworte, sobald du sicher bist, oder warte auf den nächsten Hinweis. Jeder hat eine Antwort pro Karte, und die Antworten bleiben geheim, bis die Karte aufgedeckt wird. Nach der letzten Person gewinnt, wer die meisten Punkte hat.</li>
     <li><b>Solo-Training</b> – Hinweis für Hinweis, allein. Deine Bestleistung wird für jede Kartenauswahl gespeichert.</li></ul>
   <h3>Punkte</h3>
   <table class="ptable"><thead><tr><th>Hinweise</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead><tbody><tr><td>Punkte</td><td><b>6</b></td><td><b>5</b></td><td><b>4</b></td><td><b>3</b></td><td><b>2</b></td><td><b>1</b></td></tr></tbody></table>
-  <p class="hint">Im Bietduell gewinnt ihr Karten statt Punkte.</p>
   <h3>Antworten</h3><ul>
     <li><b>Namen tippen</b> – tipp los und wähle aus der Liste. Darauf steht jede Person im Stapel, egal mit welchen Karten ihr spielt – die Liste verrät also nichts.</li>
     <li><b>1 aus 4</b> – wähle aus vier Namen. Sobald du sie siehst, musst du antworten.</li>
     <li><b>Laut sagen</b> – sag deine Antwort und tippe dann auf „Antwort prüfen“: Die Karte zeigt, wer es war, und der Tisch entscheidet. Weil es dann alle wissen, beendet die erste Antwort die Karte. Nur an einem Gerät.</li></ul>
-  <h3>Computergegner</h3><p>Leichte, mittlere, schwere und Experten-Gegner kennen weniger oder mehr Personen und brauchen mehr oder weniger Hinweise – genau wie Menschen. Sie bieten nach dem ersten Hinweis aus dem Bauch heraus und liegen deshalb auch mal falsch.</p>`;
+  <h3>Computergegner</h3><p>Leichte, mittlere, schwere und Experten-Gegner kennen weniger oder mehr Personen und brauchen mehr oder weniger Hinweise – genau wie Menschen. Manchmal antworten sie aus dem Bauch heraus einen Hinweis zu früh und liegen deshalb auch mal falsch.</p>`;
 </script>
 <script>/* Ordo Ludorum language layer – shared by the start screen, Ordo Mundi and Ordo Temporum (keep the copies identical).
    The language is chosen per device and stored in localStorage 'glob-lang' ('en' or 'de'); without a choice it follows the device language.
@@ -942,32 +901,37 @@ function options(id) {
 const DEF_NAMES = ['Ana', 'Ben', 'Chloé', 'Dev', 'Ella', 'Finn'];
 const TYPES = [['h', 'Human'], ['cpu1', 'CPU · Easy'], ['cpu2', 'CPU · Medium'], ['cpu3', 'CPU · Hard'], ['cpu4', 'CPU · Expert']];
 // know: chance to know a well-known person at all (minus drop per difficulty step); mu / sd: how many clues it needs;
-// noise: how far its feeling for that is off before the clues come; bold: how keen it is to bid low.
+// gamble: how often it answers one clue before it is sure.
 const LV = {
-  cpu1: { n: 'Easy', know: 0.86, drop: 0.17, mu: 4.8, sd: 1.0, noise: 1.2, bold: 0.4, gamble: 0.25 },
-  cpu2: { n: 'Medium', know: 0.93, drop: 0.12, mu: 4.0, sd: 1.0, noise: 0.9, bold: 0.2, gamble: 0.15 },
-  cpu3: { n: 'Hard', know: 0.97, drop: 0.08, mu: 3.3, sd: 0.9, noise: 0.6, bold: 0.1, gamble: 0.08 },
-  cpu4: { n: 'Expert', know: 0.99, drop: 0.045, mu: 2.6, sd: 0.8, noise: 0.4, bold: 0, gamble: 0.04 },
+  cpu1: { n: 'Easy', know: 0.86, drop: 0.17, mu: 4.8, sd: 1.0, gamble: 0.25 },
+  cpu2: { n: 'Medium', know: 0.93, drop: 0.12, mu: 4.0, sd: 1.0, gamble: 0.15 },
+  cpu3: { n: 'Hard', know: 0.97, drop: 0.08, mu: 3.3, sd: 0.9, gamble: 0.08 },
+  cpu4: { n: 'Expert', know: 0.99, drop: 0.045, mu: 2.6, sd: 0.8, gamble: 0.04 },
 };
-const MODES = { duel: [3, 5, 7, 10], bids: [5, 8, 10, 12, 15], clue: [5, 8, 10, 12, 15], solo: [5, 10, 15] };
+// Ways to play: clue by clue with others, or practice alone. (The bidding duel and secret bids were taken out on 12 Dec 2026;
+// old saves of those modes aren't offered, old history entries still show.)
+const MODES = { clue: [5, 8, 10, 12, 15], solo: [5, 10, 15] };
 const ANSWERS = ['type', 'pick', 'say'];
 const setup = Object.assign({ mode: 'clue', ans: 'type', n: 3, names: ['', '', '', '', '', ''], types: ['h', 'h', 'cpu2', 'cpu2', 'cpu2', 'cpu2'],
-  cats: CATS.map(c => c.k), eras: ERAS.map(e => e.k), diff: 2, tDuel: 5, tBids: 8, tClue: 8, tSolo: 10 }, store.get('quis-setup') || {});
+  cats: CATS.map(c => c.k), eras: ERAS.map(e => e.k), diff: 2, tClue: 8, tSolo: 10 }, store.get('quis-setup') || {});
+delete setup.tDuel; delete setup.tBids;
 if (!Array.isArray(setup.cats) || !setup.cats.length) setup.cats = CATS.map(c => c.k);
 if (!Array.isArray(setup.eras) || !setup.eras.length) setup.eras = ERAS.map(e => e.k);
 if (!MODES[setup.mode]) setup.mode = 'clue';
 if (!ANSWERS.includes(setup.ans)) setup.ans = 'type';
 const saveSetup = () => store.set('quis-setup', setup);
 const poolOf = st => PEOPLE.filter(p => st.cats.includes(p.k) && st.eras.includes(eraOf(p)) && p.df <= st.diff).map(p => p.id);
-const targetOf = st => ({ duel: st.tDuel, bids: st.tBids, clue: st.tClue, solo: st.tSolo })[st.mode];
+const targetOf = st => st.mode === 'solo' ? st.tSolo : st.tClue;
+// a saved game this version can carry on (not one of the old bidding modes, not from another deck)
+const playable = g => !!(g && g.v === 1 && g.dv === DV && MODES[g.mode]);
 
 /* ---------- state ---------- */
 let S = null;                 // the game – the host's device (or this device offline) owns it
 let ONLINE = null;            // { code, host, me, net, subs, ... }
 const UI = { revKey: null, dealKey: null, lvlKey: null, confirm: null, gid: null, seen: {} };
-// a: answers given, r: right, cs: clues used for right answers, k / e: [right, answers] by category / era,
-// bw: bids won (answered as the lowest bidder), ca: "Name it!" calls, cw: cards won by a call
-const newSt = () => ({ a: 0, r: 0, cs: 0, k: {}, e: {}, bw: 0, ca: 0, cw: 0 });
+// a: answers given, r: right, cs: clues used for right answers, k / e: [right, answers] by category / era
+// (games from before 12 Dec 2026 may also hold bw / ca / cw from the bidding duel; the history still shows them)
+const newSt = () => ({ a: 0, r: 0, cs: 0, k: {}, e: {} });
 const stOf = p => p.st || (p.st = newSt());
 const add2 = (a, b) => { if (b) { a[0] += b[0] || 0; a[1] += b[1] || 0; } };
 const hId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
@@ -975,7 +939,6 @@ const mine = p => !ONLINE || !!(S && S.players[p] && S.players[p].dev === ONLINE
 const isHost = () => !ONLINE || ONLINE.host;
 const isLocalHuman = p => !!(S && S.players[p] && !S.players[p].cpu && mine(p));
 const localHumans = () => S.players.map((_, i) => i).filter(isLocalHuman);
-const nextIn = p => { const o = S.order, i = o.indexOf(p); return o[(i + 1) % o.length]; };
 
 function buildPlayers(remote) {
   if (setup.mode === 'solo') return [{ name: (setup.names[0] || '').trim() || T('You'), cpu: null, dev: 'local' }];
@@ -991,18 +954,17 @@ const cfgFromSetup = () => ({ mode: setup.mode, ans: ONLINE && setup.ans === 'sa
 function newGame(cfg, players) {
   const ids = shuffle(poolOf(cfg));
   S = { v: 1, dv: DV, mode: cfg.mode, ans: cfg.ans, target: cfg.target, cats: cfg.cats.slice(), eras: cfg.eras.slice(), diff: cfg.diff, deck: ids, total: ids.length,
-    players: players.map((p, i) => ({ name: p.name, cpu: p.cpu || null, dev: p.dev, col: i, pts: 0, cards: [], st: newSt() })), gid: hId(),
-    round: 0, phase: 'bid', card: null, lvl: 1, res: null, log: [], win: null, seq: 1,
+    players: players.map((p, i) => ({ name: p.name, cpu: p.cpu || null, dev: p.dev, col: i, pts: 0, st: newSt() })), gid: hId(),
+    round: 0, phase: 'play', card: null, lvl: 1, res: null, log: [], win: null, seq: 1,
     seed: (Math.random() * 2 ** 31) | 0, online: !!ONLINE, started: Date.now() };
   drawCard();
 }
 function drawCard() {
-  Object.assign(S, { lvl: 1, res: null, a: {}, out: [], ready: [], bid: null, hist: [], turn: null, chal: null, sb: {}, cur: [], say: null });
+  Object.assign(S, { lvl: 1, res: null, a: {}, out: [], ready: [], say: null });
   if (!S.deck.length) { S.card = null; S.win = S.win || 'deck'; S.phase = 'end'; return false; }
   S.card = S.deck.pop(); S.round++;
   const n = S.players.length; S.order = S.players.map((_, i) => (i + S.round - 1) % n);   // who goes first moves round each card
-  S.phase = S.mode === 'duel' || S.mode === 'bids' ? 'bid' : 'play';
-  if (S.mode === 'duel') S.turn = S.order[0];
+  S.phase = 'play';
   return true;
 }
 
@@ -1016,7 +978,7 @@ function allowed(a, who) {
   if (!ONLINE || who === 'cpu') return true;
   const P = S.players, own = p => P[p] && P[p].dev === who && !P[p].cpu;
   switch (a.t) {
-    case 'bid': case 'call': case 'sbid': case 'ans': case 'wait': return own(a.p);
+    case 'ans': case 'wait': return own(a.p);
     case 'reveal': case 'more': return who === ONLINE.me;
     case 'next': return who === ONLINE.me || P.some(p => p.dev === who);
   }
@@ -1025,48 +987,16 @@ function allowed(a, who) {
 const validId = id => Number.isInteger(id) && id >= 0 && id < PEOPLE.length;
 function apply(a, who) {
   if (!S || S.phase === 'end' || !allowed(a, who)) return;
-  const P = S.players, pl = P[a.p], n = +a.n;
+  const P = S.players, pl = P[a.p];
   switch (a.t) {
-    case 'bid': {          // bidding duel: bid fewer clues than the last bid
-      if (S.mode !== 'duel' || S.phase !== 'bid' || a.p !== S.turn || !(n >= 1 && n <= CLUES && n === Math.round(n)) || (S.bid && n >= S.bid.n)) return;
-      S.bid = { by: a.p, n }; S.hist.push([a.p, n]);
-      const nx = nextIn(a.p);
-      if (n === 1) { S.chal = nx; S.hist.push([nx, 0, 1]); startDuelAnswer(); }   // nobody can go lower: the next player calls automatically
-      else S.turn = nx;
-      break;
-    }
-    case 'call': {         // bidding duel: "Name it!"
-      if (S.mode !== 'duel' || S.phase !== 'bid' || a.p !== S.turn || !S.bid) return;
-      S.chal = a.p; S.hist.push([a.p, 0]); stOf(pl).ca++;
-      startDuelAnswer();
-      break;
-    }
-    case 'sbid': {         // secret bids
-      if (S.mode !== 'bids' || S.phase !== 'bid' || !pl || S.sb[a.p] != null || !(n >= 1 && n <= CLUES && n === Math.round(n))) return;
-      S.sb[a.p] = n;
-      if (Object.keys(S.sb).length === P.length) nextBidLevel(0);
-      break;
-    }
     case 'ans': {          // a name: typed, picked, or a CPU's spoken answer
-      if (!pl || !validId(a.id) || S.a[a.p]) return;
-      if (S.phase === 'answer' && S.mode === 'duel' && a.p === S.bid.by) { S.a[a.p] = { id: a.id, lvl: S.lvl }; resolve(); break; }
-      if (S.phase === 'answer' && S.mode === 'bids' && S.cur.includes(a.p)) {
-        S.a[a.p] = { id: a.id, lvl: S.lvl };
-        if (S.ans === 'say') { resolve(); break; }          // spoken answers give the person away: the first one ends the card
-        if (S.cur.every(p => S.a[p])) { if (S.cur.some(p => S.a[p].id === S.card)) resolve(); else nextBidLevel(S.lvl); }
-        break;
-      }
-      if (S.phase === 'play' && !S.out.includes(a.p)) {
-        S.a[a.p] = { id: a.id, lvl: S.lvl }; S.out.push(a.p);
-        if (S.ans === 'say' || S.out.length === P.length) resolve();
-        break;
-      }
-      return;
+      if (!pl || !validId(a.id) || S.a[a.p] || S.phase !== 'play' || S.out.includes(a.p)) return;
+      S.a[a.p] = { id: a.id, lvl: S.lvl }; S.out.push(a.p);
+      if (S.ans === 'say' || S.out.length === P.length) resolve();   // spoken answers give the person away: the first one ends the card
+      break;
     }
     case 'say': {          // said aloud – the table checks it (one device only)
-      if (ONLINE || S.ans !== 'say' || !pl || pl.cpu) return;
-      const ok = (S.phase === 'answer' && S.mode === 'duel' && a.p === S.bid.by) || (S.phase === 'answer' && S.mode === 'bids' && S.cur.includes(a.p)) || (S.phase === 'play' && !S.out.includes(a.p));
-      if (!ok) return;
+      if (ONLINE || S.ans !== 'say' || !pl || pl.cpu || S.phase !== 'play' || S.out.includes(a.p)) return;
       S.say = { p: a.p, lvl: S.lvl, back: S.phase }; S.phase = 'judge';
       break;
     }
@@ -1083,21 +1013,12 @@ function apply(a, who) {
       break;
     }
     case 'more': { if (S.phase !== 'play' || (a.lvl != null && a.lvl !== S.lvl)) return; moreClue(); break; }
-    case 'reveal': { if (!['bid', 'answer', 'play'].includes(S.phase)) return; resolve(true); break; }
+    case 'reveal': { if (S.phase !== 'play') return; resolve(true); break; }
     case 'next': { if (S.phase !== 'reveal' || (a.seq != null && a.seq !== S.seq)) return; nextTurn(); break; }
     default: return;
   }
   S.seq++;
   commit();
-}
-function startDuelAnswer() { S.phase = 'answer'; S.lvl = S.bid.n; stOf(S.players[S.bid.by]).bw++; }
-// secret bids: the lowest bid above `after` answers next, with that many clues
-function nextBidLevel(after) {
-  const lv = Object.values(S.sb).filter(v => v > after);
-  if (!lv.length) { resolve(); return; }
-  S.lvl = Math.min(...lv); S.phase = 'answer';
-  S.cur = S.order.filter(p => S.sb[p] === S.lvl);
-  if (S.ans === 'say') S.cur = S.cur.slice(0, 1);            // spoken: one answer, in turn order
 }
 const allReady = () => S.players.every((p, i) => S.out.includes(i) || p.cpu || S.ready.includes(i));
 function moreClue() {
@@ -1114,30 +1035,21 @@ function resolve(forced) {
     if (!g) return { p, none: true, pts: 0 };
     return { p, id: g.id, lvl: g.lvl, ok: g.id === S.card, said: !!g.said, pts: 0 };
   });
-  let won = [];
-  if (S.mode === 'duel') {
-    const b = S.bid && rows[S.bid.by];
-    if (b && !b.none) won = [b.ok ? S.bid.by : S.chal];          // right: the bidder takes the card; wrong: the caller does
-    else if (S.bid && S.phase === 'answer') won = [S.chal];                // the bidder didn't answer in time
-    for (const p of won) { P[p].cards.push(S.card); P[p].pts = P[p].cards.length; if (p === S.chal && !(b && b.ok)) stOf(P[p]).cw++; }
-  } else {
-    for (const r of rows) if (r.ok) { r.pts = ptsAt(r.lvl); P[r.p].pts += r.pts; }
-    won = rows.filter(r => r.ok).map(r => r.p);
-  }
+  for (const r of rows) if (r.ok) { r.pts = ptsAt(r.lvl); P[r.p].pts += r.pts; }
+  const won = rows.filter(r => r.ok).map(r => r.p);
   for (const r of rows) {
     if (r.none) continue;
     const st = stOf(P[r.p]);
     st.a++; if (r.ok) { st.r++; st.cs += r.lvl; }
     add2(st.k[c.k] || (st.k[c.k] = [0, 0]), [r.ok ? 1 : 0, 1]); add2(st.e[eraOf(c)] || (st.e[eraOf(c)] = [0, 0]), [r.ok ? 1 : 0, 1]);
   }
-  S.res = { card: S.card, rows, won, bid: S.bid, chal: S.chal, lvl: S.lvl, sb: Object.assign({}, S.sb) };
-  S.log.push({ c: S.card, r: rows.map(r => r.none ? null : [r.ok ? 1 : 0, r.lvl, r.pts]), w: won, b: S.bid ? [S.bid.by, S.bid.n] : null, ch: S.chal });
+  S.res = { card: S.card, rows, won, lvl: S.lvl };
+  S.log.push({ c: S.card, r: rows.map(r => r.none ? null : [r.ok ? 1 : 0, r.lvl, r.pts]), w: won });
   S.phase = 'reveal'; S.say = null;
   S.win = winCheck();
 }
 function winCheck() {
-  if (S.mode === 'duel') { if (S.players.some(p => p.cards.length >= S.target)) return 'goal'; }
-  else if (S.round >= S.target) return 'goal';
+  if (S.round >= S.target) return 'goal';
   return S.deck.length ? null : 'deck';
 }
 function nextTurn() {
@@ -1161,12 +1073,11 @@ function commit() {
 }
 
 /* ---------- CPU players ---------- */
-// A CPU's fixed feeling for each person: t = how many clues it needs (7 = it doesn't know them), est = its guess of t before the clues.
+// A CPU's fixed feeling for each person: t = how many clues it needs (7 = it doesn't know them).
 function cpuKnow(p, id) {
   const lv = LV[S.players[p].cpu] || LV.cpu2, c = PEOPLE[id], r = rng(mix(S.seed, p + 1, id + 7));
-  if (r() > lv.know - lv.drop * (c.df - 1)) return { t: 7, est: 5.4 + r() * 1.2, lv };
-  const t = Math.max(1, Math.min(CLUES, Math.round(lv.mu + 0.45 * (c.df - 2) + gauss(r) * lv.sd)));
-  return { t, est: t + gauss(r) * lv.noise, lv };
+  if (r() > lv.know - lv.drop * (c.df - 1)) return { t: 7, lv };
+  return { t: Math.max(1, Math.min(CLUES, Math.round(lv.mu + 0.45 * (c.df - 2) + gauss(r) * lv.sd))), lv };
 }
 // The name a CPU gives with k clues showing
 function cpuName(p, k) {
@@ -1188,13 +1099,7 @@ function cpuKick() {
 function cpuJob() {
   if (!S) return null;
   const P = S.players, cpu = p => P[p] && P[p].cpu, key = `${S.seq}`;
-  if (S.mode === 'duel') {
-    if (S.phase === 'bid' && cpu(S.turn)) return { key, slow: true, run: () => cpuDuel(S.turn) };
-    if (S.phase === 'answer' && cpu(S.bid.by) && !S.a[S.bid.by]) return { key, slow: true, run: () => apply({ t: 'ans', p: S.bid.by, id: cpuName(S.bid.by, S.lvl) }, 'cpu') };
-  } else if (S.mode === 'bids') {
-    if (S.phase === 'bid') { const p = S.order.find(q => cpu(q) && S.sb[q] == null); if (p != null) return { key, run: () => apply({ t: 'sbid', p, n: cpuBid(p) }, 'cpu') }; }
-    if (S.phase === 'answer') { const p = S.cur.find(q => cpu(q) && !S.a[q]); if (p != null) return { key, slow: true, run: () => apply({ t: 'ans', p, id: cpuName(p, S.lvl) }, 'cpu') }; }
-  } else if (S.phase === 'play') {
+  if (S.phase === 'play') {
     const p = S.order.find(q => cpu(q) && !S.out.includes(q) && cpuWants(q));
     if (p != null) return { key, slow: true, run: () => apply({ t: 'ans', p, id: cpuName(p, S.lvl) }, 'cpu') };
     // with only CPUs still in, or the people online all waiting, move on
@@ -1206,18 +1111,6 @@ function cpuWants(p) {
   if (S.lvl >= CLUES) return true;                                  // last clue: nothing to lose
   const e = cpuKnow(p, S.card), r = rng(mix(S.seed, p + 5, S.card, S.lvl, 91));
   return S.lvl >= e.t || (S.lvl === e.t - 1 && r() < e.lv.gamble * 2);
-}
-function cpuBid(p) {
-  const e = cpuKnow(p, S.card), r = rng(mix(S.seed, p + 9, S.card, 13));
-  if (e.t === 7) return r() < 0.8 ? CLUES : CLUES - 1;
-  return Math.max(1, Math.min(CLUES, Math.round(e.est + 0.35 - e.lv.bold * r())));
-}
-function cpuDuel(p) {
-  const e = cpuKnow(p, S.card), r = rng(mix(S.seed, p + 11, S.card, S.hist.length, 17));
-  if (!S.bid) { apply({ t: 'bid', p, n: Math.max(2, Math.min(CLUES, Math.round(e.est) + 1)) }, 'cpu'); return; }
-  const want = S.bid.n - 1;
-  if (want >= 1 && e.est <= want + e.lv.bold * r()) apply({ t: 'bid', p, n: want }, 'cpu');
-  else apply({ t: 'call', p }, 'cpu');
 }
 
 /* Quis Sum? – part 2 of 3: screens, the person card, the board, sheets. */
@@ -1231,14 +1124,11 @@ const ICON = {
   arts: '<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.6 0-1.1-1-1.5-1-2.5 0-1 .8-1.7 1.8-1.7h2.6A3.9 3.9 0 0 0 21 11.3C21 6.6 17 3 12 3z"/><circle cx="7.6" cy="11.2" r="1.15"/><circle cx="10.2" cy="7.2" r="1.15"/><circle cx="14.6" cy="7.4" r="1.15"/>',
   sport: '<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4.5a3 3 0 0 0 3.6 4M16 6h3.5a3 3 0 0 1-3.6 4M12 13v4M8.5 20.5h7M10 17h4l.5 3.5h-5z"/>',
   who: '<path d="M4.8 20.5c0-4 3.2-7.2 7.2-7.2s7.2 3.2 7.2 7.2"/><circle cx="12" cy="7.6" r="4.3"/><path d="M10.6 6.5a1.45 1.45 0 1 1 2 1.35c-.4.2-.6.5-.6 1M12 10.4v.05"/>',
-  duel: '<path d="M13.5 3.5 20.5 10.5M10.8 6.2l7 7M12.2 4.8 8 9l7 7 4.2-4.2M9.9 11.9 3.5 18.3l2.2 2.2 6.4-6.4M3 21h8"/>',
-  bids: '<rect x="3.5" y="6" width="17" height="12" rx="2"/><path d="M3.5 7.5 12 13l8.5-5.5"/>',
   clue: '<path d="M4.5 6h2M4.5 12h2M4.5 18h2M9.5 6h10M9.5 12h7.5M9.5 18h5"/>',
   solo: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/>',
   type: '<rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M7.5 14h9"/>',
   pick: '<rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/>',
   say: '<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/>',
-  hand: '<path d="M8 13V5.6a1.5 1.5 0 0 1 3 0V11M11 10.5V4.5a1.5 1.5 0 0 1 3 0v6M14 10.8V6.2a1.5 1.5 0 0 1 3 0v7.8c0 4-2.5 6.5-6 6.5-2.6 0-4.3-1.3-5.6-3.4L3.7 14a1.4 1.4 0 0 1 2.3-1.6L8 15"/>',
   palette: '<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.6 0-1.1-1-1.5-1-2.5 0-1 .8-1.7 1.8-1.7h2.6A3.9 3.9 0 0 0 21 11.3C21 6.6 17 3 12 3z"/><circle cx="7.6" cy="11.2" r="1.15"/><circle cx="10.2" cy="7.2" r="1.15"/><circle cx="14.6" cy="7.4" r="1.15"/>',
   back: '<path d="M14.5 5.5 8 12l6.5 6.5"/>',
   help: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.1-2.4 3.6M12 17.2v.1"/>',
@@ -1282,7 +1172,7 @@ const ptsTxt = n => T(n === 1 ? '1 point' : '{n} points', { n });
 const andList = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ` ${T('and')} ` + a[a.length - 1];
 
 /* ---------- the person card ---------- */
-// o.lvl: clues showing · o.rv: the name is shown · o.pts: the points ladder · o.bid: the clue a duel bid stops at · o.newAt: a clue just turned over
+// o.lvl: clues showing · o.rv: the name is shown · o.pts: the points ladder · o.newAt: a clue just turned over
 function qcHTML(id, o = {}) {
   const c = PEOPLE[id], lvl = o.lvl || 0;
   const head = o.rv
@@ -1290,9 +1180,9 @@ function qcHTML(id, o = {}) {
     : `<div class="qh"><span class="qav q">${ic('who', 30, 1.7)}</span><div class="qhx"><b class="qnm">${esc(T('Who am I?'))}</b><small>Quis sum?</small></div></div>`;
   const rows = Array.from({ length: CLUES }, (_, i) => {
     const k = i + 1, on = k <= lvl || o.rv, dim = o.rv && k > lvl;
-    return `<li class="${on ? 'on' : 'off'}${dim ? ' dim' : ''}${o.newAt === k ? ' new' : ''}${o.bid === k ? ' bidl' : ''}"><b class="qn">${k}</b>`
+    return `<li class="${on ? 'on' : 'off'}${dim ? ' dim' : ''}${o.newAt === k ? ' new' : ''}"><b class="qn">${k}</b>`
       + (on ? `<span class="qt">${esc(clueT(c, i))}</span>` : `<span class="qt qx">${esc(T('Clue {n}', { n: k }))}</span>`)
-      + (o.pts ? `<i class="qp" title="${esc(ptsTxt(ptsAt(k)))}">${ptsAt(k)}</i>` : o.bid === k ? `<i class="qp bid">${ic('duel', 13, 2.2)}</i>` : '') + '</li>';
+      + (o.pts ? `<i class="qp" title="${esc(ptsTxt(ptsAt(k)))}">${ptsAt(k)}</i>` : '') + '</li>';
   }).join('');
   return `<div class="qc ${o.cls || ''}" style="${kvar(c.k)}" translate="no"><div class="band">${ic(c.k, 18, 2)}<span>${esc(T(CATN[c.k]))}</span></div>${head}<ol class="ql">${rows}</ol></div>`;
 }
@@ -1339,14 +1229,14 @@ function header() {
 const byName = n => PEOPLE.find(p => p.n === n) || PEOPLE[0];
 function renderIntro() {
   const hq = byName('Marie Curie');
-  const saved = store.get('quis-save'), canResume = saved && saved.phase !== 'end' && !saved.online && saved.v === 1 && saved.dv === DV;
+  const saved = store.get('quis-save'), canResume = saved && saved.phase !== 'end' && !saved.online && playable(saved);
   const ol = store.get('quis-online');
-  const modeN = { duel: 'bidding duel', bids: 'secret bids', clue: 'clue by clue', solo: 'practice' };
+  const modeN = { clue: 'clue by clue', solo: 'practice' };
   $('#intro').innerHTML = `<div class="intro">
     <div>
       <h2 class="hero">Who am I?<br>Name them in fewer clues</h2>
-      <p class="lead">Every card is a famous person – from Cleopatra to Taylor Swift. Six clues lead from vague to obvious. Bid how few you need, wait for one more, or jump in early: the sooner you name them, the more you score.</p>
-      <ul class="facts"><li class="factl"><button id="iAll" title="All people"><b>${num(PEOPLE.length)}</b>people</button></li><li><b>${CATS.length}</b>categories</li><li><b>3</b>ways to play</li><li><b>1–6</b>players</li></ul>
+      <p class="lead">Every card is a famous person – from Cleopatra to Taylor Swift. Six clues lead from vague to obvious. Wait for one more, or jump in early: the sooner you name them, the more you score.</p>
+      <ul class="facts"><li class="factl"><button id="iAll" title="All people"><b>${num(PEOPLE.length)}</b>people</button></li><li><b>${CATS.length}</b>categories</li><li><b>3</b>ways to answer</li><li><b>1–6</b>players</li></ul>
       <div class="introbtns">
         <button class="btn big" id="iNew">Start new game</button>
         <button class="btn big ghost" id="iOnline">Play online</button>
@@ -1358,7 +1248,7 @@ function renderIntro() {
     <div class="hero-quis" aria-hidden="true">
       <div class="hq-back">${qcHTML(byName('Wolfgang Amadeus Mozart').id, { lvl: 0 })}</div>
       <div class="hq-front">${qcHTML(hq.id, { lvl: 3, pts: true })}</div>
-      <div class="hq-bids"><span class="tokb" style="--pc:${PC[0].c}">4</span><span class="tokb" style="--pc:${PC[1].c}">3</span><span class="tokb up" style="--pc:${PC[2].c}">${ic('hand', 22, 2)}</span></div>
+      <div class="hq-toks"><span class="tokb" style="--pc:${PC[0].c};--pt:${PC[0].t}">+5</span><span class="tokb" style="--pc:${PC[1].c};--pt:${PC[1].t}">+4</span><span class="tokb up" style="--pc:${PC[2].c};--pt:${PC[2].t}">${ic('check', 22, 2.6)}</span></div>
     </div>
   </div>`;
   $('#iNew').onclick = () => { if (setup.mode === 'solo') setup.mode = 'clue'; openSetup(); };
@@ -1380,16 +1270,13 @@ function renderSetup() {
   const solo = setup.mode === 'solo', rem = remoteSeats();
   const maxLocal = Math.max(1, 6 - rem.length);
   if (ONLINE) setup.n = Math.min(Math.max(1, setup.n), maxLocal); else if (!solo) setup.n = Math.min(6, Math.max(2, setup.n));
-  const pool = poolOf(setup), nP = solo ? 1 : setup.n + rem.length, target = targetOf(setup);
-  const need = setup.mode === 'duel' ? nP * (target - 1) + 1 : target;
-  const tooFew = pool.length < 8, small = !tooFew && pool.length < need;
+  const pool = poolOf(setup), target = targetOf(setup);
+  const tooFew = pool.length < 8, small = !tooFew && pool.length < target;
   const humansN = solo ? 1 : setup.types.slice(0, setup.n).filter(t => t === 'h').length + rem.length;
   const noHuman = !solo && humansN === 0;
   const counts = Object.fromEntries(CATS.map(c => [c.k, PEOPLE.filter(p => p.k === c.k && setup.eras.includes(eraOf(p)) && p.df <= setup.diff).length]));
   const ecounts = Object.fromEntries(ERAS.map(e => [e.k, PEOPLE.filter(p => eraOf(p) === e.k && setup.cats.includes(p.k) && p.df <= setup.diff).length]));
-  const modes = [['duel', 'Bidding duel', 'Bid in turn – “I can name them in 3!” – or call “Name it!”. The lowest bid must answer.'],
-    ['bids', 'Secret bids', 'Everyone bids in secret. The lowest bid answers first – fewer clues, more points.'],
-    ['clue', 'Clue by clue', 'One clue at a time. Answer when you’re sure – the sooner you’re right, the more points.'],
+  const modes = [['clue', 'Clue by clue', 'One clue at a time. Answer when you’re sure – the sooner you’re right, the more points.'],
     ['solo', 'Solo practice', 'Just you and the clues. How few do you need?']].filter(m => !(ONLINE && m[0] === 'solo'));
   const answers = [['type', 'Type the name', 'Start typing and pick from the list of all names.'], ['pick', 'Pick 1 of 4', 'Four names to choose from – easier and quicker.'], ['say', 'Say it aloud', 'The table checks the answer. One device only.']].filter(m => !(ONLINE && m[0] === 'say'));
   const rows = solo ? `<div class="pl"><span class="sw" style="background:${PC[0].c}"></span><input id="nm0" maxlength="16" placeholder="Your name" value="${esc(setup.names[0] || '')}" aria-label="Your name"></div>`
@@ -1397,22 +1284,21 @@ function renderSetup() {
       <select id="ty${i}" aria-label="Player ${i + 1} type">${TYPES.map(([k, n]) => `<option value="${k}"${(setup.types[i] || 'h') === k ? ' selected' : ''}>${n}</option>`).join('')}</select></div>`).join('')
       + rem.map((r, j) => `<div class="pl"><span class="sw" style="background:${PC[(setup.n + j) % 6].c}"></span><span class="fixed">${esc(r.name)} <small>joined online</small></span></div>`).join('');
   const nChips = ONLINE ? Array.from({ length: maxLocal }, (_, i) => i + 1) : [2, 3, 4, 5, 6];
-  const tLabel = setup.mode === 'duel' ? 'Cards to win' : 'People in the game';
   const sayNote = setup.ans === 'say' ? `<p class="hint">Say your answer out loud, then check it together. The check shows who it was, so the first answer ends the card.</p>` : '';
   $('#setup').innerHTML = `<div class="shead">${ONLINE ? `<div class="olbar"><span>Room code</span><span class="code">${esc(ONLINE.code)}</span><span class="grow">Others join with this code under “Play online”. ${rem.length ? `${rem.length} player${rem.length > 1 ? 's' : ''} joined.` : 'Nobody has joined yet.'}</span><button class="btn ghost" id="olCancel">End online game</button></div>` : ''}
       <h2>${solo ? 'Practice' : ONLINE ? 'Online game' : 'New game'}</h2><p class="sub">${solo ? 'Name each person with as few clues as you can: 6 points with one clue, 1 point with all six. Your best score is kept.' : 'Choose how to play, the players and which people are in the deck.'}</p></div>
     <div class="panel">
-      <section><p class="lbl">How to play</p><div class="modes four">${modes.map(([k, n, d]) => `<button class="mode" data-mode="${k}" aria-pressed="${setup.mode === k}"><span class="mi">${ic(k, 26, 1.8)}</span><b>${n}</b><span>${d}</span></button>`).join('')}</div></section>
+      <section><p class="lbl">How to play</p><div class="modes ${ONLINE ? 'one' : 'two'}">${modes.map(([k, n, d]) => `<button class="mode" data-mode="${k}" aria-pressed="${setup.mode === k}"><span class="mi">${ic(k, 26, 1.8)}</span><b>${n}</b><span>${d}</span></button>`).join('')}</div></section>
       <section><p class="lbl">${solo ? 'Player' : ONLINE ? 'Players on this device' : 'Players'}</p>
         ${solo ? '' : `<div class="chips sm" id="nChips">${nChips.map(k => `<button class="chip" data-n="${k}" aria-pressed="${k === setup.n}">${k}</button>`).join('')}</div>`}
         ${rows}
-        ${!solo && !ONLINE ? '<p class="hint">Mix people and computer players. Secret bids and answers are made in turn on this device – the others look away.</p>' : ''}</section>
+        ${!solo && !ONLINE ? '<p class="hint">Mix people and computer players. Answers are made in turn on this device – the others look away.</p>' : ''}</section>
       <section><p class="lbl">Answers</p><div class="modes three sm">${answers.map(([k, n, d]) => `<button class="mode" data-ans="${k}" aria-pressed="${setup.ans === k}"><span class="mi">${ic(k, 22, 1.9)}</span><b>${n}</b><span>${d}</span></button>`).join('')}</div>${sayNote}</section>
       <section><p class="lbl">Categories</p><div class="chips sm" id="cChips">${CATS.map(c => `<button class="chip" data-cat="${c.k}" aria-pressed="${setup.cats.includes(c.k)}" style="${kvar(c.k)}"><span class="kc">${ic(c.k, 15, 2.1)}</span>${c.n} <small>${counts[c.k]}</small></button>`).join('')}</div>
         <p class="lbl">Eras</p><div class="chips sm" id="eChips">${ERAS.map(e => `<button class="chip" data-era="${e.k}" aria-pressed="${setup.eras.includes(e.k)}">${e.n}${e.s ? ` <small>${e.s}</small>` : ''} <small>· ${ecounts[e.k]}</small></button>`).join('')}</div>
         <p class="lbl">Difficulty</p><div class="seg" id="dSeg">${DIFFS.map(([k, n]) => `<button data-diff="${k}" aria-pressed="${setup.diff === k}">${n}</button>`).join('')}</div></section>
-      <section><p class="lbl">${tLabel}</p><div class="chips sm" id="tChips">${MODES[setup.mode].map(k => `<button class="chip" data-t="${k}" aria-pressed="${k === target}">${k}</button>`).join('')}</div>
-        ${setup.mode === 'duel' ? '<p class="hint">Win the bid and name them: the card is yours. Get it wrong and the player who called “Name it!” takes it.</p>' : '<p class="hint">A right answer scores 6 points with one clue, 5 with two … 1 with all six.</p>'}</section>
+      <section><p class="lbl">People in the game</p><div class="chips sm" id="tChips">${MODES[setup.mode].map(k => `<button class="chip" data-t="${k}" aria-pressed="${k === target}">${k}</button>`).join('')}</div>
+        <p class="hint">A right answer scores 6 points with one clue, 5 with two … 1 with all six.</p></section>
     </div>
     <div class="wnav"><span class="wwarn ${tooFew || noHuman ? 'bad' : ''}">${tooFew ? `Only ${pool.length} people – choose more categories or eras.` : noHuman ? 'At least one player has to be a person.' : small ? `${num(pool.length)} people – the deck may run out first; then the leader wins.` : `${num(pool.length)} people in the deck`}</span>
       <button class="btn ghost" id="sBack">Back</button><button class="btn" id="sGo" ${tooFew || noHuman ? 'disabled' : ''}>${solo ? 'Start practice' : 'Start game'}</button></div>`;
@@ -1431,7 +1317,7 @@ function wireSetup() {
     else if (b.dataset.cat) { const k = b.dataset.cat, on = setup.cats.includes(k); if (on && setup.cats.length === 1) return; setup.cats = on ? setup.cats.filter(x => x !== k) : CATS.map(c => c.k).filter(x => x === k || setup.cats.includes(x)); }
     else if (b.dataset.era) { const k = b.dataset.era, on = setup.eras.includes(k); if (on && setup.eras.length === 1) return; setup.eras = on ? setup.eras.filter(x => x !== k) : ERAS.map(x => x.k).filter(x => x === k || setup.eras.includes(x)); }
     else if (b.dataset.diff) setup.diff = +b.dataset.diff;
-    else if (b.dataset.t) { const v = +b.dataset.t; ({ duel: () => { setup.tDuel = v; }, bids: () => { setup.tBids = v; }, clue: () => { setup.tClue = v; }, solo: () => { setup.tSolo = v; } })[setup.mode](); }
+    else if (b.dataset.t) { if (setup.mode === 'solo') setup.tSolo = +b.dataset.t; else setup.tClue = +b.dataset.t; }
     else if (b.id === 'sBack') { saveSetup(); if (ONLINE) endOnline(); showIntro(); return; }
     else if (b.id === 'olCancel') { endOnline(); showIntro(); return; }
     else if (b.id === 'sGo') { saveSetup(); startGame(); return; }
@@ -1463,26 +1349,18 @@ function ensureLayout() {
     <div class="ctrl" id="gCtrl"></div>`;
   wireGame();
 }
-const showPts = () => S.mode !== 'duel';
 // who on this device acts next, and on what
 function localTodo() {
   if (!S) return null;
-  const L = p => isLocalHuman(p);
-  if (S.mode === 'duel') {
-    if (S.phase === 'bid' && L(S.turn)) return { k: 'dbid', p: S.turn };
-    if (S.phase === 'answer' && L(S.bid.by) && !S.a[S.bid.by]) return { k: 'ans', p: S.bid.by };
-  } else if (S.mode === 'bids') {
-    if (S.phase === 'bid') { const p = S.order.find(q => L(q) && S.sb[q] == null); if (p != null) return { k: 'sbid', p }; }
-    if (S.phase === 'answer') { const p = S.cur.find(q => L(q) && !S.a[q]); if (p != null) return { k: 'ans', p }; }
-  } else if (S.phase === 'play') {
-    const ps = S.order.filter(q => L(q) && !S.out.includes(q));
+  if (S.phase === 'play') {
+    const ps = S.order.filter(q => isLocalHuman(q) && !S.out.includes(q));
     if (ps.length) return { k: 'play', ps };
   }
   if (S.phase === 'judge' && !ONLINE) return { k: 'judge', p: S.say.p };
   return null;
 }
-// a cover is needed when someone else on this device could see a secret
-const needCover = () => (S.mode === 'bids' || S.mode === 'clue') && localHumans().length > 1;
+// a cover is needed when someone else on this device could see a secret answer
+const needCover = () => S.mode === 'clue' && localHumans().length > 1;
 
 function renderGame() {
   ensureLayout();
@@ -1495,14 +1373,14 @@ function renderGame() {
   // players
   $('#gPbar').innerHTML = P.map((p, i) => {
     const st = chipStatus(i);
-    const cnt = S.mode === 'duel' ? `${p.cards.length}<small>/${S.target}</small>` : `${p.pts}<small>${S.mode === 'solo' ? ` / ${S.round * CLUES}` : ''}</small>`;
-    const now = !rv && ((S.mode === 'duel' && S.phase === 'bid' && S.turn === i) || (S.phase === 'answer' && (S.mode === 'duel' ? S.bid.by === i : S.cur.includes(i) && !S.a[i])) || (judging && S.say.p === i));
+    const cnt = `${p.pts}<small>${S.mode === 'solo' ? ` / ${S.round * CLUES}` : ''}</small>`;
+    const now = !rv && judging && S.say.p === i;
     return `<button class="pchip ${now ? 'now' : ''} ${rv && rv.won.includes(i) ? 'won' : ''} ${!rv && S.out.includes(i) ? 'done' : ''}" data-peek="${i}" style="--pc:${pcol(p).c}" aria-label="${esc(p.name)}">${swHTML(p)}<span class="nm"><span translate="no">${esc(p.name)}</span>${pTag(p) ? `<small>${pTag(p)}</small>` : ''}</span><span class="cnt">${cnt}</span>${st}</button>`;
   }).join('');
 
   // the person card
   const showName = !!rv || judging;
-  $('#gCard').innerHTML = qcHTML(S.card, { lvl: S.lvl, rv: showName, pts: showPts(), bid: S.mode === 'duel' && S.bid ? S.bid.n : null, newAt, cls: (animDeal ? 'drawn' : '') + (animRev ? ' flipin' : '') })
+  $('#gCard').innerHTML = qcHTML(S.card, { lvl: S.lvl, rv: showName, pts: true, newAt, cls: (animDeal ? 'drawn' : '') + (animRev ? ' flipin' : '') })
     + `<p class="left">${esc(cardCountTxt())}</p>`;
 
   // board
@@ -1516,37 +1394,16 @@ function renderGame() {
   UI.dealKey = dealKey; UI.lvlKey = lvlKey;
   if (animRev) { UI.revKey = revKey; announce(); }
 }
-const cardCountTxt = () => S.mode === 'duel' ? T('Card {n} · first to {t} cards', { n: S.round, t: S.target }) : T('Person {n} of {t}', { n: S.round, t: S.target });
+const cardCountTxt = () => T('Person {n} of {t}', { n: S.round, t: S.target });
 function chipStatus(i) {
   const rv = S.phase === 'reveal' ? S.res : null;
   const tag = (cls, inner) => `<span class="st ${cls}">${inner}</span>`;
-  if (rv) {
-    const r = rv.rows[i];
-    if (S.mode === 'duel') return rv.won.includes(i) ? tag('rp', ic('check', 14, 2.8)) : r.none ? '' : tag('bad', ic('x', 14, 2.8));
-    return r.none ? '' : r.ok ? tag('rp', `+${r.pts}`) : tag('bad', ic('x', 14, 2.8));
-  }
-  if (S.mode === 'duel') {
-    const last = S.hist.filter(h => h[0] === i).pop();
-    if (!last) return '';
-    return last[1] ? tag('bidt', String(last[1])) : tag('bidt call', ic('hand', 14, 2.2));
-  }
-  if (S.mode === 'bids') {
-    if (S.phase === 'bid') return S.sb[i] != null ? tag('ok', ic('check', 14, 2.8)) : '';
-    if (S.a[i]) return tag('ok', ic('check', 14, 2.8));
-    return tag('bidt', String(S.sb[i]));
-  }
+  if (rv) { const r = rv.rows[i]; return r.none ? '' : r.ok ? tag('rp', `+${r.pts}`) : tag('bad', ic('x', 14, 2.8)); }
   return S.out.includes(i) ? tag('ok', ic('check', 14, 2.8)) : '';
 }
 function boardHead() {
-  const P = S.players, rv = S.phase === 'reveal';
-  if (rv) return `<h3>${esc(T('Results'))}</h3><span class="meta">${esc(cardCountTxt())}</span>`;
+  if (S.phase === 'reveal') return `<h3>${esc(T('Results'))}</h3><span class="meta">${esc(cardCountTxt())}</span>`;
   if (S.phase === 'judge') return `<h3>${esc(T('Check the answer'))}</h3>`;
-  if (S.mode === 'duel') return S.phase === 'bid'
-    ? `<h3>${esc(T('Bidding'))}</h3><span class="meta">${esc(S.bid ? T('Lowest bid: {n}', { n: cluesTxt(S.bid.n) }) : T('No bid yet'))}</span>`
-    : `<h3 translate="no">${esc(T('{a} answers with {n}', { a: P[S.bid.by].name, n: cluesTxt(S.lvl) }))}</h3>`;
-  if (S.mode === 'bids') return S.phase === 'bid'
-    ? `<h3>${esc(T('Secret bids'))}</h3><span class="meta">${esc(T('{a} of {b} bids in', { a: Object.keys(S.sb).length, b: P.length }))}</span>`
-    : `<h3>${esc(T('Answering with {n}', { n: cluesTxt(S.lvl) }))}</h3><span class="meta">${esc(T('A right answer scores {n}', { n: ptsTxt(ptsAt(S.lvl)) }))}</span>`;
   return `<h3>${esc(T('Clue {a} of {b}', { a: S.lvl, b: CLUES }))}</h3><span class="meta">${esc(T('A right answer now scores {n}', { n: ptsTxt(ptsAt(S.lvl)) }))}</span>`;
 }
 const row = (p, sub, right = '', cls = '') => `<div class="rrow ${cls}" style="--pc:${pcol(S.players[p]).c}">${swHTML(S.players[p])}<span class="nm" translate="no">${nm(p)}${sub ? `<small>${sub}</small>` : ''}</span>${right}</div>`;
@@ -1554,27 +1411,6 @@ function boardBody(todo) {
   const P = S.players;
   if (S.phase === 'reveal') return resultsHTML();
   if (S.phase === 'judge') return `<div class="judge"><p class="hint">${esc(T('{a} has said the answer. Here it is – was it right?', { a: P[S.say.p].name }))}</p><div class="jname" translate="no">${esc(pN(PEOPLE[S.card]))}</div></div>`;
-  if (S.mode === 'duel') {
-    const hist = S.hist.map(([p, n, auto]) => row(p, esc(n ? T('bids {n}', { n: cluesTxt(n) }) : auto ? T('can’t go lower – “Name it!”') : T('calls “Name it!”')), n ? `<span class="rp"><b>${n}</b></span>` : `<span class="rp call">${ic('hand', 20, 2)}</span>`, n && S.bid && S.bid.by === p && S.bid.n === n ? 'now' : '')).join('');
-    let body = hist ? `<div class="results bidhist">${hist}</div>` : `<p class="hint">${esc(T('Everyone has seen the first clue. Bid how many clues you need in all – the next player bids lower or calls “Name it!”.'))}</p>`;
-    if (todo && todo.k === 'dbid') {
-      const max = S.bid ? S.bid.n - 1 : CLUES;
-      body += `<p class="lbl" style="margin-top:14px">${esc(T('Your bid'))}</p><div class="bidc">${Array.from({ length: CLUES }, (_, i) => i + 1).map(n => `<button class="bchip" data-bid="${n}" ${n > max ? 'disabled' : ''} aria-label="${esc(cluesTxt(n))}"><b>${n}</b><small>${esc(n === 1 ? T('clue') : T('clues'))}</small></button>`).join('')}</div>`;
-    }
-    if (S.phase === 'answer') body += `<p class="hint" style="margin-top:10px" translate="no">${esc(T('Right: {a} takes the card. Wrong: {b} takes it.', { a: P[S.bid.by].name, b: P[S.chal].name }))}</p>`;
-    return body;
-  }
-  if (S.mode === 'bids') {
-    if (S.phase === 'bid') return `<div class="results">${S.order.map(p => row(p, esc(S.sb[p] != null ? T('bid placed') : P[p].cpu ? T('thinking …') : T('still to bid')), S.sb[p] != null ? `<span class="rp ok">${ic('check', 18, 2.6)}</span>` : '')).join('')}</div>
-      <p class="hint" style="margin-top:10px">${esc(T('Everyone has seen the first clue. How many clues do you need? The lowest bid answers first – 6 points with one clue, 1 with all six.'))}</p>`;
-    const ordered = S.order.slice().sort((a, b) => S.sb[a] - S.sb[b]);
-    return `<div class="results">${ordered.map(p => {
-      const a = S.a[p], now = S.cur.includes(p) && !a;
-      const sub = a ? (a.lvl < S.lvl ? T('wrong') : T('locked in')) : now ? T('answering now') : S.sb[p] < S.lvl ? T('wrong') : T('waiting');
-      return row(p, esc(sub), `<span class="rp"><b>${S.sb[p]}</b><small>${esc(T(S.sb[p] === 1 ? 'clue' : 'clues'))}</small></span>`, now ? 'now' : a && a.lvl < S.lvl ? 'out' : '');
-    }).join('')}</div>`;
-  }
-  // clue by clue
   return `<div class="results">${S.order.map(p => {
     const a = S.a[p];
     const sub = a ? T('locked in with {n}', { n: cluesTxt(a.lvl) }) : S.ready.includes(p) ? T('waiting for the next clue') : T('still in');
@@ -1586,11 +1422,10 @@ function resultsHTML() {
   const rows = rv.rows.slice().sort((a, b) => (rv.won.includes(b.p) - rv.won.includes(a.p)) || (b.pts - a.pts) || ((a.lvl || 9) - (b.lvl || 9)));
   return `<div class="results">${rows.map(r => {
     let sub, right;
-    if (r.none) sub = S.mode === 'duel' ? (r.p === rv.chal ? T('called “Name it!”') : '') : T('no answer');
+    if (r.none) sub = T('no answer');
     else if (r.said) sub = T(r.ok ? 'said it – right, with {n}' : 'said it – wrong, with {n}', { n: cluesTxt(r.lvl) });
     else sub = `${pN(PEOPLE[r.id])} · ${cluesTxt(r.lvl)}`;
-    if (S.mode === 'duel') right = rv.won.includes(r.p) ? `<span class="rp ok">${ic('check', 18, 2.6)}<small>${esc(T('card'))}</small></span>` : r.none ? '' : `<span class="rp bad">${ic('x', 18, 2.6)}</span>`;
-    else right = r.none ? '<span class="rp"><b>–</b></span>' : `<span class="rp ${r.ok ? '' : 'bad'}"><b>${r.ok ? '+' + r.pts : ic('x', 18, 2.6)}</b></span>`;
+    right = r.none ? '<span class="rp"><b>–</b></span>' : `<span class="rp ${r.ok ? '' : 'bad'}"><b>${r.ok ? '+' + r.pts : ic('x', 18, 2.6)}</b></span>`;
     return row(r.p, esc(sub), right, rv.won.includes(r.p) ? 'won' : !r.none && !r.ok ? 'out' : '');
   }).join('')}</div><p class="hint" style="margin-top:10px">${esc(T('Tap the card to see it large.'))}</p>`;
 }
@@ -1601,29 +1436,10 @@ function ctrlParts(todo) {
     return `<span translate="no">${esc(main)}${think}${ONLINE ? `<small>${esc(T('Everyone plays on their own device.'))}</small>` : ''}</span>`; };
   if (ph === 'reveal') {
     const canNext = !ONLINE || ONLINE.host || P.some(p => p.dev === ONLINE.me);
-    return [`<span class="res" translate="no">${resultLine()}<small>${esc(T('It was {a}.', { a: pN(PEOPLE[S.res.card]) }))}</small></span>`, canNext ? `<button class="btn" id="cNext">${esc(S.win ? T('See the result') : S.mode === 'duel' ? T('Next card') : T('Next person'))}</button>` : ''];
+    return [`<span class="res" translate="no">${resultLine()}<small>${esc(T('It was {a}.', { a: pN(PEOPLE[S.res.card]) }))}</small></span>`, canNext ? `<button class="btn" id="cNext">${esc(S.win ? T('See the result') : T('Next person'))}</button>` : ''];
   }
   if (ph === 'judge') return [`${sw(S.say.p)}${tx(T('Was {a} right?', { a: P[S.say.p].name }), T('Decide together.'))}`, `<button class="btn ghost" id="jNo">${ic('x', 18, 2.4)}${esc(T('Wrong'))}</button><button class="btn" id="jYes">${ic('check', 18, 2.4)}${esc(T('Right'))}</button>`];
-  const ansBtn = p => S.ans === 'say' ? `<button class="btn" id="cSay" data-p="${p}">${esc(T('Check the answer'))}</button>` : `<button class="btn" id="cAns" data-p="${p}">${esc(T('Answer'))}</button>`;
-  const reveal = ONLINE && ONLINE.host && ['bid', 'answer', 'play'].includes(ph) && P.some((p, i) => !p.cpu && p.dev !== ONLINE.me) ? `<button class="btn ghost" id="cReveal">${esc(T('Reveal now'))}</button>` : '';
-  if (S.mode === 'duel') {
-    if (ph === 'bid') {
-      if (todo) return [`${sw(todo.p)}${tx(S.bid ? T('{a}, bid lower or call “Name it!”', { a: P[todo.p].name }) : T('{a}, how many clues do you need?', { a: P[todo.p].name }), S.bid ? T('{b} says {n}.', { b: P[S.bid.by].name, n: cluesTxt(S.bid.n) }) : T('Bid 1 to 6 – in all, including the first clue.'))}`,
-        S.bid ? `<button class="btn" id="cCall">${ic('hand', 20, 2)}${esc(T('Name it!'))}</button>` : ''];
-      return [waitTx([S.turn]), reveal];
-    }
-    if (todo) return [`${sw(todo.p)}${tx(S.ans === 'say' ? T('{a}, say who it is!', { a: P[todo.p].name }) : T('{a}, who am I?', { a: P[todo.p].name }), S.ans === 'say' ? T('Then check the answer together.') : T('You bid {n}.', { n: cluesTxt(S.lvl) }))}`, ansBtn(todo.p)];
-    return [waitTx([S.bid.by]), reveal];
-  }
-  if (S.mode === 'bids') {
-    if (ph === 'bid') {
-      if (todo) return [`${sw(todo.p)}${tx(T('{a}, how many clues do you need?', { a: P[todo.p].name }), needCover() ? T('Your bid stays secret – the others look away.') : T('Your bid stays secret until everyone has bid.'))}`, `<button class="btn" id="cBid" data-p="${todo.p}">${esc(T('Place your bid'))}</button>`];
-      return [waitTx(S.order.filter(p => S.sb[p] == null)), reveal];
-    }
-    if (todo) return [`${sw(todo.p)}${tx(S.ans === 'say' ? T('{a}, say who it is!', { a: P[todo.p].name }) : T('{a}, who am I?', { a: P[todo.p].name }), T('You bid {n} – a right answer scores {p}.', { n: cluesTxt(S.lvl), p: ptsTxt(ptsAt(S.lvl)) }))}`, ansBtn(todo.p)];
-    return [waitTx(S.cur.filter(p => !S.a[p])), reveal];
-  }
-  // clue by clue and solo
+  const reveal = ONLINE && ONLINE.host && ph === 'play' && P.some((p, i) => !p.cpu && p.dev !== ONLINE.me) ? `<button class="btn ghost" id="cReveal">${esc(T('Reveal now'))}</button>` : '';
   if (todo) {
     const ps = todo.ps, solo = S.mode === 'solo', allReady = ONLINE && ps.every(p => S.ready.includes(p));
     if (allReady) return [waitTx(S.order.filter(p => !S.out.includes(p) && !S.ready.includes(p) && !P[p].cpu)), reveal];
@@ -1639,13 +1455,6 @@ function ctrlParts(todo) {
 }
 function resultLine() {
   const P = S.players, rv = S.res, ok = s => `<span class="ok">${esc(s)}</span>`, bad = s => `<span class="bad">${esc(s)}</span>`;
-  if (S.mode === 'duel') {
-    if (!rv.bid) return bad(T('Nobody bid – the card is put aside.'));
-    const b = rv.rows[rv.bid.by];
-    if (!rv.won.length) return bad(T('Nobody gets the card.'));
-    if (b && b.ok) return ok(T('{a} named them with {n} and takes the card.', { a: P[rv.bid.by].name, n: cluesTxt(rv.bid.n) }));
-    return `${bad(T('{a} got it wrong.', { a: P[rv.bid.by].name }))} ${ok(T('{b} takes the card.', { b: P[rv.chal].name }))}`;
-  }
   const right = rv.rows.filter(r => r.ok);
   if (S.mode === 'solo') return right.length ? ok(T('Right with {n} – {p}.', { n: cluesTxt(right[0].lvl), p: ptsTxt(right[0].pts) })) : bad(T('Not this time.'));
   if (!right.length) return bad(T('Nobody got it.'));
@@ -1658,14 +1467,9 @@ function wireGame() {
     if (S && (S.phase === 'reveal') && e.target.closest('#gCard .qc')) { openCard(S.card); return; }
     const b = e.target.closest('button'); if (!b || b.disabled) return;
     if (b.dataset.peek !== undefined) { openPeek(+b.dataset.peek); return; }
-    if (b.dataset.bid) { const t = localTodo(); if (t && t.k === 'dbid') act({ t: 'bid', p: t.p, n: +b.dataset.bid }); return; }
     if (b.dataset.ans !== undefined) { openAnswer(+b.dataset.ans); return; }
     if (b.dataset.say !== undefined) { act({ t: 'say', p: +b.dataset.say }); return; }
     switch (b.id) {
-      case 'cCall': { const t = localTodo(); if (t && t.k === 'dbid') act({ t: 'call', p: t.p }); break; }
-      case 'cAns': openAnswer(+b.dataset.p); break;
-      case 'cSay': act({ t: 'say', p: +b.dataset.p }); break;
-      case 'cBid': openBid(+b.dataset.p); break;
       case 'cMore': {
         if (ONLINE) { const t = localTodo(); if (t && t.k === 'play') t.ps.filter(p => !S.ready.includes(p)).forEach(p => act({ t: 'wait', p })); }
         else act({ t: 'more', lvl: S.lvl });
@@ -1678,11 +1482,6 @@ function wireGame() {
     }
   };
 }
-document.addEventListener('keydown', e => {
-  if (!S || screen !== 'game' || !$('#ov').hidden || e.target.matches('input,textarea,select')) return;
-  const t = localTodo();
-  if (t && t.k === 'dbid' && /^[1-6]$/.test(e.key)) { const b = $(`#gBoard [data-bid="${e.key}"]`); if (b && !b.disabled) b.click(); }
-});
 
 /* ---------- sheets (no browser pop-ups) ---------- */
 let sheetRender = null, sheetClose = null, sheetLock = false;
@@ -1705,13 +1504,12 @@ const stillTodo = (p, k) => { const t = localTodo(); return !!(t && (t.p === p |
 // a typed or picked answer; secret behind a cover when others on this device could see it
 function openAnswer(p) {
   if (!S || S.ans === 'say') return;
-  const key = `${S.card}:${S.round}:${S.lvl}`;
   let stage = needCover() ? 'cover' : 'input', q = '', pick = null, hl = 0;
   const solo = S.mode === 'solo', P = S.players;
   const draw = () => {
-    if (!S || `${S.card}:${S.round}:${S.lvl}` !== key && S.mode !== 'clue' && S.mode !== 'solo' || !stillTodo(p)) { closeSheet(); return; }
+    if (!S || !stillTodo(p)) { closeSheet(); return; }
     if (stage === 'cover') { openSheet(`<button class="btn ghost x">Close</button>${coverHTML(p, T('The others look away – your answer stays secret until the card is revealed.'))}`, { narrow: true, cls: 'striped' }); $('#coverGo').onclick = () => { stage = 'input'; draw(); }; return; }
-    const head = `<h2 translate="no">${esc(solo ? T('Who am I?') : T('{a}, who am I?', { a: P[p].name }))}</h2><p class="hint" translate="no">${esc(S.mode === 'duel' ? T('With {n} – right, and the card is yours.', { n: cluesTxt(S.lvl) }) : T('With {n} – a right answer scores {p}.', { n: cluesTxt(S.lvl), p: ptsTxt(ptsAt(S.lvl)) }))}</p>${cluesMini()}`;
+    const head = `<h2 translate="no">${esc(solo ? T('Who am I?') : T('{a}, who am I?', { a: P[p].name }))}</h2><p class="hint" translate="no">${esc(T('With {n} – a right answer scores {p}.', { n: cluesTxt(S.lvl), p: ptsTxt(ptsAt(S.lvl)) }))}</p>${cluesMini()}`;
     if (S.ans === 'pick') {
       const opts = options(S.card);
       openSheet(`${head}<div class="opts" id="aOpts" translate="no">${opts.map((id, i) => `<button class="opt" data-id="${id}" aria-pressed="${pick === id}"><span class="ok">${i + 1}</span>${esc(pN(PEOPLE[id]))}</button>`).join('')}</div>
@@ -1743,21 +1541,6 @@ function openAnswer(p) {
   const lock = () => { if (pick == null || !stillTodo(p)) return; const id = pick; closeSheet(); act({ t: 'ans', p, id }); };
   sheetRender = draw; draw();
 }
-// secret bid
-function openBid(p) {
-  let stage = needCover() ? 'cover' : 'input', pick = null;
-  const draw = () => {
-    if (!S || !stillTodo(p, 'sbid')) { closeSheet(); return; }
-    if (stage === 'cover') { openSheet(`<button class="btn ghost x">Close</button>${coverHTML(p, T('The others look away – your bid stays secret until everyone has bid.'))}`, { narrow: true, cls: 'striped' }); $('#coverGo').onclick = () => { stage = 'input'; draw(); }; return; }
-    openSheet(`<button class="btn ghost x">Close</button><h2 translate="no">${esc(T('{a}, how many clues do you need?', { a: S.players[p].name }))}</h2><p class="hint">The lowest bid answers first, with that many clues. Wrong? The next bid gets a go.</p>${cluesMini()}
-      <div class="bidc" id="bC">${Array.from({ length: CLUES }, (_, i) => i + 1).map(n => `<button class="bchip" data-n="${n}" aria-pressed="${pick === n}"><b>${n}</b><small translate="no">${esc(ptsTxt(ptsAt(n)))}</small></button>`).join('')}</div>
-      <div class="kpbtns"><button class="btn" id="bOk" ${pick == null ? 'disabled' : ''}>${esc(T('Lock it in'))}</button></div>`, { narrow: true });
-    $('#bC').onclick = e => { const b = e.target.closest('[data-n]'); if (!b) return; pick = +b.dataset.n; $$('#bC .bchip').forEach(x => x.setAttribute('aria-pressed', +x.dataset.n === pick)); $('#bOk').disabled = false; };
-    $('#bOk').onclick = () => { if (pick == null || !stillTodo(p, 'sbid')) return; const n = pick; closeSheet(); act({ t: 'sbid', p, n }); };
-    $('#sheet').onkeydown = e => { if (/^[1-6]$/.test(e.key)) { $(`#bC [data-n="${e.key}"]`).click(); e.preventDefault(); } else if (e.key === 'Enter' && pick != null) { $('#bOk').click(); e.preventDefault(); } };
-  };
-  sheetRender = draw; draw();
-}
 function openStyle() {
   sheetRender = () => {
     openSheet(`<button class="btn ghost x">Close</button><h2>Style</h2><p class="hint">Your choice is shared with the other games on this device.</p>
@@ -1771,19 +1554,16 @@ function openRules() {
   if (DEu() && window.QUIS_RULES_DE) { openSheet(`<button class="btn ghost x">Schließen</button>${window.QUIS_RULES_DE}`); return; }
   openSheet(`<button class="btn ghost x">Close</button><h2>How to play</h2>
     <p>Every card is a famous person. Six clues lead from vague to obvious – the fewer you need, the better.</p>
-    <h3>Three ways to play</h3><ul>
-      <li><b>Bidding duel</b> – everyone sees the first clue. Then you bid in turn how many clues you need in all: “I can name them in 4!” The next player bids lower or calls <b>“Name it!”</b>. The lowest bidder sees that many clues and answers. Right: they take the card. Wrong: the player who called “Name it!” takes it. A bid of 1 can’t be beaten. First to the goal wins.</li>
-      <li><b>Secret bids</b> – everyone sees the first clue and bids in secret. The lowest bid answers first, with that many clues; a tie answers together. Right scores 7 minus the bid. If nobody is right, the next bid gets a go with more clues.</li>
-      <li><b>Clue by clue</b> – one clue at a time. Answer whenever you’re sure, or wait for the next clue. Everyone gets one answer per card, and answers stay secret until the card is revealed.</li>
+    <h3>Ways to play</h3><ul>
+      <li><b>Clue by clue</b> – one clue at a time. Answer whenever you’re sure, or wait for the next clue. Everyone gets one answer per card, and answers stay secret until the card is revealed. After the last person, the most points wins.</li>
       <li><b>Solo practice</b> – clue by clue on your own. Your best score is kept for each choice of cards.</li></ul>
     <h3>Points</h3>
     <table class="ptable"><thead><tr><th>Clues</th>${[1, 2, 3, 4, 5, 6].map(n => `<th>${n}</th>`).join('')}</tr></thead><tbody><tr><td>Points</td>${[6, 5, 4, 3, 2, 1].map(n => `<td><b>${n}</b></td>`).join('')}</tr></tbody></table>
-    <p class="hint">In the bidding duel you win cards instead of points.</p>
     <h3>Answers</h3><ul>
       <li><b>Type the name</b> – start typing and pick from the list. Every person in the deck is on it, whatever cards you play with, so the list gives nothing away.</li>
       <li><b>Pick 1 of 4</b> – choose from four names. Once you see them, you have to answer.</li>
       <li><b>Say it aloud</b> – say your answer, then tap “Check the answer”: the card shows who it was, and the table decides. Because everyone then knows, the first answer ends the card. One device only.</li></ul>
-    <h3>Computer players</h3><p>Easy, Medium, Hard and Expert players know fewer or more people and need more or fewer clues – just like people. They bid on a hunch after the first clue, so they get it wrong sometimes too.</p>`);
+    <h3>Computer players</h3><p>Easy, Medium, Hard and Expert players know fewer or more people and need more or fewer clues – just like people. Sometimes they answer on a hunch one clue early, so they get it wrong too.</p>`);
 }
 function openAll() {
   let q = '', cat = 'all';
@@ -1805,10 +1585,8 @@ function openAll() {
 function openPeek(i) {
   const p = S.players[i], st = stOf(p);
   openSheet(`<button class="btn ghost x">Close</button><h2 translate="no">${esc(p.name)}</h2>
-    <p class="hint" translate="no">${esc(S.mode === 'duel' ? T('{a} of {b} cards', { a: p.cards.length, b: S.target }) : ptsTxt(p.pts))}</p>
-    <div class="hi-tiles"><div class="hi-tile"><b>${st.a ? `${st.r}/${st.a}` : '–'}</b><span>right answers</span></div><div class="hi-tile"><b>${st.r ? (st.cs / st.r).toFixed(1) : '–'}</b><span>clues needed on average</span></div>
-      ${S.mode === 'duel' ? `<div class="hi-tile"><b>${st.bw}</b><span>bids won</span></div><div class="hi-tile"><b>${st.cw}/${st.ca}</b><span>cards won by “Name it!”</span></div>` : ''}</div>
-    ${S.mode === 'duel' && p.cards.length ? `<p class="lbl" style="margin-top:14px">Cards won</p><ul class="wonl">${p.cards.map(id => `<li translate="no">${esc(pN(PEOPLE[id]))} <small>${esc(lifeTxt(PEOPLE[id]))}</small></li>`).join('')}</ul>` : ''}`, { narrow: true });
+    <p class="hint" translate="no">${esc(ptsTxt(p.pts))}</p>
+    <div class="hi-tiles"><div class="hi-tile"><b>${st.a ? `${st.r}/${st.a}` : '–'}</b><span>right answers</span></div><div class="hi-tile"><b>${st.r ? (st.cs / st.r).toFixed(1) : '–'}</b><span>clues needed on average</span></div></div>`, { narrow: true });
 }
 function openCard(id, back) {
   openSheet(`<button class="btn ghost x">${back ? 'Back' : 'Close'}</button><div class="cardbig">${qcHTML(id, { rv: true, lvl: CLUES })}</div>`, { narrow: true, onClose: back ? () => setTimeout(back, 0) : null });
@@ -1834,7 +1612,7 @@ function openMenu() {
 
 /* ---------- end ---------- */
 function renderEnd() {
-  const R = ranked(), solo = S.mode === 'solo', duel = S.mode === 'duel', P = S.players;
+  const R = ranked(), solo = S.mode === 'solo', P = S.players;
   const top = R[0].v, winners = R.filter(r => r.v === top), wN = winners.map(w => w.p.name);
   let h, sub;
   if (solo) {
@@ -1843,21 +1621,21 @@ function renderEnd() {
     sub = nb ? (S.prevBest ? T('New best – your previous best with these cards was {n}.', { n: S.prevBest }) : T('Your first score with these cards.')) : T('Your best with these cards: {n}.', { n: S.prevBest });
   } else {
     h = winners.length > 1 ? T('{a} share the win!', { a: andList(wN) }) : T('{a} wins!', { a: wN[0] });
-    sub = S.win === 'deck' ? T('The deck ran out, so the leader wins.') : duel ? T('First to {t} cards, after {n}.', { t: S.target, n: T(S.round === 1 ? '1 card' : '{n} cards', { n: S.round }) }) : T('{p} after {n}.', { p: ptsTxt(top), n: T(S.round === 1 ? '1 person' : '{n} people', { n: S.round }) });
+    sub = S.win === 'deck' ? T('The deck ran out, so the leader wins.') : T('{p} after {n}.', { p: ptsTxt(top), n: T(S.round === 1 ? '1 person' : '{n} people', { n: S.round }) });
   }
   const max = Math.max(1, ...R.map(r => r.v));
-  const pod = solo ? '' : `<div class="podium" translate="no">${R.map(r => { const c = pcol(r.p); return `<div class="pod" style="background:${c.c};color:${c.t};height:${40 + 60 * r.v / max}%"><b>${r.v}</b><span>${esc(r.p.name)}</span><small>${esc(T(duel ? 'cards' : 'points'))}</small></div>`; }).join('')}</div>`;
+  const pod = solo ? '' : `<div class="podium" translate="no">${R.map(r => { const c = pcol(r.p); return `<div class="pod" style="background:${c.c};color:${c.t};height:${40 + 60 * r.v / max}%"><b>${r.v}</b><span>${esc(r.p.name)}</span><small>${esc(T('points'))}</small></div>`; }).join('')}</div>`;
   const canRestart = !ONLINE || ONLINE.host;
   const saved = solo ? '' : `<p class="hint" id="hSaved">${S.recorded && isHost() ? hSavedFor(S.recorded) : ONLINE && !ONLINE.host ? 'The host’s device saves this game to the history.' : ''}</p>`;
   const cell = (l, p, i) => {
-    if (!l.r[p]) return `<td class="num ng${l.w.includes(p) ? ' won' : ''}">${l.w.includes(p) ? ic('check', 15, 2.6) : '–'}</td>`;
+    if (!l.r[p]) return '<td class="num ng">–</td>';
     const [ok, lvl, pts] = l.r[p];
-    return `<td class="num${l.w.includes(p) ? ' won' : ''}">${duel ? (ok ? ic('check', 15, 2.6) : ic('x', 15, 2.6)) : ok ? `<b>${pts}</b>` : ic('x', 15, 2.6)}<small> ${lvl}</small></td>`;
+    return `<td class="num${l.w.includes(p) ? ' won' : ''}">${ok ? `<b>${pts}</b>` : ic('x', 15, 2.6)}<small> ${lvl}</small></td>`;
   };
   const log = `<div class="hi-wrap"><table class="hi-table logt" translate="no"><thead><tr><th class="num">#</th><th>${esc(T('Person'))}</th>${P.map(p => `<th class="num"><span class="sw sm" style="background:${pcol(p).c}"></span> ${esc(p.name)}</th>`).join('')}</tr></thead>
     <tbody>${S.log.map((l, i) => { const c = PEOPLE[l.c]; return `<tr><td class="num">${i + 1}</td><td><button class="linkb" data-card="${l.c}">${esc(pN(c))}</button><br><small>${esc(lifeTxt(c))}</small></td>${P.map((_, p) => cell(l, p, i)).join('')}</tr>`; }).join('')}</tbody></table></div>`;
   $('#end').innerHTML = `<h2 translate="no">${esc(h)}</h2><p class="lead" translate="no">${esc(sub)}</p>${saved}${pod}
-    <div class="panel"><p class="lbl">Card by card <small>(${duel ? 'answers and cards won – small number: clues' : 'points – small number: clues'})</small></p>${log}</div>
+    <div class="panel"><p class="lbl">Card by card <small>(points – small number: clues)</small></p>${log}</div>
     <div class="endbtns">${canRestart ? `<button class="btn big" id="eAgain">Play again</button><button class="btn big ghost" id="eSetup">Change settings</button>` : '<p class="hint">The host can start a new game.</p>'}
       <button class="btn big ghost" id="eHome">${ONLINE ? (ONLINE.host ? 'End online game' : 'Leave') : 'Start screen'}</button></div>`;
   $('#end').onclick = e => {
@@ -1877,8 +1655,8 @@ function again() {
 /* Quis Sum? – part 3 of 3: online play, the shared history and start-up. */
 
 /* ---------- online play (Firebase, same project as the other games, own path) ---------- */
-// The host's device holds the game state and publishes a copy to quis/rooms/<code>/state – without the deck,
-// without the names people answered until the card is revealed, and without the secret bids until everyone has bid.
+// The host's device holds the game state and publishes a copy to quis/rooms/<code>/state – without the deck
+// and without the names people answered until the card is revealed.
 // Other devices send their moves as actions; the host checks and applies them.
 const FB_V = '13.2.0', ROOT = 'quis/rooms/';
 const CODECH = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -1947,7 +1725,7 @@ function openOnline() {
   const names = store.get('quis-olnames') || ['', '', ''], n = store.get('quis-oln') || 1;
   const nameRows = k => Array.from({ length: k }, (_, i) => `<input id="oj${i}" maxlength="16" placeholder="Name of player ${i + 1}" value="${esc(names[i] || '')}" aria-label="Name of player ${i + 1} on this device">`).join('');
   openSheet(`<button class="btn ghost x">Close</button><h2>Play online</h2>
-    <p class="hint">One device hosts and runs the game; the others join with a room code. Everyone bids and answers on their own device.</p>
+    <p class="hint">One device hosts and runs the game; the others join with a room code. Everyone answers on their own device.</p>
     <div class="olgrid">
       <section><h3>Host a game</h3><p class="hint" style="margin:0">You choose the settings and CPU players, share the code and start when everyone is in.</p><button class="btn" id="olHost">Host a game</button></section>
       <section><h3>Join a game</h3><label class="lbl" for="olCode" style="margin:0">Room code</label><input id="olCode" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false">
@@ -2027,11 +1805,10 @@ function olLobbyPush() {
     ONLINE.net.set(ONLINE.code + '/lobby', JSON.stringify(list)).catch(() => {});
   }, 150);
 }
-// the copy everyone sees: no deck, no names answered before the reveal, no secret bids before everyone has bid
+// the copy everyone sees: no deck, no names answered before the reveal
 function publicState() {
   const pub = Object.assign({}, S, { left: S.deck.length }); delete pub.deck;
   if (S.phase !== 'reveal' && S.phase !== 'end') pub.a = Object.fromEntries(Object.entries(S.a || {}).map(([p, g]) => [p, { lvl: g.lvl }]));
-  if (S.mode === 'bids' && S.phase === 'bid') pub.sb = Object.fromEntries(Object.keys(S.sb || {}).map(p => [p, 0]));
   return pub;
 }
 let pushT = null;
@@ -2046,7 +1823,7 @@ function applyState(json) {
   if (!json || !ONLINE || ONLINE.host) return;
   let st; try { st = JSON.parse(json); } catch (e) { return; }
   S = st;
-  if (!$('#ov').hidden && ($('#aOk') || $('#bOk') || $('#coverGo')) && !localTodo()) closeSheet();
+  if (!$('#ov').hidden && ($('#aOk') || $('#coverGo')) && !localTodo()) closeSheet();
   render();
 }
 function sendAction(a) {
@@ -2086,7 +1863,7 @@ async function rejoinOnline(ol) {
       ONLINE = { code: ol.code, host: true, me: net.uid, net, members: room.members || {}, subs: [], done: new Set() };
       olSubscribe(ol.code); closeSheet();
       const saved = store.get('quis-save');
-      if (saved && saved.online && room.status === 'play' && saved.dv === DV) { S = saved; UI.revKey = UI.dealKey = UI.lvlKey = null; commit(); }
+      if (saved && saved.online && room.status === 'play' && playable(saved)) { S = saved; UI.revKey = UI.dealKey = UI.lvlKey = null; commit(); }
       else { S = null; openSetup(); }
     } else { closeSheet(); openOnline(); joinRoom(ol.code, ol.names || ['Player 1']); }
   } catch (e) { olError(e); }
@@ -2096,6 +1873,7 @@ async function rejoinOnline(ol) {
 // Same idea as the other games' history: each game is saved on this device first and uploaded when Firebase is reachable.
 // Games can be created or deleted, never changed. Players are matched by name; CPU players get no stats. Practice is not recorded.
 const H_LOCAL = 'quis-hist', H_CACHE = 'quis-hist-cache', H_KEEP = 400;
+// duel and bids: games played before those two ways were taken out (12 Dec 2026) stay in the history
 const MODE_N = { duel: 'Bidding duel', bids: 'Secret bids', clue: 'Clue by clue' };
 const ANS_N = { type: 'typed', pick: 'pick 1 of 4', say: 'said aloud' };
 const pct = (a, b) => b ? Math.round(100 * a / b) + '%' : '–';
@@ -2285,7 +2063,7 @@ L18.onChange(() => {
 });
 $('#ov').onclick = e => { if (e.target.id === 'ov' && !sheetLock) closeSheet(); };
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#ov').hidden && !sheetLock) closeSheet(); });
-window.__quis = { get S() { return S; }, set S(v) { S = v; }, act, apply, render, PEOPLE, get ONLINE() { return ONLINE; }, cpuKnow, cpuName, cpuBid, cpuJob, options, search, setPal, get UI() { return UI; }, localTodo, ptsAt, publicState, newGame, drawCard, DV };
+window.__quis = { get S() { return S; }, set S(v) { S = v; }, act, apply, render, PEOPLE, get ONLINE() { return ONLINE; }, cpuKnow, cpuName, cpuJob, options, search, setPal, get UI() { return UI; }, localTodo, ptsAt, publicState, newGame, drawCard, DV, MODES };
 showIntro();
 setTimeout(() => { if (Object.keys(hLocal().games).some(id => !hLocal().sent[id])) hSync(); }, 3000);   // upload games saved while offline
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && !window.__quisNoSW) {

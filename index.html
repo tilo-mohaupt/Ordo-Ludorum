@@ -384,10 +384,10 @@ window.I18N_DE = Object.assign(window.I18N_DE || {}, {
   'Five games for the table – about the world, about history, about both, a chase across the map and famous people to guess. Play together on one device, against the computer or online with friends.':
     'Fünf Spiele für den Tisch – über die Welt, über die Geschichte, über beides, eine Verfolgungsjagd über die Weltkarte und berühmte Menschen zum Erraten. Spielt zusammen an einem Gerät, gegen den Computer oder online mit Freunden.',
   '“Who am I?”': '„Wer bin ich?“', 'Who am I?': 'Wer bin ich?',
-  'Six clues lead from vague to obvious – from Cleopatra to Taylor Swift. Bid how few you need, Name That Tune style, or wait one clue more. Name them sooner, score more.':
-    'Sechs Hinweise führen von vage bis eindeutig – von Kleopatra bis Taylor Swift. Biete, wie wenige du brauchst – wie bei „Name That Tune“ –, oder warte noch einen Hinweis ab. Wer früher richtig liegt, holt mehr Punkte.',
+  'Six clues lead from vague to obvious – from Cleopatra to Taylor Swift. Answer early or wait one clue more: name them sooner, score more.':
+    'Sechs Hinweise führen von vage bis eindeutig – von Kleopatra bis Taylor Swift. Antworte früh oder warte noch einen Hinweis ab: Wer früher richtig liegt, holt mehr Punkte.',
   'I was born in the 18th century in Salzburg.': 'Ich wurde im 18. Jahrhundert in Salzburg geboren.', 'I wrote my first pieces at the age of five.': 'Mit fünf schrieb ich meine ersten Stücke.',
-  'people': 'Personen', 'ways to play': 'Spielarten', 'Play Quis Sum?': 'Quis Sum? spielen',
+  'people': 'Personen', 'ways to answer': 'Antwortarten', 'Play Quis Sum?': 'Quis Sum? spielen',
   'All five games work offline once this page has been opened. To install on an iPad, open this page in Safari, tap Share and then “Add to Home Screen”. Your style, language and Firebase settings are shared by all the games on this device.':
     'Alle fünf Spiele funktionieren offline, sobald diese Seite einmal geöffnet wurde. Zum Installieren auf dem iPad öffne diese Seite in Safari, tippe auf Teilen und dann auf „Zum Home-Bildschirm“. Stil, Sprache und Firebase-Einstellungen gelten auf diesem Gerät für alle Spiele.',
 });
@@ -553,7 +553,7 @@ window.I18N_DE = Object.assign(window.I18N_DE || {}, {
 <style>
 /* VOICE: the lid of a games box – two games side by side on the same kitchen table.
    IDEA: the shelf you pick a game from; each tile shows the game's own cards.
-   PICTURE: Ordo Mundi's fanned flag cards, Ordo Temporum's little timeline, Ordo Locorum's pinned map, Ordo Fugae's chase board and Quis Sum?'s person card with bids.
+   PICTURE: Ordo Mundi's fanned flag cards, Ordo Temporum's little timeline, Ordo Locorum's pinned map, Ordo Fugae's chase board and Quis Sum?'s person card with score tokens.
    COLOUR and TYPE: the shared three styles; the style chosen here is used by both games.
    LAYOUT: header, title, four tiles two by two and a fifth across the full width (one per row on iPads in portrait, stacked on phones), a note on installing. */
 :root{--k-world:#b0533a;--k-europe:#2f6690;--k-science:#3d7a56;--k-tech:#6b5b95;--ki:#fff;--sea:#d3e2e1;--land:#f8efdf;--landLine:#c8ad85;--rim:#9fb9bb;--target:#b5502f}
@@ -610,7 +610,7 @@ window.I18N_DE = Object.assign(window.I18N_DE || {}, {
 .cc .ci{width:32px;height:32px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--accent,#1e4d6b) 14%,transparent);color:var(--title)}
 .cc small{display:block;font:700 10.5px Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--cardMuted)}
 .cc b{font:var(--dw) 17px/1.1 var(--display)}
-/* Quis Sum? art: a person card with clues and bid tokens */
+/* Quis Sum? art: a person card with clues and score tokens */
 .qcm{position:absolute;left:50%;top:50%;width:250px;margin:-112px 0 0 -150px;transform:rotate(-3deg);background:var(--card);border:1px solid var(--cardLine);border-radius:var(--rs);box-shadow:var(--shadow);overflow:hidden;color:var(--cardInk);text-align:left}
 .qcm.back{margin:-104px 0 0 -96px;transform:rotate(6deg);opacity:.9}
 .qcm .band{height:22px;background:var(--k);display:block}
@@ -623,7 +623,7 @@ window.I18N_DE = Object.assign(window.I18N_DE || {}, {
 .qcm li.off{background:none;border:1px dashed var(--cardLine);color:var(--cardMuted);min-height:22px}
 .qcm li.off i{background:none;color:var(--cardMuted);box-shadow:inset 0 0 0 1px var(--cardLine)}
 .qtoks{position:absolute;right:calc(50% - 170px);bottom:18px;display:flex;gap:7px;z-index:2}
-.qtok{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font:var(--nw) 18px var(--num);box-shadow:0 3px 8px rgba(0,0,0,.25),inset 0 0 0 2.5px rgba(255,255,255,.55)}
+.qtok{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font:var(--nw) 15px var(--num);letter-spacing:-.02em;box-shadow:0 3px 8px rgba(0,0,0,.25),inset 0 0 0 2.5px rgba(255,255,255,.55)}
 .qtok.up{transform:translateY(-10px) rotate(-8deg)}
 @media(min-width:1080px){.gt.wide{grid-column:1/-1;flex-direction:row}.gt.wide .art{width:44%;height:auto;min-height:290px;border-bottom:0;border-right:1px solid var(--line);flex:none}}
 .note{margin-top:30px;font-size:14px;color:var(--muted);max-width:70ch}
@@ -712,13 +712,13 @@ window.I18N_DE = Object.assign(window.I18N_DE || {}, {
         <div class="qcm back" style="--k:var(--k-europe)"><span class="band"></span><div class="qh2"><span class="av"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 20.5c0-4 3.2-7.2 7.2-7.2s7.2 3.2 7.2 7.2"/><circle cx="12" cy="7.6" r="4.3"/></svg></span><b>Who am I?</b></div><ol><li class="off"><i>1</i></li><li class="off"><i>2</i></li><li class="off"><i>3</i></li></ol></div>
         <div class="qcm" style="--k:var(--k-world)"><span class="band"></span><div class="qh2"><span class="av"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 20.5c0-4 3.2-7.2 7.2-7.2s7.2 3.2 7.2 7.2"/><circle cx="12" cy="7.6" r="4.3"/><path d="M10.6 6.5a1.45 1.45 0 1 1 2 1.35c-.4.2-.6.5-.6 1M12 10.4v.05"/></svg></span><b>Who am I?</b></div>
           <ol><li><i>1</i><span>I was born in the 18th century in Salzburg.</span></li><li><i>2</i><span>I wrote my first pieces at the age of five.</span></li><li class="off"><i>3</i></li><li class="off"><i>4</i></li></ol></div>
-        <div class="qtoks"><span class="qtok" style="background:#2f6690">4</span><span class="qtok" style="background:#b0533a">2</span><span class="qtok up" style="background:#d9a841;color:#2e2208"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5.6a1.5 1.5 0 0 1 3 0V11M11 10.5V4.5a1.5 1.5 0 0 1 3 0v6M14 10.8V6.2a1.5 1.5 0 0 1 3 0v7.8c0 4-2.5 6.5-6 6.5-2.6 0-4.3-1.3-5.6-3.4L3.7 14a1.4 1.4 0 0 1 2.3-1.6L8 15"/></svg></span></div>
+        <div class="qtoks"><span class="qtok" style="background:#2f6690">+5</span><span class="qtok" style="background:#b0533a">+4</span><span class="qtok up" style="background:#d9a841;color:#2e2208"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7.5"/></svg></span></div>
       </div>
       <div class="body">
         <h3>Quis Sum?</h3>
         <p class="mean">“Who am I?”</p>
-        <p>Six clues lead from vague to obvious – from Cleopatra to Taylor Swift. Bid how few you need, Name That Tune style, or wait one clue more. Name them sooner, score more.</p>
-        <ul class="facts"><li><b>315</b>people</li><li><b>6</b>categories</li><li><b>3</b>ways to play</li></ul>
+        <p>Six clues lead from vague to obvious – from Cleopatra to Taylor Swift. Answer early or wait one clue more: name them sooner, score more.</p>
+        <ul class="facts"><li><b>315</b>people</li><li><b>6</b>categories</li><li><b>3</b>ways to answer</li></ul>
         <div class="go"><span class="btn">Play Quis Sum?</span><span class="saved" id="sQuis"></span></div>
       </div>
     </a>
@@ -749,7 +749,7 @@ if (om && om.phase !== 'end' && !om.room) $('#sMundi').innerHTML = `<b>●</b> G
 if (ot && ot.phase !== 'end' && !ot.online) $('#sTemporum').innerHTML = `<b>●</b> ${ot.mode === 'solo' ? 'Practice' : 'Game'} in progress`;
 if (ol && ol.phase !== 'end' && !ol.online) $('#sLocorum').innerHTML = `<b>●</b> ${ol.mode === 'solo' ? 'Practice' : 'Game'} in progress`;
 if (of && of.phase !== 'end' && !of.online) $('#sFugae').innerHTML = `<b>●</b> ${of.mode === 'solo' ? 'Practice' : of.kind === 'chase' ? 'Chase' : 'Route race'} in progress`;
-if (oq && oq.phase !== 'end' && !oq.online) $('#sQuis').innerHTML = `<b>●</b> ${oq.mode === 'solo' ? 'Practice' : 'Game'} in progress`;
+if (oq && oq.phase !== 'end' && !oq.online && (oq.mode === 'clue' || oq.mode === 'solo')) $('#sQuis').innerHTML = `<b>●</b> ${oq.mode === 'solo' ? 'Practice' : 'Game'} in progress`;
 const close = () => { $('#ov').hidden = true; };
 const L18 = window.I18N;
 if (L18) {
