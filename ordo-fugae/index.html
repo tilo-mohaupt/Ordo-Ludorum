@@ -536,6 +536,7 @@ textarea#fbcfg{width:100%;min-height:130px;border-radius:10px;border:1.5px solid
 .clue.big .cx b{font:var(--dw) 21px/1.1 var(--display)}
 .clue.seenc{border-color:var(--fug);box-shadow:inset 0 0 0 1.5px var(--fug)}
 .clue.seenc .flg{width:34px}
+.hocard .hoseen{display:inline-flex;align-items:center;gap:7px;color:var(--fug);font-weight:700}
 .cbtn{border:0;background:none;padding:0;width:100%;display:block;text-align:left;border-radius:var(--rb)}
 .cbtn:disabled{cursor:default;opacity:1}
 
@@ -691,7 +692,7 @@ window.I18N_DE = Object.assign(window.I18N_DE || {}, {
   'Clues': 'Hinweise', 'Fugitive picks': 'Phantom wählt', 'Three clue cards each round – the fugitive leaves one.': 'Jede Runde drei Hinweiskarten – das Phantom hinterlässt eine.',
   'Random clue': 'Zufallshinweis', 'The game draws one clue each round.': 'Das Spiel zieht jede Runde einen Hinweis.',
   'Hunters ask': 'Jäger fragen', 'Each round the hunters choose what to ask.': 'Jede Runde wählen die Jäger eine Frage.',
-  'In rounds {r} the fugitive is seen: the hunters learn the country.': 'In den Runden {r} wird das Phantom gesehen: Die Jäger erfahren das Land.',
+  'At the start of rounds {r} the fugitive is seen: the hunters learn the country. Then the fugitive moves on before they do.': 'Zu Beginn der Runden {r} wird das Phantom gesehen: Die Jäger erfahren das Land. Danach zieht das Phantom weiter, noch vor den Jägern.',
   'Rounds': 'Runden', 'Hunter pawns': 'Jägerfiguren',
   'Three pawns are fair on the whole world. More pawns make it easier for the hunters.': 'Drei Figuren sind auf der ganzen Welt fair. Mehr Figuren machen es den Jägern leichter.',
   'Two pawns are fair on a continent. More pawns make it easier for the hunters.': 'Zwei Figuren sind auf einem Kontinent fair. Mehr Figuren machen es den Jägern leichter.',
@@ -729,7 +730,7 @@ window.I18N_DE = Object.assign(window.I18N_DE || {}, {
   'Fugitive': 'Phantom', 'Hunter · pawn {n}': 'Jäger · Figur {n}', 'Hunter · pawns {n}': 'Jäger · Figuren {n}', 'pts': 'Pkt.', 'other device': 'anderes Gerät',
   'Round': 'Runde', 'Chase {a} of {b}': 'Jagd {a} von {b}', 'Seen next in round {n}': 'Nächste Sichtung: Runde {n}', 'No more sightings': 'Keine Sichtung mehr',
   'Fugitive: {n} flights': 'Phantom: {n} Flüge', 'Night trains: {n}': 'Nachtzüge: {n}', 'Case file': 'Fallakte', 'Seen in': 'Gesehen',
-  'Gone into hiding': 'Untergetaucht', 'Night train – and on again': 'Nachtzug – und gleich weiter', '…': '…',
+  'Gone into hiding': 'Untergetaucht', 'Moved on – no clue': 'Weitergezogen – kein Hinweis', 'sighting': 'Sichtung', 'Round {r}: seen in {c}': 'Runde {r} – gesehen: {c}', 'Seen in {c}! {f} moves on': 'Gesehen: {c}! {f} zieht weiter', 'Night train – and on again': 'Nachtzug – und gleich weiter', '…': '…',
   'Nothing yet – the fugitive is choosing a hiding place.': 'Noch nichts – das Phantom sucht ein Versteck.',
   'Leave one clue': 'Hinterlasse einen Hinweis', 'fits {n} of the possible countries': 'passt auf {n} der möglichen Länder',
   'Ask the fugitive': 'Frag das Phantom',
@@ -748,6 +749,8 @@ window.I18N_DE = Object.assign(window.I18N_DE || {}, {
   '{n}, choose your hiding place': '{n}, wähle dein Versteck', '{c} – the hunters only get clues.': '{c} – die Jäger bekommen nur Hinweise.', 'Tap a shaded country.': 'Tippe ein gefärbtes Land an.',
   'Hide here': 'Hier verstecken', '{n}, night train – one more move': '{n}, Nachtzug – noch ein Zug', '{n}, where do you go?': '{n}, wohin gehst du?',
   '{c} by {t} – the hunters see how you travel, not where.': '{c} ({t}) – die Jäger sehen, wie du reist, aber nicht wohin.',
+  '{c} by {t} – the hunters see you there at the start of round {n}, then you move on.': '{c} ({t}) – zu Beginn von Runde {n} sehen dich die Jäger dort, dann ziehst du weiter.',
+  'The hunters have just seen you here. Move on – they don’t get a clue this round.': 'Die Jäger haben dich gerade hier gesehen. Zieh weiter – sie bekommen in dieser Runde keinen Hinweis.',
   'Night train: after this move you move once more.': 'Nachtzug: Nach diesem Zug ziehst du gleich noch einmal.',
   'Tap a highlighted country. Countries with a hunter are closed.': 'Tippe ein hervorgehobenes Land an. Länder mit einem Jäger sind gesperrt.',
   'Fly there': 'Hinfliegen', 'Go there': 'Hingehen', '{n}, leave one clue': '{n}, hinterlasse einen Hinweis', 'Pick the clue that gives away the least.': 'Wähle den Hinweis, der am wenigsten verrät.',
@@ -847,7 +850,7 @@ window.FUGAE_RULES_DE = (sight, seas, hubs) => `<h2>So wird gespielt</h2>
   <h3>Die Jagd</h3><ul>
     <li>Das Phantom wählt ein Versteck, das nicht direkt neben einem Jäger liegt. Dann zieht es jede Runde zuerst – geheim –, danach ziehen die Jäger ihre Figuren nacheinander. Eine Figur darf auch stehen bleiben.</li>
     <li>Die Jäger sehen immer, <b>wie</b> das Phantom gereist ist (Grenze, Fähre oder Flug), aber nie <b>wohin</b>. Stattdessen bekommen sie einen <b>Hinweis</b> auf das Land.</li>
-    <li>In den Runden ${sight.join(', ')} wird das Phantom <b>gesehen</b>: Die Jäger erfahren das Land.</li>
+    <li>Zu Beginn der Runden ${sight.join(', ')} wird das Phantom <b>gesehen</b>: Die Jäger erfahren das Land. Danach zieht das Phantom heimlich weiter, noch bevor die Jäger ziehen. In diesen Runden gibt es keinen Hinweis – die Jäger sehen nur, wie das Phantom gereist ist.</li>
     <li>Wer mit einer Figur in das Land des Phantoms zieht, schnappt es. Das Phantom darf kein Land mit einem Jäger betreten – ohne Ausweg sitzt es in der Falle.</li>
     <li>Flüge sind begrenzt: Das Phantom und jede Figur haben ein paar Tickets. Landgrenzen und Fähren sind frei.</li>
     <li>Das Phantom hat außerdem zwei <b>Nachtzüge</b>: zweimal ziehen in einer Runde. Die Jäger sehen beide Reisearten und bekommen einen Hinweis auf das Land, in dem das Phantom ankommt.</li>
@@ -1283,7 +1286,7 @@ const TYPES = [['h', 'Human'], ['cpu1', 'CPU · Easy'], ['cpu2', 'CPU · Medium'
 const LV = { cpu1: { n: 'Easy', noise: 3, slip: 0.45, extra: [1, 4] }, cpu2: { n: 'Medium', noise: 1.6, slip: 0.22, extra: [0, 2] }, cpu3: { n: 'Hard', noise: 0.8, slip: 0.1, extra: [0, 1] }, cpu4: { n: 'Expert', noise: 0.25, slip: 0.03, extra: [0, 0] } };
 
 /* ---------- game constants ---------- */
-const SIGHT = [3, 8, 13, 18];                // rounds in which the fugitive is seen
+const SIGHT = [3, 8, 13, 18];                // rounds that start with a sighting: the hunters see the country, then the fugitive moves on
 const ROUNDS = [10, 15, 20];
 const PAWNS = [2, 3, 4, 5];
 const ASKMAX = 2;                            // each question at most twice per chase
@@ -1409,9 +1412,9 @@ function chaseAct(a, who) {
 }
 function afterFugMove() {
   S.offer = null;
-  if (SIGHT.includes(S.round)) {
-    S.clog[S.clog.length - 1].seen = S.fpos;
-    S.poss = [S.fpos]; S.seen = { at: S.fpos, r: S.round };
+  if (SIGHT.includes(S.round)) {                    // seen at the start of this round (see endRound), so there is no clue now
+    // a game saved before 31 Dec 2026 can be in the middle of such a round: there the old rule still holds once (seen after the move)
+    if (!justSeen()) { S.clog[S.clog.length - 1].seen = S.fpos; S.poss = [S.fpos]; S.seen = { at: S.fpos, r: S.round }; }
     S.phase = 'hunt'; S.turn = 0;
     return;
   }
@@ -1428,9 +1431,14 @@ function setClue(cl) {
   if (!S.poss.length) S.poss = [S.fpos];          // never happens with a correct log – but never leave the hunters with nothing
   S.offer = null; S.phase = 'hunt'; S.turn = 0;
 }
+const justSeen = () => !!S.seen && S.seen.r === S.round;      // the hunters saw the fugitive at the start of this round
 function endRound() {
   if (S.round >= S.rounds) { endChase('escaped'); return; }
   S.round++; S.phase = 'fmove'; S.turn = 0;
+  if (SIGHT.includes(S.round)) {                    // the sighting: everyone learns the country, then the fugitive moves on before the hunters do
+    S.clog.push({ r: S.round, t: 'e', seen: S.fpos });
+    S.poss = [S.fpos]; S.seen = { at: S.fpos, r: S.round };
+  }
   if (!fugMoves().length) { S.caught = { r: S.round, by: null, at: S.fpos }; endChase('caught'); }
 }
 const survived = res => res.how === 'escaped' ? res.rounds + 3 : Math.max(0, res.r - 1);   // "take turns": points for the fugitive
@@ -1520,29 +1528,29 @@ function cpuHide() {
   return spots.map(k => [k, sc(k)]).sort((a, b) => b[1] - a[1])[0][0];
 }
 // The fugitive weighs each move by the chance that a hunter steps into that country next: high when a hunter can reach it
-// and the hunters can tell where the fugitive is (few possible countries, or a sighting round), low when it stays vague.
+// and the hunters can tell where the fugitive is (few possible countries), low when it stays vague.
 function cpuFugMove() {
   const g = G(), lv = fugLv(), L = LV[lv] || LV.cpu2, r = RN;
   const moves = fugMoves(); if (!moves.length) return null;
   const one = m => ({ to: m.to, dbl: false });
-  const sight = SIGHT.includes(S.round), sightNext = SIGHT.includes(S.round + 1) && S.round + 1 <= S.rounds;
+  const shown = justSeen(), sightNext = SIGHT.includes(S.round + 1) && S.round + 1 <= S.rounds;
   const near = to => S.pawns.filter(p => dist(g, p.at, to, false) <= 1 || (p.fly > 0 && dist(g, p.at, to, true) <= 1)).length;
   const walk = to => Math.min(...S.pawns.map(p => dist(g, p.at, to, false)));
   const amb = {}; for (const t of ['l', 's', 'f']) amb[t] = expand(S.poss, t).length;
   const exits = to => legs(g, to, false).filter(l => !S.pawns.some(p => p.at === l.to || dist(g, p.at, l.to, false) <= 1)).length;
-  const risk = m => { const n = near(m.to); if (!n) return 0; const a = sight ? 1 : Math.max(1, amb[m.t] * 0.45); return 1 - Math.pow(1 - Math.min(1, 1 / a), n); };
+  const risk = m => { const n = near(m.to); if (!n) return 0; const a = Math.max(1, amb[m.t] * (shown ? 0.8 : 0.45)); return 1 - Math.pow(1 - Math.min(1, 1 / a), n); };
   if (r() < L.slip) { const ok = moves.filter(m => m.t !== 'f' && risk(m) < 0.5); return one(pick(ok.length ? ok : moves, r)); }
   let best = null;
   for (const m of moves) {
     const w = walk(m.to), ex = exits(m.to);
     let sc = -16 * risk(m) + 1.1 * Math.log2(1 + amb[m.t]) + 0.6 * Math.min(w, 4) + 0.8 * Math.min(ex, 4) - (ex === 0 ? 4 : ex === 1 ? 1.5 : 0) + gauss(r) * L.noise;
-    if (sightNext) sc += 1.4 * Math.min(w, 4) + 0.6 * Math.min(ex, 4);    // next round they will see where this is
+    if (sightNext) sc += 1.4 * Math.min(w, 4) + 0.6 * Math.min(ex, 4);    // at the start of the next round they will see where this is
     if (m.t === 'f') sc -= S.ffly > 1 ? 1.5 : 3;
     if (!best || sc > best.sc) best = { to: m.to, sc, risk: risk(m), w };
   }
   // a night train when the hunters know roughly where the fugitive is and are close
   const known = S.poss.length <= 3 || (S.seen && S.seen.r >= S.round - 1);
-  best.dbl = !S.dbl && S.fdbl > 0 && !sight && (best.risk > 0.25 || (known && best.w <= 2)) && r() > L.slip;
+  best.dbl = !S.dbl && S.fdbl > 0 && (best.risk > 0.25 || (known && best.w <= 2)) && r() > L.slip;
   return best;
 }
 // leave the vaguest of the three clues
@@ -1728,7 +1736,7 @@ function cpuKick() {
   let f = null, ms = 950;
   if (S.kind === 'chase') {
     if (S.phase === 'hide' && fugIsCpu()) f = () => apply({ t: 'hide', to: cpuHide() }, 'cpu');
-    else if (S.phase === 'fmove' && fugIsCpu()) f = () => { const m = cpuFugMove(); if (m) apply({ t: 'fmove', to: m.to, dbl: m.dbl }, 'cpu'); };
+    else if (S.phase === 'fmove' && fugIsCpu()) f = () => { const m = cpuFugMove(); if (m) apply({ t: 'fmove', to: m.to, dbl: m.dbl }, 'cpu'); }, ms = justSeen() && !S.dbl ? 2600 : 950;     // time to look at the sighting
     else if (S.phase === 'fclue' && fugIsCpu()) { f = () => apply({ t: 'clue', i: cpuClue() }, 'cpu'); ms = 500; }
     else if (S.phase === 'ask' && S.players[asker()].cpu) f = () => { const k = cpuAsk(S.players[asker()].cpu); if (k) apply({ t: 'ask', k }, 'cpu'); };
     else if (S.phase === 'hunt' && S.pawns[S.turn] && S.players[S.pawns[S.turn].own].cpu) { const i = S.turn; f = () => apply({ t: 'move', i, to: cpuPawn(i) }, 'cpu'); ms = 750; }
@@ -2004,7 +2012,7 @@ function renderSetup() {
       ${setup.role === 'turns' ? `<p class="hint" style="margin-top:10px">Every player is the fugitive once, in seat order. Points: one per round survived, plus 3 for getting away.</p>` : ''}</section>
     <section><p class="lbl">Map</p>${arenaChips}<p class="hint">Flights: ${ff} for the fugitive, ${hf} for each hunter pawn. In a continent game only its countries and hub airports count.</p></section>
     <section><p class="lbl">Clues</p>${cards(CLUES, 'clue')}
-      <p class="hint" style="margin-top:10px">In rounds ${SIGHT.filter(r => r <= setup.rounds).join(', ')} the fugitive is seen: the hunters learn the country.</p></section>
+      <p class="hint" style="margin-top:10px">At the start of rounds ${SIGHT.filter(r => r <= setup.rounds).join(', ')} the fugitive is seen: the hunters learn the country. Then the fugitive moves on before they do.</p></section>
     <section><div class="row2">
       <div><p class="lbl">Rounds</p><div class="chips sm" id="rChips">${ROUNDS.map(k => `<button class="chip" data-rounds="${k}" aria-pressed="${setup.rounds === k}">${k}</button>`).join('')}</div></div>
       <div><p class="lbl">Hunter pawns</p><div class="chips sm" id="pChips">${PAWNS.map(k => `<button class="chip" data-pawns="${k}" aria-pressed="${setup.pawns === k}">${k}</button>`).join('')}</div>
@@ -2151,8 +2159,8 @@ function showNote(t) {
   n.textContent = t; n.hidden = false; clearTimeout(noteT);
   noteT = setTimeout(() => { n.hidden = true; }, 2600);
 }
-const TRN = { l: 'land border', s: 'ferry', f: 'flight', h: 'start' };
-const trIcon = (t, s = 16) => ic(t === 'l' ? 'land' : t === 's' ? 'sea' : t === 'f' ? 'fly' : 'hide', s, 2);
+const TRN = { l: 'land border', s: 'ferry', f: 'flight', h: 'start', e: 'sighting' };
+const trIcon = (t, s = 16) => ic(t === 'l' ? 'land' : t === 's' ? 'sea' : t === 'f' ? 'fly' : t === 'e' ? 'eye' : 'hide', s, 2);
 function clueCardHTML(cl, o = {}) {
   const t = clueTxt(cl);
   return `<div class="clue${o.big ? ' big' : ''}${o.sel ? ' sel' : ''}" translate="no"><span class="ci">${ic(cl.k, o.big ? 22 : 17, 2)}</span><span class="cx"><small>${esc(t.label)}</small><b>${esc(t.val)}</b></span></div>`;
@@ -2188,7 +2196,7 @@ function renderChase() {
   const clog = S.clog.slice().reverse().map((e, j) => {
     const idx = S.clog.length - 1 - j, hl = UI.hl === idx;
     const body = e.seen ? `<div class="clue seenc" translate="no">${flg(e.seen)}<span class="cx"><small>${esc(T('Seen in'))}</small><b>${esc(cn(e.seen))}</b></span></div>`
-      : e.clue ? `<button class="cbtn" data-hl="${idx}" ${S.help === 'off' ? 'disabled' : ''} aria-pressed="${hl}">${clueCardHTML(e.clue, { sel: hl })}</button>` : `<span class="noclue">${e.dbl ? ic('train', 15, 2) + ' ' : ''}${esc(T(e.dbl ? 'Night train – and on again' : e.t === 'h' ? 'Gone into hiding' : '…'))}</span>`;
+      : e.clue ? `<button class="cbtn" data-hl="${idx}" ${S.help === 'off' ? 'disabled' : ''} aria-pressed="${hl}">${clueCardHTML(e.clue, { sel: hl })}</button>` : `<span class="noclue">${e.dbl ? ic('train', 15, 2) + ' ' : ''}${esc(T(e.dbl ? 'Night train – and on again' : e.t === 'h' ? 'Gone into hiding' : S.clog.some(x => x.t === 'e' && x.r === e.r) ? 'Moved on – no clue' : '…'))}</span>`;
     return `<li class="${e.dbl ? 'dbl' : ''}"><span class="rn">${e.dbl ? '' : e.r}</span><span class="tr" title="${esc(T(TRN[e.t]))}">${trIcon(e.t)}</span>${body}</li>`;
   }).join('');
   let action = '';
@@ -2263,7 +2271,7 @@ function renderChase() {
     let sorted = opts.slice().sort((x, y) => RANK[x.t === 'h' ? 'l' : x.t] - RANK[y.t === 'h' ? 'l' : y.t] || byName(x.to, y.to));
     const fl = sorted.filter(o => o.t === 'f'), fold = fl.length > 6 && UI.flights !== selKey(a) && !fl.some(o => o.to === sel);
     if (fold) sorted = sorted.filter(o => o.t !== 'f');
-    const dblBtn = a.k === 'fmove' && !S.dbl && S.fdbl > 0 && !SIGHT.includes(S.round) ? `<button class="ochip dbl" data-dbl="1" aria-pressed="${UI.dbl === selKey(a)}">${ic('train', 15, 2)}<span>${esc(T('Night train: move twice ({n} left)', { n: S.fdbl }))}</span></button>` : '';
+    const dblBtn = a.k === 'fmove' && !S.dbl && S.fdbl > 0 ? `<button class="ochip dbl" data-dbl="1" aria-pressed="${UI.dbl === selKey(a)}">${ic('train', 15, 2)}<span>${esc(T('Night train: move twice ({n} left)', { n: S.fdbl }))}</span></button>` : '';
     optsEl.innerHTML = `${dblBtn}${a.k === 'move' ? `<button class="ochip stay" data-stay="1">${ic('stay', 15, 2)}<span>${esc(T('Stay in {c}', { c: cn(S.pawns[a.i].at) }))}</span></button>` : ''}${sorted.map(o => `<button class="ochip t-${o.t}" data-to="${o.to}" aria-pressed="${sel === o.to}">${o.t !== 'h' ? trIcon(o.t, 14) : ''}<span translate="no">${esc(optLabel(o))}</span></button>`).join('')}${fold ? `<button class="ochip t-f more" data-flights="1">${trIcon('f', 14)}<span>${esc(T('{n} flights…', { n: fl.length }))}</span></button>` : ''}`;
     optsEl.hidden = false;
   } else if (a && !cover && a.k === 'hide') { optsEl.innerHTML = `<p class="hint">${esc(T('Tap a shaded country on the map – {n} are far enough from the hunters.', { n: opts.length }))}</p>`; optsEl.hidden = false; }
@@ -2272,7 +2280,7 @@ function renderChase() {
   // the cover for the fugitive on a shared device
   const ho = $('#gHand');
   ho.hidden = !cover;
-  if (cover) { const fp = P[a.p]; ho.innerHTML = `<div class="hocard" style="--pc:${pcol(fp).c}">${ic('hide', 40, 1.8)}<b>${esc(T('Pass to {n}', { n: fp.name }))}</b><span>${esc(T('Hunters, look away – the fugitive moves in secret.'))}</span><button class="btn" id="hReady">${esc(T('I’m {n} – show my map', { n: fp.name }))}</button></div>`; }
+  if (cover) { const fp = P[a.p]; ho.innerHTML = `<div class="hocard" style="--pc:${pcol(fp).c}">${ic('hide', 40, 1.8)}<b>${esc(T('Pass to {n}', { n: fp.name }))}</b>${justSeen() && a.k === 'fmove' ? `<span class="hoseen">${ic('eye', 17, 2)} ${esc(T('Round {r}: seen in {c}', { r: S.round, c: cn(S.seen.at) }))}</span>` : ''}<span>${esc(T('Hunters, look away – the fugitive moves in secret.'))}</span><button class="btn" id="hReady">${esc(T('I’m {n} – show my map', { n: fp.name }))}</button></div>`; }
 
   // control bar
   let who = '', btns = '';
@@ -2287,13 +2295,14 @@ function renderChase() {
     btns = canNext ? `<button class="btn" id="cNext">${esc(more ? T('Next chase: {n} flees', { n: P[S.order[S.ci + 1]].name }) : T('See the result'))}</button>` : '';
   } else if (cover) who = `${ic('hide', 30, 1.8)}<span>${esc(T('Pass the device to {n}', { n: P[a.p].name }))}<small>${esc(T('The fugitive’s move is secret.'))}</small></span>`;
   else if (a && a.k === 'hide') { who = `${ic('hide', 30, 1.8)}<span>${esc(T('{n}, choose your hiding place', { n: P[a.p].name }))}<small>${esc(sel ? T('{c} – the hunters only get clues.', { c: cn(sel) }) : T('Tap a shaded country.'))}</small></span>`; btns = `<button class="btn" id="cHide" ${sel ? '' : 'disabled'}>${esc(T('Hide here'))}</button>`; }
-  else if (a && a.k === 'fmove') { const o = opts.find(x => x.to === sel); who = `${ic(S.dbl ? 'train' : 'hide', 30, 1.8)}<span>${esc(S.dbl ? T('{n}, night train – one more move', { n: P[a.p].name }) : T('{n}, where do you go?', { n: P[a.p].name }))}<small>${esc(o ? T('{c} by {t} – the hunters see how you travel, not where.', { c: cn(sel), t: T(TRN[o.t]) }) : UI.dbl === selKey(a) ? T('Night train: after this move you move once more.') : T('Tap a highlighted country. Countries with a hunter are closed.'))}</small></span>`; btns = `<button class="btn" id="cFmove" ${o ? '' : 'disabled'}>${esc(o && o.t === 'f' ? T('Fly there') : T('Go there'))}</button>`; }
+  else if (a && a.k === 'fmove') { const o = opts.find(x => x.to === sel); who = `${ic(S.dbl ? 'train' : 'hide', 30, 1.8)}<span>${esc(S.dbl ? T('{n}, night train – one more move', { n: P[a.p].name }) : T('{n}, where do you go?', { n: P[a.p].name }))}<small>${esc(o ? T(SIGHT.includes(S.round + 1) && S.round < S.rounds && !(UI.dbl === selKey(a)) ? '{c} by {t} – the hunters see you there at the start of round {n}, then you move on.' : '{c} by {t} – the hunters see how you travel, not where.', { c: cn(sel), t: T(TRN[o.t]), n: S.round + 1 }) : UI.dbl === selKey(a) ? T('Night train: after this move you move once more.') : justSeen() && !S.dbl ? T('The hunters have just seen you here. Move on – they don’t get a clue this round.') : T('Tap a highlighted country. Countries with a hunter are closed.'))}</small></span>`; btns = `<button class="btn" id="cFmove" ${o ? '' : 'disabled'}>${esc(o && o.t === 'f' ? T('Fly there') : T('Go there'))}</button>`; }
   else if (a && a.k === 'fclue') who = `${ic('hide', 30, 1.8)}<span>${esc(T('{n}, leave one clue', { n: P[a.p].name }))}<small>${esc(T('Pick the clue that gives away the least.'))}</small></span>`;
   else if (a && a.k === 'ask') who = `${swp(P[a.p])}<span>${esc(T('{n}, what do you ask?', { n: P[a.p].name }))}<small>${esc(T('The fugitive has to answer truthfully.'))}</small></span>`;
   else if (a && a.k === 'move') { const o = opts.find(x => x.to === sel); who = `${swp(P[a.p])}<span>${esc(T('{n}, move pawn {i}', { n: P[a.p].name, i: a.i + 1 }))}<small>${esc(o ? T('To {c} by {t}.', { c: cn(sel), t: T(TRN[o.t]) }) : T('Tap where it goes – or stay.'))}</small></span>`; btns = `<button class="btn ghost" id="cStay">${esc(T('Stay'))}</button><button class="btn" id="cMove" ${o ? '' : 'disabled'}>${esc(T('Move pawn'))}</button>`; }
   else {
     let w = '';
-    if (['hide', 'fmove', 'fclue'].includes(S.phase)) w = fugIsCpu() ? T('The fugitive is on the move') : T('{n} is on the move', { n: fugName() });
+    if (S.phase === 'fmove' && justSeen()) w = T('Seen in {c}! {f} moves on', { c: cn(S.seen.at), f: fugName() });
+    else if (['hide', 'fmove', 'fclue'].includes(S.phase)) w = fugIsCpu() ? T('The fugitive is on the move') : T('{n} is on the move', { n: fugName() });
     else if (S.phase === 'ask') w = T('{n} is choosing a question', { n: P[asker()].name });
     else if (S.phase === 'hunt') w = T('{n} moves pawn {i}', { n: P[S.pawns[S.turn].own].name, i: S.turn + 1 });
     who = `<span>${esc(w)}${think}<small>${esc(ONLINE ? T('Everyone sees the hunters move.') : T('Watch the board.'))}</small></span>`;
@@ -2437,7 +2446,8 @@ function renderEnd() {
   if (S.kind === 'chase') {
     body += S.results.map((res, ci) => {
       const fn = res.fug < 0 ? T('The fugitive') : P[res.fug].name;
-      const rows = res.clog.map((e, i) => `<tr><td class="num">${e.r}</td><td>${trIcon(e.t, 15)} <small>${esc(T(TRN[e.t]))}</small></td><td>${e.seen ? `${flg(e.seen, 'sm')} <b>${esc(T('Seen'))}</b>` : e.clue ? `${esc(clueTxt(e.clue).label)}: <b>${esc(clueTxt(e.clue).val)}</b>${e.q ? ` <small>(${esc(T('asked'))})</small>` : ''}` : '–'}</td><td><b>${esc(cn(res.trail[i]))}</b></td></tr>`).join('');
+      let at = -1;                                  // a sighting is a line of its own, but not a move
+      const rows = res.clog.map(e => { if (e.t !== 'e') at++; return `<tr><td class="num">${e.r}</td><td>${trIcon(e.t, 15)} <small>${esc(T(TRN[e.t]))}</small></td><td>${e.seen ? `${flg(e.seen, 'sm')} <b>${esc(T('Seen'))}</b>` : e.clue ? `${esc(clueTxt(e.clue).label)}: <b>${esc(clueTxt(e.clue).val)}</b>${e.q ? ` <small>(${esc(T('asked'))})</small>` : ''}` : '–'}</td><td><b>${esc(cn(res.trail[at]))}</b></td></tr>`; }).join('');
       return `<div class="panel endmap"><p class="lbl">${S.role === 'turns' ? esc(T('Chase {a}: {f} – {o}', { a: ci + 1, f: fn, o: res.how === 'caught' ? T('caught in round {r}', { r: res.r }) : T('got away') })) : esc(T('The fugitive’s route'))}</p>${mapHTML('emap' + ci, T('The fugitive’s route'), S.arena)}
         <div class="hi-wrap"><table class="hi-table logt" translate="no"><thead><tr><th class="num">${esc(T('Round'))}</th><th>${esc(T('Travel'))}</th><th>${esc(T('Clue'))}</th><th>${esc(T('Where the fugitive was'))}</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
     }).join('');
@@ -2507,7 +2517,7 @@ function openRules() {
     <h3>The chase</h3><ul>
       <li>The fugitive picks a hiding place that is not next door to a hunter. Then, every round, the fugitive moves first – in secret – and the hunters move their pawns one by one. A pawn may also stay.</li>
       <li>The hunters always see <b>how</b> the fugitive travelled (border, ferry or flight), never <b>where</b>. Instead they get a <b>clue</b> about the country.</li>
-      <li>In rounds ${SIGHT.join(', ')} the fugitive is <b>seen</b>: the hunters learn the country.</li>
+      <li>At the start of rounds ${SIGHT.join(', ')} the fugitive is <b>seen</b>: the hunters learn the country. Then the fugitive moves on in secret, before the hunters move. There is no clue in these rounds – the hunters only see how the fugitive travelled.</li>
       <li>A hunter who moves into the fugitive’s country makes the catch. The fugitive may not enter a country with a hunter in it – with no way out, the fugitive is cornered.</li>
       <li>Flights are limited: the fugitive and every pawn have a few tickets. Land borders and ferries are free.</li>
       <li>The fugitive also has two <b>night trains</b>: move twice in one round. The hunters see both ways of travelling and get one clue for where the fugitive ends up.</li>
