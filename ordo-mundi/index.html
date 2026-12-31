@@ -155,6 +155,9 @@ window.I18N_DE = Object.assign(window.I18N_DE || {}, {
   'Pick a country, then its rank · 1 = highest': 'Wähle ein Land, dann seinen Rang · 1 = höchster',
   'Pick a country, then its rank · 1 = highest · 1 country stays without a tip': 'Wähle ein Land, dann seinen Rang · 1 = höchster · 1 Land bleibt ohne Tipp',
   'Pick a country, then its rank · 1 = highest · {n:d} countries stay without a tip': 'Wähle ein Land, dann seinen Rang · 1 = höchster · {n} Länder bleiben ohne Tipp',
+  'Now tap the country for rank {n:d}': 'Tippe jetzt auf das Land für Rang {n}',
+  'Right: your pawn moves on. Wrong: it stops here.': 'Richtig: Deine Figur zieht weiter. Falsch: Sie stoppt hier.',
+  'Right: the hurdle is yours. Wrong: your pawn stops here.': 'Richtig: Die Hürde gehört dir. Falsch: Deine Figur stoppt hier.',
   'Now pick a rank for {c} · 1 = highest': 'Jetzt einen Rang für {c} wählen · 1 = höchster',
   'Now pick a rank for {c} · 1 = highest · 1 country stays without a tip': 'Jetzt einen Rang für {c} wählen · 1 = höchster · 1 Land bleibt ohne Tipp',
   'Now pick a rank for {c} · 1 = highest · {n:d} countries stay without a tip': 'Jetzt einen Rang für {c} wählen · 1 = höchster · {n} Länder bleiben ohne Tipp',
@@ -190,7 +193,7 @@ window.I18N_DE = Object.assign(window.I18N_DE || {}, {
   '⏱ Time\'s up – your pawn stops here.': '⏱ Zeit um – deine Figur bleibt hier stehen.', '⏱ Time\'s up – {n}\'s pawn stops here.': '⏱ Zeit um – die Figur von {n} bleibt hier stehen.',
   '✗ Not quite – your pawn stops here.': '✗ Leider nicht – deine Figur bleibt hier stehen.', '✗ Not quite – {n}\'s pawn stops here.': '✗ Leider nicht – die Figur von {n} bleibt hier stehen.',
   '{n} is thinking': '{n} überlegt', '{n} taps': '{n} tippt auf', '{n} picks': '{n} wählt',
-  'Find {c}': 'Finde: {c}', 'Click the country · scroll or use + / − to zoom, drag to pan': 'Klick auf das Land · zoomen mit Mausrad oder + / −, ziehen zum Verschieben',
+  'Find {c}': 'Finde: {c}', 'Tap the country · pinch, scroll or use + / − to zoom, drag to pan': 'Tippe auf das Land · zoomen mit zwei Fingern, Mausrad oder + / −, ziehen zum Verschieben',
   '{c} is shown in green.': '{c} ist grün markiert.', '{c} is shown in green – you picked {p}.': '{c} ist grün markiert – du hast {p} gewählt.',
   '{c} is shown in green – {n} picked {p}.': '{c} ist grün markiert – {n} hat {p} gewählt.', '{c} is shown in green – you tapped {p}.': '{c} ist grün markiert – du hast {p} angetippt.',
   'Where is {k}?': 'Wo liegt {k}?',
@@ -372,7 +375,7 @@ window.I18N_DE = Object.assign(window.I18N_DE || {}, {
   'Deep blue with mint and pink – easy on the eyes in the evening.': 'Tiefblau mit Mint und Pink – angenehm für die Augen am Abend.',
   'White, blue and signal red – clean and sharp.': 'Weiß, Blau und Signalrot – klar und scharf.',
   'All {n:d} countries': 'Alle {n} Länder', 'Search country or capital': 'Land oder Hauptstadt suchen', 'Search': 'Suchen', 'Country': 'Land',
-  'Click a column to sort. – means no reliable figure; that country sits out rounds of that category.': 'Klick auf eine Spalte zum Sortieren. – heißt: keine verlässliche Zahl; das Land setzt in Runden dieser Kategorie aus.',
+  'Tap a column to sort. – means no reliable figure; that country sits out rounds of that category.': 'Tippe auf eine Spalte zum Sortieren. – heißt: keine verlässliche Zahl; das Land setzt in Runden dieser Kategorie aus.',
 });
 
 </script>
@@ -617,15 +620,7 @@ window.DE_MUNDI = (() => {
     ht: HT,
     pc: n => PC[n] || n,
     rules: (nC, nK) => `<button class="btn ghost x">Schließen</button><h2>So wird gespielt</h2><div class="rules-t">
-  <p>Auf dem Startbildschirm wählst du, mit welchen <b>Ländern</b> und <b>Kategorien</b> gespielt wird – mit allen, einer Vorauswahl oder einer eigenen Liste.</p>
-  <h3>Online</h3>
-  <p>Tippe auf dem Startbildschirm auf <b>Online spielen</b>. Ein Gerät hostet: Es wählt die Einstellungen, zeigt einen 4-stelligen Raumcode und startet das Spiel. Freunde treten mit diesem Code von ihren eigenen Geräten bei – mehrere Spieler können sich ein Gerät teilen. Jeder tippt und beantwortet Hürden auf dem eigenen Gerät, während die anderen zusehen; der Host tippt auf Aufdecken, Figuren ziehen und Nächste Runde. Fällt ein Gerät aus, kann der Host für diesen Spieler weiterspielen. Online-Spielen braucht ein kostenloses Firebase-Projekt (siehe Einrichtungsanleitung).</p>
-  <h3>CPU-Spieler</h3>
-  <p>Im Schritt Spielmodus kann jeder Spieler zum CPU-Gegner werden – leicht, mittel, schwer oder Experte. CPUs legen ihren Tipp und beantworten ihre Hürden selbst (immer als Multiple Choice, ohne Zeitlimit); du siehst, was sie gewählt haben. Mindestens ein Spieler muss ein Mensch sein – er tippt auf Aufdecken, Figuren ziehen und Nächste Runde. Rückgängig geht zum letzten Tipp eines Menschen zurück.</p>
-  <h3>Drei Spielweisen</h3>
-  <p><b>Rennen ins Ziel:</b> Jeder Spieler muss jede Hürde selbst nehmen. Die erste Figur auf Feld 30 gewinnt – es gibt kein Rundenlimit. Kommen mehrere in derselben Runde an, gewinnt die mit den meisten übrigen Punkten.</p>
-  <p><b>Hürdenjagd:</b> Eine Hürde, die ein Spieler nimmt, ist für alle weg und bringt ihm 3 Punkte. Die Figuren laufen im Kreis: Nach Feld 30 geht es bei Start weiter. Sind alle Hürden genommen, erscheint ein neuer Satz. Nach der gewählten Rundenzahl gewinnen die meisten Punkte (gezogene Felder + 3 je Hürde).</p>
-  <p><b>Ohne Hürden:</b> keine Quizfragen – nur die Tipps bewegen die Figuren. Ohne Rundenlimit gewinnt die erste Figur auf Feld 30. Mit Rundenlimit gewinnt die vorderste Figur nach der letzten Runde; wer vorher Feld 30 erreicht, beendet das Spiel trotzdem.</p>
+  <p>Schätze, in welcher Reihenfolge die Länder auf dem Tisch stehen: Wer hat die meisten Einwohner, den höchsten Berg, das wärmste Wetter? Je näher dein Tipp, desto weiter zieht deine Figur. Hürden auf der Strecke sind Quizfragen – und die erste Figur auf Feld 30 gewinnt.</p>
   <h3>Eine Runde</h3>
   <ol><li><b>Länder</b> werden ausgelegt – eines pro Spieler, aber mindestens vier (Profis: immer sechs). Es kommen nur Länder mit einer Zahl für die Kategorie der Runde.</li>
   <li>Eine <b>Kategorie</b> wird aufgedeckt.</li>
@@ -634,8 +629,18 @@ window.DE_MUNDI = (() => {
   <li><b>Wertung</b>: exakt 3, einer daneben 2, zwei daneben 1. Die Figuren ziehen ein Feld pro Punkt, in Spielreihenfolge.</li></ol>
   <h3>Hürden</h3><p>Eine Figur kann eine Hürde erst passieren, wenn sie sie genommen hat. Das Symbol auf dem Feld zeigt die Art der Frage, immer zu einem neuen Land aus dem Hürdenstapel: <b style="color:var(--mapFg)">Karten &amp; Umrisse</b> – das Land auf der Karte finden, ein markiertes Land nennen, ein Land an seinem Umriss erkennen; <b style="color:var(--flagFg)">Flaggen</b> – die richtige Flagge wählen oder das Land zu einer Flagge nennen; <b style="color:var(--capFg)">Wissen</b> – Hauptstadt, das Land zu einer Hauptstadt, ein Nachbarland, eine Amtssprache, die Währung, welches von zwei Ländern in einer Kategorie vorn liegt, und was von vier Ländern nicht passt. Auf dem Startbildschirm wählst du, welche Typen mitspielen. Über jeder Karte zoomen Knöpfe auf einen Kontinent und dann auf einen Teil davon. Geantwortet wird per Multiple Choice oder als <b>Profi</b> – für alle Typen oder je Typ eingestellt. Bei Profi-Antworten gibt es keine Auswahl: Sag die Antwort laut, tippe auf Aufdecken, und der Tisch entscheidet, ob sie stimmt („Auf der Karte finden“, „Flagge wählen“, „Höher oder tiefer“ und „Was passt nicht?“ bleiben immer zum Antippen). Mit Zeitlimit läuft ein Balken ab – ist er leer, gilt die Antwort als falsch. Richtig: Die Hürde ist genommen (Rennen) oder bringt 3 Punkte (Hürdenjagd), und der Zug geht weiter. Falsch: Die Figur bleibt davor stehen und verliert den Rest des Zugs – in der nächsten Runde gibt es einen neuen Versuch. Im Rennen bleibt jede Hürde für die anderen Spieler liegen.</p>
   <p>Für die Hürdenfragen kannst du auf dem Startbildschirm eigene Länder wählen.</p>
-  <h3>Verlauf</h3><p>Jedes Spiel, das zu Ende gespielt wird, wird gespeichert: <b>Verlauf</b> in der Kopfzeile zeigt alle Spiele und eine Seite pro Spieler – Siege, Siegquote, Treffsicherheit nach Kategorie, Hürden nach Typ, Ergebnisse gegen die CPU und direkte Vergleiche. Spieler werden am Namen erkannt. Der Verlauf wird über dein Firebase-Projekt geteilt, so sieht jedes Gerät mit deiner Spielseite dieselbe Liste; ohne Internet warten die Spiele auf dem Gerät und werden später hochgeladen.</p>
+  <h3>Drei Spielweisen</h3>
+  <p><b>Rennen ins Ziel:</b> Jeder Spieler muss jede Hürde selbst nehmen. Die erste Figur auf Feld 30 gewinnt – es gibt kein Rundenlimit. Kommen mehrere in derselben Runde an, gewinnt die mit den meisten übrigen Punkten.</p>
+  <p><b>Hürdenjagd:</b> Eine Hürde, die ein Spieler nimmt, ist für alle weg und bringt ihm 3 Punkte. Die Figuren laufen im Kreis: Nach Feld 30 geht es bei Start weiter. Sind alle Hürden genommen, erscheint ein neuer Satz. Nach der gewählten Rundenzahl gewinnen die meisten Punkte (gezogene Felder + 3 je Hürde).</p>
+  <p><b>Ohne Hürden:</b> keine Quizfragen – nur die Tipps bewegen die Figuren. Ohne Rundenlimit gewinnt die erste Figur auf Feld 30. Mit Rundenlimit gewinnt die vorderste Figur nach der letzten Runde; wer vorher Feld 30 erreicht, beendet das Spiel trotzdem.</p>
+  <h3>Länder und Kategorien</h3>
+  <p>In der Spieleinrichtung wählst du, mit welchen <b>Ländern</b> und <b>Kategorien</b> gespielt wird – mit allen, einer Vorauswahl oder einer eigenen Liste.</p>
+  <h3>CPU-Spieler</h3>
+  <p>Im Schritt Spielmodus kann jeder Spieler zum CPU-Gegner werden – leicht, mittel, schwer oder Experte. CPUs legen ihren Tipp und beantworten ihre Hürden selbst (immer als Multiple Choice, ohne Zeitlimit); du siehst, was sie gewählt haben. Mindestens ein Spieler muss ein Mensch sein – er tippt auf Aufdecken, Figuren ziehen und Nächste Runde. Rückgängig geht zum letzten Tipp eines Menschen zurück.</p>
+  <h3>Online</h3>
+  <p>Tippe auf dem Startbildschirm auf <b>Online spielen</b>. Ein Gerät hostet: Es wählt die Einstellungen, zeigt einen 4-stelligen Raumcode und startet das Spiel. Freunde treten mit diesem Code von ihren eigenen Geräten bei – mehrere Spieler können sich ein Gerät teilen. Jeder tippt und beantwortet Hürden auf dem eigenen Gerät, während die anderen zusehen; der Host tippt auf Aufdecken, Figuren ziehen und Nächste Runde. Fällt ein Gerät aus, kann der Host für diesen Spieler weiterspielen. Online-Spielen braucht ein kostenloses Firebase-Projekt (siehe Einrichtungsanleitung).</p>
   <h3>Training</h3><p>Tippe auf dem Startbildschirm auf <b>Training</b>, um allein einen Hürdentyp zu lernen – Hauptstädte, Flaggen, die Karte und mehr – für die ganze Welt, einen Kontinent oder kleinere Teile wie Mitteleuropa, die Karibik oder den Nahen Osten (wähle mehrere, um sie zu kombinieren). Auf der Karte startest du direkt in deiner Auswahl, die Länder außerhalb sind blasser. Antworte per Multiple Choice oder sag die Antwort und deck sie auf. Eine falsche Antwort kommt ein paar Fragen später wieder; zwei richtige Antworten hintereinander, und das Land gilt als gelernt. Der Fortschritt bleibt auf diesem Gerät.</p>
+  <h3>Verlauf</h3><p>Jedes Spiel, das zu Ende gespielt wird, wird gespeichert: <b>Verlauf</b> in der Kopfzeile zeigt alle Spiele und eine Seite pro Spieler – Siege, Siegquote, Treffsicherheit nach Kategorie, Hürden nach Typ, Ergebnisse gegen die CPU und direkte Vergleiche. Spieler werden am Namen erkannt. Der Verlauf wird über dein Firebase-Projekt geteilt, so sieht jedes Gerät mit deiner Spielseite dieselbe Liste; ohne Internet warten die Spiele auf dem Gerät und werden später hochgeladen.</p>
 
   <p style="color:var(--muted);font-size:14px">Zahlen: Weltbank 2024–2025, IWF, CIA World Factbook, World Resources Institute (Küsten), UN Tourism, Global Carbon Project, CRU-Klimadaten, Our World in Data, Smithsonian Global Volcanism Program. ${nC} Länder und ${nK} Kategorien; das klassische Set und die Ausgabe 2026 entsprechen den Print-and-Play-Karten.</p></div>`,
   };
@@ -773,7 +778,7 @@ window.DE_MUNDI = (() => {
 .lang-b svg{width:24px;height:16px;display:block;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
 .lang-b[aria-pressed=true]{opacity:1;background:rgba(255,255,255,.2)}
 .lang-b:hover{opacity:.85}.lang-b:focus-visible{outline:3px solid var(--focus,#d9a841);outline-offset:1px}
-@media(max-width:480px){.lang-b{width:32px}.lang-b svg{width:21px;height:14px}}`;
+@media(max-width:480px){.lang-b{width:36px}.lang-b svg{width:21px;height:14px}}`;
   const listeners = [];
   function setLang(k) {
     if (k !== 'en' && k !== 'de') return;
@@ -808,10 +813,10 @@ window.DE_MUNDI = (() => {
    PICTURE: the row of country cards with the category card beside it; the track board below.
    COLOUR and TYPE: three switchable styles – Mediterranean (sand, Aegean, terracotta; DM Serif Display), Night flight (deep blue, mint, pink; Space Grotesk), Swiss modern (white, blue, signal red; Inter). Inter for all numbers.
    LAYOUT: header, play area (category + cards), controls, track + scores; stacks under 760px. */
-:root,:root[data-pal=med]{color-scheme:light;--bg:#efe2cf;--ink:#2e2a24;--panel:#fbf4ea;--line:#d9c3a2;--muted:#6a5a46;--title:#1e4d6b;--head:#1e4d6b;--headInk:#fff;--headLine:rgba(255,255,255,.35);--card:#fffdf8;--cardInk:#1e4d6b;--cardLine:#ead9bf;--cardMuted:#6a5a46;--btn:#b5502f;--btnInk:#fff;--chipOn:#1e4d6b;--chipOnInk:#fff;--ctl:#1e4d6b;--accent:#1e4d6b;--accentInk:#fff;--cat:#1e6f9b;--catInk:#fff;--map:#56732f;--mapInk:#fff;--mapTint:#e2e8cc;--cap:#b5502f;--capInk:#fff;--capTint:#f6dbcc;--flag:#94650f;--flagInk:#fff;--flagTint:#f3e4c2;--cell:#fffaf2;--cellInk:#1e4d6b;--start:#d8e5ec;--goal:#b5502f;--goalInk:#fff;--pawnRing:#fff;--field:#fffdf8;--now:rgba(30,77,107,.08);--focus:#d9a841;--p3:#3f6b2f;--p2:#6b7a1f;--p1:#9a5b0e;--p0:#7a6f62;--sea:#cfe0e6;--land:#f5ead6;--land2:#e6dccb;--landHover:#efc98a;--mapStroke:#a08b6d;--tinyStroke:#4a3f33;--mapFrame:#1e4d6b;--r:18px;--rs:10px;--rb:14px;--shadow:0 8px 22px rgba(94,64,32,.16);--display:'DM Serif Display',Georgia,serif;--dw:400;--num:Inter,system-ui,sans-serif;--nw:800}
+:root,:root[data-pal=med]{color-scheme:light;--bg:#efe2cf;--ink:#2e2a24;--panel:#fbf4ea;--line:#d9c3a2;--muted:#6a5a46;--title:#1e4d6b;--head:#1e4d6b;--headInk:#fff;--headLine:rgba(255,255,255,.35);--card:#fffdf8;--cardInk:#1e4d6b;--cardLine:#ead9bf;--cardMuted:#6a5a46;--btn:#b5502f;--btnInk:#fff;--chipOn:#1e4d6b;--chipOnInk:#fff;--ctl:#1e4d6b;--accent:#1e4d6b;--accentInk:#fff;--cat:#1e6f9b;--catInk:#fff;--map:#56732f;--mapInk:#fff;--mapTint:#e2e8cc;--cap:#b5502f;--capInk:#fff;--capTint:#f6dbcc;--flag:#94650f;--flagInk:#fff;--flagTint:#f3e4c2;--cell:#fffaf2;--cellInk:#1e4d6b;--start:#d8e5ec;--goal:#b5502f;--goalInk:#fff;--pawnRing:#fff;--field:#fffdf8;--now:rgba(30,77,107,.08);--focus:#d9a841;--p3:#3f6b2f;--p2:#6b7a1f;--p1:#9a5b0e;--p0:#7a6f62;--sea:#cfe0e6;--land:#f5ead6;--land2:#e6dccb;--landHover:#efc98a;--mapStroke:#a08b6d;--tinyStroke:#4a3f33;--mapFrame:#1e4d6b;--r:18px;--rs:10px;--rb:14px;--shadow:0 8px 22px rgba(94,64,32,.16);--okT:#1f7246;--badT:#b93a22;--display:'DM Serif Display',Georgia,serif;--dw:400;--num:Inter,system-ui,sans-serif;--nw:800}
 :root{--mapFg:var(--map);--capFg:var(--cap);--flagFg:var(--flag)}
-:root[data-pal=night]{color-scheme:dark;--bg:#0e1624;--ink:#e8eef6;--panel:#162235;--line:#2a3b55;--muted:#9cadc4;--title:#e8eef6;--head:#0a1019;--headInk:#e8eef6;--headLine:rgba(232,238,246,.3);--card:#1c2a41;--cardInk:#f1f5fb;--cardLine:#30466a;--cardMuted:#a8b8cf;--btn:#5eead4;--btnInk:#06221f;--chipOn:#5eead4;--chipOnInk:#06221f;--ctl:#5eead4;--accent:#5eead4;--accentInk:#06221f;--cat:#3b82f6;--catInk:#fff;--map:#5eead4;--mapInk:#06221f;--mapTint:#12363a;--cap:#f472b6;--capInk:#2a0a1c;--capTint:#3d1d33;--flag:#fbbf24;--flagInk:#2a1d00;--flagTint:#3a3014;--cell:#1a2739;--cellInk:#dce6f2;--start:#233652;--goal:#5eead4;--goalInk:#06221f;--pawnRing:#0e1624;--field:#101b2b;--now:rgba(255,255,255,.07);--focus:#f472b6;--p3:#15803d;--p2:#4d7c0f;--p1:#a16207;--p0:#4b5563;--sea:#13243a;--land:#2b3d55;--land2:#222f42;--landHover:#3f5c80;--mapStroke:#5a6f8f;--tinyStroke:#e8eef6;--mapFrame:#5eead4;--r:16px;--rs:10px;--rb:12px;--shadow:0 10px 28px rgba(0,0,0,.45);--display:'Space Grotesk',Inter,sans-serif;--dw:700;--num:'Space Grotesk',Inter,sans-serif;--nw:700}
-:root[data-pal=swiss]{color-scheme:light;--bg:#f1f2f5;--ink:#0f1a3a;--panel:#fff;--line:#d5d9e2;--muted:#4f5870;--title:#1b4fd1;--head:#1b4fd1;--headInk:#fff;--headLine:rgba(255,255,255,.4);--card:#fff;--cardInk:#0f1a3a;--cardLine:#dde1ea;--cardMuted:#4f5870;--btn:#e3262f;--btnInk:#fff;--chipOn:#1b4fd1;--chipOnInk:#fff;--ctl:#1b4fd1;--accent:#e3262f;--accentInk:#fff;--cat:#1b4fd1;--catInk:#fff;--map:#1b4fd1;--mapInk:#fff;--mapTint:#e3eafc;--cap:#c81e27;--capInk:#fff;--capTint:#fde2e1;--flag:#f2b705;--flagInk:#0f1a3a;--flagTint:#fdf1cc;--flagFg:#9a6a00;--cell:#fff;--cellInk:#0f1a3a;--start:#e8ebf2;--goal:#1b4fd1;--goalInk:#fff;--pawnRing:#fff;--field:#fff;--now:rgba(27,79,209,.07);--focus:#e3262f;--p3:#1b4fd1;--p2:#3d5fb8;--p1:#5a6b8c;--p0:#6b7280;--sea:#dde6f8;--land:#fff;--land2:#eceef3;--landHover:#c9d7f7;--mapStroke:#9aa3b5;--tinyStroke:#0f1a3a;--mapFrame:#1b4fd1;--r:4px;--rs:3px;--rb:4px;--shadow:0 1px 3px rgba(15,26,58,.1);--display:Inter,system-ui,sans-serif;--dw:800;--num:Inter,system-ui,sans-serif;--nw:800}
+:root[data-pal=night]{color-scheme:dark;--bg:#0e1624;--ink:#e8eef6;--panel:#162235;--line:#2a3b55;--muted:#9cadc4;--title:#e8eef6;--head:#0a1019;--headInk:#e8eef6;--headLine:rgba(232,238,246,.3);--card:#1c2a41;--cardInk:#f1f5fb;--cardLine:#30466a;--cardMuted:#a8b8cf;--btn:#5eead4;--btnInk:#06221f;--chipOn:#5eead4;--chipOnInk:#06221f;--ctl:#5eead4;--accent:#5eead4;--accentInk:#06221f;--cat:#3b82f6;--catInk:#fff;--map:#5eead4;--mapInk:#06221f;--mapTint:#12363a;--cap:#f472b6;--capInk:#2a0a1c;--capTint:#3d1d33;--flag:#fbbf24;--flagInk:#2a1d00;--flagTint:#3a3014;--cell:#1a2739;--cellInk:#dce6f2;--start:#233652;--goal:#5eead4;--goalInk:#06221f;--pawnRing:#0e1624;--field:#101b2b;--now:rgba(255,255,255,.07);--focus:#f472b6;--p3:#15803d;--p2:#4d7c0f;--p1:#a16207;--p0:#4b5563;--sea:#13243a;--land:#2b3d55;--land2:#222f42;--landHover:#3f5c80;--mapStroke:#5a6f8f;--tinyStroke:#e8eef6;--mapFrame:#5eead4;--okT:#34c47c;--badT:#f0705a;--r:16px;--rs:10px;--rb:12px;--shadow:0 10px 28px rgba(0,0,0,.45);--display:'Space Grotesk',Inter,sans-serif;--dw:700;--num:'Space Grotesk',Inter,sans-serif;--nw:700}
+:root[data-pal=swiss]{color-scheme:light;--bg:#f1f2f5;--ink:#0f1a3a;--panel:#fff;--line:#d5d9e2;--muted:#4f5870;--title:#1b4fd1;--head:#1b4fd1;--headInk:#fff;--headLine:rgba(255,255,255,.4);--card:#fff;--cardInk:#0f1a3a;--cardLine:#dde1ea;--cardMuted:#4f5870;--btn:#e3262f;--btnInk:#fff;--chipOn:#1b4fd1;--chipOnInk:#fff;--ctl:#1b4fd1;--accent:#e3262f;--accentInk:#fff;--cat:#1b4fd1;--catInk:#fff;--map:#1b4fd1;--mapInk:#fff;--mapTint:#e3eafc;--cap:#c81e27;--capInk:#fff;--capTint:#fde2e1;--flag:#f2b705;--flagInk:#0f1a3a;--flagTint:#fdf1cc;--flagFg:#9a6a00;--cell:#fff;--cellInk:#0f1a3a;--start:#e8ebf2;--goal:#1b4fd1;--goalInk:#fff;--pawnRing:#fff;--field:#fff;--now:rgba(27,79,209,.07);--focus:#e3262f;--p3:#1b4fd1;--p2:#3d5fb8;--p1:#5a6b8c;--p0:#6b7280;--sea:#dde6f8;--land:#fff;--land2:#eceef3;--landHover:#c9d7f7;--mapStroke:#9aa3b5;--tinyStroke:#0f1a3a;--mapFrame:#1b4fd1;--okT:#14804a;--badT:#c81e27;--r:4px;--rs:3px;--rb:4px;--shadow:0 1px 3px rgba(15,26,58,.1);--display:Inter,system-ui,sans-serif;--dw:800;--num:Inter,system-ui,sans-serif;--nw:800}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -834,17 +839,27 @@ header{background:var(--head);color:var(--headInk);display:flex;align-items:cent
 header h1{font-size:26px;letter-spacing:-.3px;margin-right:auto;display:flex;align-items:center;gap:10px}
 header .hb{min-height:40px;padding:0 14px;border-radius:10px;border:1.5px solid var(--headLine);background:transparent;color:var(--headInk);font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
 header .round{font-weight:600;font-size:14px;opacity:.85}
-@media (max-width:600px){header>*{order:2}header h1{order:0}header .langsw{order:1}}
+header .ico{display:none}header h1{white-space:nowrap}
+/* during a game the round needs room too: fewer words in the buttons, so the header stays one row */
+@media (min-width:601px) and (max-width:1240px){header:has(#bNew:not([hidden])){gap:8px}}
+@media (max-width:1240px){header:has(#bNew:not([hidden])) :is(#bDeck,#bHist) .lbx{display:none}header:has(#bNew:not([hidden])) :is(#bDeck,#bHist) .ico{display:inline-flex}}
+@media (max-width:1060px){header:has(#bNew:not([hidden])) :is(#bRules,#bStyle) .lbx{display:none}header:has(#bNew:not([hidden])) #bRules .ico{display:inline-flex}}
+@media (max-width:900px){header:has(#bNew:not([hidden])) :is(#bGames,#bNew) .lbx{display:none}header:has(#bNew:not([hidden])) #bNew .ico{display:inline-flex}header:has(#bNew:not([hidden])) #bDeck{display:none}}
+@media (max-width:900px){header{gap:8px}header .hb{padding:0 11px}header #bDeck .lbx{display:none}header #bDeck .ico{display:inline-flex}}
+@media (max-width:800px){header h1{font-size:23px;gap:8px}header .hb{padding:0 10px}}
+/* phones: one row of icon buttons, the round in its own small line */
+@media (max-width:600px){header{gap:6px;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}header h1{font-size:0;gap:0}header .hb{min-width:40px;padding:0 8px;justify-content:center}header .hb .lbx{display:none}header .hb .ico{display:inline-flex}header .round{order:3;flex:1 1 100%;font-size:13px}header .round:empty{display:none}}
+@media (max-width:374px){header{gap:4px}header .hb{min-width:36px;padding:0 6px}}
 </style>
 <header>
   <h1 translate="no"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.5 3.7 5.5 3.7 9s-1.3 6.5-3.7 9c-2.4-2.5-3.7-5.5-3.7-9S9.6 5.5 12 3z"/></svg>Ordo Mundi</h1>
   <span class="round" id="roundLbl"></span>
-  <a class="hb" id="bGames" href="../" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>Games</a>
-  <button class="hb" id="bStyle" aria-label="Change style"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg>Style</button>
-  <button class="hb" id="bRules">Rules</button>
-  <button class="hb" id="bHist">History</button>
-  <button class="hb" id="bDeck">All countries</button>
-  <button class="hb" id="bNew" hidden>New game</button>
+  <a class="hb" id="bGames" href="../" hidden aria-label="Games"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg><span class="lbx">Games</span></a>
+  <button class="hb" id="bStyle" aria-label="Change style"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg><span class="lbx">Style</span></button>
+  <button class="hb" id="bRules" aria-label="Rules"><span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.3a2.8 2.8 0 1 1 4 2.6c-.9.5-1.3 1-1.3 1.9"/><path d="M12 17h.01"/></svg></span><span class="lbx">Rules</span></button>
+  <button class="hb" id="bHist" aria-label="History"><span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><span class="lbx">History</span></button>
+  <button class="hb" id="bDeck" aria-label="All countries"><span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg></span><span class="lbx">All countries</span></button>
+  <button class="hb" id="bNew" hidden aria-label="New game"><span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span class="lbx">New game</span></button>
   <span id="langSlot"></span>
 </header>
 
@@ -1051,14 +1066,15 @@ textarea#fbcfg{width:100%;min-height:130px;border-radius:10px;border:1.5px solid
 .rack{display:flex;gap:8px;flex-wrap:wrap}
 .rack button{width:48px;height:48px;border-radius:var(--rs);border:0;font:var(--nw) 22px var(--num);box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.18),0 3px 0 rgba(0,0,0,.18)}
 .rack button:disabled{opacity:.25;cursor:default}
+.rack button[aria-pressed=true]{outline:3px solid var(--focus);outline-offset:2px}
 .lower{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:18px;align-items:start}
 .sumline{display:flex;gap:8px 14px;flex-wrap:wrap;font-size:15px}
 .sumline span{display:inline-flex;align-items:center;gap:6px;font-weight:600}
 @media(max-width:900px){.play{grid-template-columns:1fr}.catcard{display:grid;grid-template-columns:76px 1fr;align-items:center}.catcard .ch{height:100%;min-height:76px}.catcard h3{text-align:left;padding:10px 12px 2px;font-size:19px}.catcard p{text-align:left;padding:0 12px 4px}.catcard .rule{grid-column:2;margin:2px 12px 10px;padding-top:4px;font-size:13px}.lower{grid-template-columns:1fr}}
-@media(max-width:620px){.cards{grid-template-columns:repeat(var(--mc,3),minmax(0,1fr));gap:18px 14px}.fr b{font-size:14px}.bk .bv{font-size:15px}.bk .bm{display:none}.bk .bf{display:none}.bk .bn{margin-bottom:22px}.tok{width:34px;height:34px;font-size:19px}}
+@media(max-width:620px){.cards{grid-template-columns:repeat(var(--mc,3),minmax(0,1fr));gap:18px 14px}.fr b{font-size:14px}.bk .bv{font-size:15px}.bk .bm{display:none}.bk .bf{width:36%;margin-top:7%}.bk .bn{margin-bottom:22px}.tok{width:34px;height:34px;font-size:19px}}
 /* phones: the bar with the rank buttons stays at the bottom of the screen, the cards are shorter so that all of them fit above it */
 @media(max-width:620px){#game{display:flex;flex-direction:column;padding-top:12px;padding-bottom:0}#game .play{gap:16px}.cc{aspect-ratio:1/1}.cards[style*="--mc: 3"] .cc,.cards[style*="--mc:3"] .cc{aspect-ratio:5/6.4}.fr .flg{width:74%;margin-top:7%}
-.lower{order:2;margin-top:28px;gap:14px}#cat{scroll-margin-top:10px}.ctrl{order:3;gap:10px 12px;margin:14px calc(-1*max(3vw,12px)) 0;padding:10px max(3vw,12px) 12px;border-width:1px 0 0;border-radius:var(--r) var(--r) 0 0;min-height:0}.who{flex:1 1 180px}.who .sw{width:30px;height:30px}.who small{font-size:13px;line-height:1.3}.rack{order:3;flex:1 1 100%;gap:7px}.rack button{flex:1 1 0;min-width:0;height:50px}}
+.lower{order:2;margin-top:28px;gap:14px}#cat{scroll-margin-top:10px}.ctrl{order:3;gap:10px 12px;margin:14px calc(-1*max(3vw,12px)) 0;padding:10px max(3vw,12px) 12px;border-width:1px 0 0;border-radius:var(--r) var(--r) 0 0;min-height:0}.who{flex:1 1 180px}.who .sw{width:30px;height:30px}.who small{font-size:13px;line-height:1.3}.ctrl:has(#bReveal) .who{flex:1 1 100%}.ctrl:has(#bReveal) .btn{flex:1;min-height:50px}.rack{order:3;flex:1 1 100%;gap:7px}.rack button{flex:1 1 0;min-width:0;height:50px}}
 @media(max-width:620px),(max-height:500px){.ctrl{position:sticky;bottom:0;z-index:20;box-shadow:0 -8px 24px rgba(0,0,0,.16)}}
 </style>
 <section id="game" hidden>
@@ -1084,9 +1100,11 @@ textarea#fbcfg{width:100%;min-height:130px;border-radius:10px;border:1.5px solid
 .cell .clr{position:absolute;right:3px;top:4px;display:flex;flex-wrap:wrap;gap:1px;max-width:22px;justify-content:flex-end}.cell .clr i{width:5px;height:5px;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
 .cell.goal{background:var(--goal);color:var(--goalInk);display:flex;align-items:center;justify-content:center}
 .cell.start{background:var(--start)}
-.pawns{position:absolute;inset:16px 3px 14px;display:flex;flex-wrap:wrap;gap:2px;align-content:flex-start}
-.cell.start .pawns{inset:4px 4px 15px}.cell.start .pawn{width:9px;height:9px}.cell.start .no{font-size:11px}
-.pawn{width:11px;height:11px;border-radius:50%;box-shadow:0 0 0 1.5px var(--pawnRing),0 1px 3px rgba(0,0,0,.4);transition:transform .15s}
+.pawns{--pw:18px;position:absolute;inset:auto 3px 4px 4px;display:flex;flex-wrap:wrap;gap:3px;align-content:flex-end;z-index:1}
+.pawns[data-n="2"]{--pw:13px;bottom:15px}.pawns[data-n="3"],.pawns[data-n="4"]{--pw:10px;gap:2px;bottom:14px}.pawns[data-n="5"],.pawns[data-n="6"]{--pw:8px;gap:3px;bottom:14px}
+.cell.start .pawns{inset:4px 4px 15px;align-content:flex-start}.cell.start .pawns[data-n="1"]{--pw:16px}.cell.start .no{font-size:11px}
+@media(max-width:620px){.pawns[data-n="2"]{--pw:11px;gap:4px;bottom:14px}.pawns[data-n="3"],.pawns[data-n="4"],.pawns[data-n="5"],.pawns[data-n="6"]{--pw:8px;gap:3px 2.5px;bottom:14px}.pawns[data-n] .pawn{box-shadow:0 0 0 1.5px var(--pawnRing),0 1px 3px rgba(0,0,0,.5)}.cell.start .pawns{bottom:14px}}
+.pawn{width:var(--pw);height:var(--pw);border-radius:50%;box-shadow:0 0 0 2px var(--pawnRing),0 1px 4px rgba(0,0,0,.5);transition:transform .15s}
 .pawn.go{transform:scale(1.35)}
 .score h3{font-size:19px;margin-bottom:10px}
 .srow{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
@@ -1094,7 +1112,7 @@ textarea#fbcfg{width:100%;min-height:130px;border-radius:10px;border:1.5px solid
 .srow .nm{flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .srow .pos{font:var(--nw) 20px var(--num);min-width:30px;text-align:right}
 .srow .hu{font-size:13px;color:var(--muted);white-space:nowrap}
-.srow.now{background:var(--now);border-radius:8px;padding-left:8px;padding-right:8px}
+.srow.now{background:var(--now);border-radius:8px;margin:0 -8px;padding-left:8px;padding-right:8px}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:10px}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 </style>
@@ -1221,7 +1239,8 @@ textarea#fbcfg{width:100%;min-height:130px;border-radius:10px;border:1.5px solid
 .zoom button{width:40px;height:40px;border-radius:var(--rs);border:0;background:var(--card);color:var(--cardInk);font:700 20px Inter;box-shadow:0 2px 6px rgba(0,0,0,.25)}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
 .opts button{min-height:56px;border-radius:var(--rb);border:1.5px solid var(--line);background:var(--field);color:inherit;font-weight:700;font-size:16px;padding:8px}
-.opts button.ok{background:#2f9e63;color:#fff;border-color:#2f9e63}.opts button.bad{background:#e0533f;color:#fff;border-color:#e0533f}
+.opts button.ok{background:#24804f;color:#fff;border-color:#24804f}.opts button.bad{background:#cc412d;color:#fff;border-color:#cc412d}
+.stakes{display:block;font-size:14px;font-weight:500;line-height:1.3;color:var(--muted)}
 .res{font-weight:700;font-size:17px;min-height:28px;margin:10px 0}
 .opts button:disabled{cursor:default;color:inherit}.opts button.ok:disabled,.opts button.bad:disabled{color:#fff}
 .opts.four{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -1272,7 +1291,7 @@ textarea#fbcfg{width:100%;min-height:130px;border-radius:10px;border:1.5px solid
 .judge .yes{background:#2f8f5b}.judge .no{background:#c9483a}
 .hcard{display:flex;gap:18px;align-items:center;margin:8px 0 4px}
 .hcard>div{min-width:0;overflow-wrap:break-word;hyphens:auto}
-.hcard .flg{width:120px;flex:none}
+.hcard .flg{width:120px;flex:none}.hcard .bigflag{flex:none}.hcard small{hyphens:manual;-webkit-hyphens:manual}
 .hcard b{font:var(--dw) 28px var(--display)}
 .plist{max-height:min(52vh,560px);overflow:auto;border:1px solid var(--line);border-radius:12px;padding:4px 14px 10px;margin-top:6px}
 .plist h3{font-size:17px;margin:14px 0 4px;display:flex;align-items:center;gap:12px}
@@ -1800,6 +1819,7 @@ function drawFor(k, taken) {
   S.deck.unshift(...skipped); return null;
 }
 function startRound() {
+  pendNum = null;
   const n = perRound(), P = S.players.length;
   while (S.cats.length < S.round) S.cats = extendCats(S.cats, S.keys || D.categories.map(c => c.key));
   S.cat = S.cats[S.round - 1];
@@ -1862,7 +1882,9 @@ const canUndo = () => { if (!S.hist.length) return false; if (!ONLINE) return hu
 const humanTipped = () => S.hist.some(i => S.table[i].tip && !isCpu(S.table[i].tip.p));
 const usedBy = p => S.table.filter(t => t.tip && t.tip.p === p).map(t => t.tip.n);
 const cur = () => S.order[S.turn];
+let pendNum = null;   // a rank tapped before a country
 function place(i, n) {
+  pendNum = null;
   const p = cur(); const t = S.table[i];
   if (!t || t.tip || usedBy(p).includes(n)) return;
   if (ONLINE && !ONLINE.host) {
@@ -1876,6 +1898,7 @@ function place(i, n) {
   save(); renderGame();
 }
 function undo() {
+  pendNum = null;
   if (ONLINE && !ONLINE.host) { if (canUndo()) ONLINE.net.push(ONLINE.code + '/actions', { from: ONLINE.me, t: 'undo' }).catch(() => {}); return; }
   // goes back to the last human tip; CPU tips after it are taken back too (the CPUs tip again)
   if (cpuTimer) { clearTimeout(cpuTimer); cpuTimer = null; } cpuPick = null;
@@ -1886,7 +1909,7 @@ function undo() {
 
 /* ---------- rendering ---------- */
 function showGame() {
-  $('#setup').hidden = true; $('#end').hidden = true; $('#game').hidden = false; $('#bNew').hidden = false; $('#bNew').textContent = ONLINE && !ONLINE.host ? 'Leave game' : 'New game';
+  $('#setup').hidden = true; $('#end').hidden = true; $('#game').hidden = false; $('#bNew').hidden = false; { const t = ONLINE && !ONLINE.host ? 'Leave game' : 'New game'; $('#bNew .lbx').textContent = t; $('#bNew').setAttribute('aria-label', t); }
   renderGame(); phoneView('#cat');
 }
 function catHTML(k) {
@@ -1928,8 +1951,8 @@ function renderCtrl() {
       return;
     }
     const extra = S.table.length > S.players.length ? ` · ${S.table.length - S.players.length} ${S.table.length - S.players.length === 1 ? 'country stays' : 'countries stay'} without a tip` : '';
-    el.innerHTML = `<div class="who"><span class="sw" style="background:${pc.c}"></span><div>${esc(pl.name)}, your tip<small>${S.sel === null ? 'Pick a country, then its rank' : 'Now pick a rank for ' + esc(BY[S.table[S.sel].id].name)} · ${esc(CAT[S.cat].rule || '1 = highest')}${extra}</small></div></div>
-      <div class="rack">${Array.from({ length: n }, (_, k) => `<button data-num="${k + 1}" style="background:${pc.c};color:${pc.t}" ${used.includes(k + 1) ? 'disabled' : ''} aria-label="Rank ${k + 1}">${k + 1}</button>`).join('')}</div>
+    el.innerHTML = `<div class="who"><span class="sw" style="background:${pc.c}"></span><div>${esc(pl.name)}, your tip<small>${pendNum !== null && S.sel === null ? `Now tap the country for rank ${pendNum}` : (S.sel === null ? 'Pick a country, then its rank' : 'Now pick a rank for ' + esc(BY[S.table[S.sel].id].name)) + ` · ${esc(CAT[S.cat].rule || '1 = highest')}${extra}`}</small></div></div>
+      <div class="rack">${Array.from({ length: n }, (_, k) => `<button data-num="${k + 1}" style="background:${pc.c};color:${pc.t}" ${used.includes(k + 1) ? 'disabled' : ''} ${pendNum === k + 1 && S.sel === null ? 'aria-pressed="true"' : ''} aria-label="Rank ${k + 1}">${k + 1}</button>`).join('')}</div>
       <button class="btn ghost" id="bUndo" ${canUndo() ? '' : 'disabled'}>Undo</button>`;
   } else if (S.phase === 'ready') {
     el.innerHTML = isHost()
@@ -1957,7 +1980,7 @@ function renderTrack() {
     const done = h && S.mode !== 'collect' ? S.players.filter(pl => (pl.cleared || []).includes(i)) : [];
     const clr = done.length ? `<span class="clr">${done.map(pl => `<i style="background:${PC[pl.ci].c}"></i>`).join('')}</span>` : '';
     const tip = h ? ` title="Hurdle: ${T.n}${done.length ? ' – cleared by ' + esc(done.map(pl => pl.name).join(', ')) : ''}"` : '';
-    return `<div class="cell ${cls}" style="--so:${so(i)}" data-cell="${i}"${tip}>${hi}${clr}<span class="no">${i === 0 ? 'Start' : i}</span><div class="pawns">${pw}</div></div>`;
+    return `<div class="cell ${cls}" style="--so:${so(i)}" data-cell="${i}"${tip}>${hi}${clr}<span class="no">${i === 0 ? 'Start' : i}</span><div class="pawns" data-n="${(at[i] || []).length}">${pw}</div></div>`;
   };
   let s = '<div class="tgrid">';
   for (let i = 0; i <= 15; i++) s += cell(i);
@@ -1979,12 +2002,13 @@ function renderScore() {
 $('#cards').addEventListener('click', e => {
   const cc = e.target.closest('.cc'); if (!cc || S.phase !== 'tip' || isCpu(cur()) || !mine(cur())) return;
   const i = +cc.dataset.i; if (S.table[i].tip) return;
+  if (pendNum !== null) { place(i, pendNum); return; }
   S.sel = S.sel === i ? null : i; renderGame();
 });
 $('#cards').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('cc')) { e.preventDefault(); e.target.click(); } });
 $('#ctrl').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.num) { if (S.sel === null) { const free = S.table.findIndex(t => !t.tip); if (S.table.filter(t => !t.tip).length === 1) place(free, +b.dataset.num); else flash(); return; } place(S.sel, +b.dataset.num); }
+  if (b.dataset.num) { if (S.sel === null) { const free = S.table.findIndex(t => !t.tip); if (S.table.filter(t => !t.tip).length === 1) place(free, +b.dataset.num); else { pendNum = pendNum === +b.dataset.num ? null : +b.dataset.num; renderCtrl(); if (pendNum !== null) flash(); } return; } place(S.sel, +b.dataset.num); }
   else if (b.id === 'bUndo') undo();
   else if (b.id === 'bTake') { const p = cur(); S.players[p].dev = ONLINE.me; save(); renderGame(); }
   else if (b.id === 'bReveal') reveal();
@@ -2114,6 +2138,8 @@ const HOK = {
   language: id => (BY[id].langs || []).length > 0,
 };
 const nm = x => esc(x.name);
+const THE = new Set('BHS CAF COM COG DOM GMB MDV MHL NLD PHL SYC SLB ARE GBR USA'.split(' '));   // "the Netherlands" inside an English sentence
+const inS = x => (L18.lang !== 'de' && THE.has(x.iso3) ? 'the ' : '') + nm(x), atS = x => { const t = inS(x); return t.startsWith('the ') ? 'T' + t.slice(1) : t; };
 const fold = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]/g, '');
 const capHint = x => { const n = fold(x.name); return x.capital.split(' / ').some(p => { const q = fold(p); let k = 0; while (k < q.length && q[k] === n[k]) k++; return q.includes(n) || n.includes(q) || k >= 5; }); };
 const listJoin = a => a.length > 1 ? a.slice(0, -1).join(', ') + AND() + a[a.length - 1] : a[0] || '';
@@ -2136,7 +2162,7 @@ const QB = {
   cap: c => ({
     ask: `<div class="hcard">${flg(c)}<div><small style="color:var(--muted)">What is the capital of</small><br><b>${nm(c)}</b></div></div>`,
     choices: shuffle([c, ...others(c, 3)]).map(o => ({ k: o.iso3, h: esc(o.capital) })), ans: [c.iso3],
-    note: `The capital of ${nm(c)} is ${esc(c.capital)}.`, say: 'say the capital out loud', rb: 'Reveal the capital',
+    note: `The capital of ${inS(c)} is ${esc(c.capital)}.`, say: 'say the capital out loud', rb: 'Reveal the capital',
     reveal: `<small>The capital of ${nm(c)} is</small><b>${esc(c.capital)}</b>${c.capital.includes(' / ') ? '<small>Either city counts.</small>' : ''}`,
   }),
   flagpick: c => ({
@@ -2148,20 +2174,20 @@ const QB = {
   flagname: c => ({
     ask: `<div class="hcard"><div class="bigflag">${flg(c)}</div><div><small style="color:var(--muted)">Flag</small><br><b>Whose flag is this?</b></div></div>`,
     choices: shuffle([c, ...others(c, 3, lookalikes(c), x => flagOk(c, x))]).map(o => ({ k: o.iso3, h: nm(o) })), ans: [c.iso3],
-    note: `It's the flag of ${nm(c)}.`, say: 'name the country out loud', rb: 'Reveal the country',
+    note: `It's the flag of ${inS(c)}.`, say: 'name the country out loud', rb: 'Reveal the country',
     reveal: `<small>This is the flag of</small><b>${nm(c)}</b>`,
   }),
   shape: c => ({
     ask: `<div class="hcard"><svg class="sil" viewBox="0 0 100 100" role="img" aria-label="Outline of a country"><path d="${MAP.shapes[c.iso3]}"/></svg><div><small style="color:var(--muted)">Silhouette</small><br><b>Which country has this shape?</b></div></div>`,
     choices: shuffle([c, ...others(c, 3, null, x => HOK.shape(x.iso3))]).map(o => ({ k: o.iso3, h: nm(o) })), ans: [c.iso3],
-    note: `It's ${nm(c)}.`, say: 'name the country out loud', rb: 'Reveal the country',
+    note: `It's ${inS(c)}.`, say: 'name the country out loud', rb: 'Reveal the country',
     reveal: `<small>This is</small><b>${flg(c, 'mini')}${nm(c)}</b>`,
   }),
   spot: c => ({
     wide: true, lay: 'four',
     ask: `<div class="hz"><div class="find">Which country is highlighted?</div><span style="color:var(--muted);font-size:14px">Zoom with + / − or pinch, drag to look around</span></div>${mapHTML()}`,
     choices: shuffle([c, ...others(c, 3, (c.nb || []).map(i => BY[i]))]).map(o => ({ k: o.iso3, h: nm(o) })), ans: [c.iso3],
-    note: `It's ${nm(c)}.`, say: 'name the highlighted country out loud', rb: 'Reveal the country',
+    note: `It's ${inS(c)}.`, say: 'name the highlighted country out loud', rb: 'Reveal the country',
     reveal: `<small>The highlighted country is</small><b>${flg(c, 'mini')}${nm(c)}</b>`,
     init: () => { const api = initMap(() => {}); document.querySelectorAll(`#mapbox [data-i="${c.iso3}"]`).forEach(el => el.classList.add('hl')); api.focus(c.iso3); },
   }),
@@ -2174,7 +2200,7 @@ const QB = {
     return {
       ask: `<div class="hcard">${flg(c)}<div><small style="color:var(--muted)">${open ? 'Name one country that borders' : 'Which of these countries borders'}</small><br><b>${nm(c)}</b></div></div>`,
       choices: shuffle([right, ...wrong]).map(o => ({ k: o.iso3, h: nm(o) })), ans: [...nbs],
-      note: `${nm(c)} borders ${esc(listJoin(list))}.`, say: 'name one neighbour out loud', rb: 'Reveal the neighbours',
+      note: `${atS(c)} borders ${esc(listJoin(list))}.`, say: 'name one neighbour out loud', rb: 'Reveal the neighbours',
       reveal: `<small>${nm(c)} borders ${list.length === 1 ? 'one country' : list.length + ' countries'}</small><b class="nbl">${esc(list.join(' · '))}</b>`,
     };
   },
@@ -2200,7 +2226,7 @@ const QB = {
   capcountry: c => ({
     ask: `<div class="hcard"><span class="kc" style="background:var(--cap);color:var(--capInk)">${ic('h_capq', 28, 2)}</span><div><small style="color:var(--muted)">Which country has this capital?</small><br><b>${esc(c.capital)}</b></div></div>`,
     choices: shuffle([c, ...others(c, 3)]).map(o => ({ k: o.iso3, h: nm(o) })), ans: [c.iso3],
-    note: `${esc(c.capital)} is the capital of ${nm(c)}.`, say: 'name the country out loud', rb: 'Reveal the country',
+    note: `${esc(c.capital)} is the capital of ${inS(c)}.`, say: 'name the country out loud', rb: 'Reveal the country',
     reveal: `<small>${esc(c.capital)} is the capital of</small><b>${flg(c, 'mini')}${nm(c)}</b>`,
   }),
   language: (c, open) => {
@@ -2212,7 +2238,7 @@ const QB = {
     return {
       ask: `<div class="hcard">${flg(c)}<div><small style="color:var(--muted)">${open ? 'Name an official language of' : 'Which language is official in'}</small><br><b>${nm(c)}</b></div></div>`,
       choices: shuffle([right, ...wrong]).map(v => ({ k: v, h: esc(v) })), ans: all,
-      note: one ? `The official language of ${nm(c)} is ${esc(all[0])}.` : `Official languages of ${nm(c)}: ${esc(listJoin(all))}.`,
+      note: one ? `The official language of ${inS(c)} is ${esc(all[0])}.` : `Official languages of ${inS(c)}: ${esc(listJoin(all))}.`,
       say: 'name an official language out loud', rb: 'Reveal the languages',
       reveal: `<small>${one ? 'The official language of' : `${all.length} official languages in`} ${nm(c)}</small><b class="nbl">${esc(all.join(' · '))}</b>`,
     };
@@ -2293,7 +2319,8 @@ function hurdle(p, kind, presetId) {
     const thinking = bot ? `<p class="cpusay" id="cpusay">${esc(pl.name)} is thinking<span class="think" aria-hidden="true"><i></i><i></i><i></i></span></p>` : '';
     const Q = QB[kind] ? QB[kind](c, open) : null;
     const head = `<div class="hz" data-kind="${kind}" data-q="${id}"${Q && Q.data ? Q.data : ''}><span class="badge" style="background:var(--${T.g});color:var(--${T.g}Ink)">${ic(T.i, 18, 2.2)} ${T.n}</span><span style="display:inline-flex;align-items:center;gap:8px;font-weight:700"><span class="sw" style="width:22px;height:22px;background:${pc.c}"></span>${esc(pl.name)}${cpuTag(pl)}</span></div>`;
-    const tail = `<div class="res" id="hres" aria-live="polite"></div><button class="btn" id="hgo" hidden>Continue</button>`;
+    const stakes = !bot && (pl.hurdles || 0) < 2 ? `<span class="stakes">${S.mode === 'collect' ? 'Right: the hurdle is yours. Wrong: your pawn stops here.' : 'Right: your pawn moves on. Wrong: it stops here.'}</span>` : '';   // for each player's first two hurdles, where the result appears later
+    const tail = `<div class="res" id="hres" aria-live="polite">${stakes}</div><button class="btn" id="hgo" hidden>Continue</button>`;
     let done = false, timer = null, onTimeUp = null;
     const stopT = () => { if (timer) { clearInterval(timer); timer = null; } const tb = $('#tbar'); if (tb) tb.classList.add('stop'); };
     const startT = () => {
@@ -2312,13 +2339,13 @@ function hurdle(p, kind, presetId) {
       if (done) return; done = true; stopT();
       if (S.mv && S.phase === 'moving' && isHost()) { S.mv.res = !!ok; save(); }
       $('#hres').innerHTML = (ok ? (S.mode === 'collect' ? (bot ? `✓ Correct – the hurdle goes to ${esc(pl.name)}: +3 points.` : '✓ Correct – the hurdle is yours: +3 points.') : '✓ Correct – hurdle cleared.') : late ? `⏱ Time's up – ${whose} stops here.` : `✗ Not quite – ${whose} stops here.`) + (det ? ` <span class="det">${det}</span>` : '');
-      $('#hres').style.color = ok ? '#2f9e63' : '#e0533f';
+      $('#hres').style.color = ok ? 'var(--okT)' : 'var(--badT)';
       const go = $('#hgo'); go.hidden = false; refit(); go.focus();
       go.onclick = () => { closeSheet(); resolve(ok); };
       if (bot) setTimeout(() => { if (go.isConnected && !go.hidden) go.click(); }, 2200);
     };
     if (kind === 'map') {
-      openSheet(`${head}<div class="hz"><div class="find">${flg(c)}Find ${esc(c.name)}</div><span style="color:var(--muted);font-size:14px">Click the country · scroll or use + / − to zoom, drag to pan</span></div>
+      openSheet(`${head}<div class="hz"><div class="find">${flg(c)}Find ${esc(c.name)}</div><span style="color:var(--muted);font-size:14px">Tap the country · pinch, scroll or use + / − to zoom, drag to pan</span></div>
         ${thinking}${mapHTML()}${tail}`, true);
       const pickMap = target => {
         if (done || !target) return;
@@ -2861,7 +2888,7 @@ function spectate(req) {
     const fin = ok => {
       if (done) return; done = true; try { unsub && unsub(); } catch (e) {}
       const tx = $('#specTxt'); if (tx) tx.textContent = ok ? `${pl.name} cleared the hurdle.` : `${pl.name}'s pawn stops here.`;
-      const r = $('#hres'); if (r) { r.innerHTML = `${ok ? '✓ Correct' : '✗ Not this time'} <span class="det">– the question was about ${esc(c ? c.name : '')}.</span>`; r.style.color = ok ? '#2f9e63' : '#e0533f'; }
+      const r = $('#hres'); if (r) { r.innerHTML = `${ok ? '✓ Correct' : '✗ Not this time'} <span class="det">– the question was about ${esc(c ? c.name : '')}.</span>`; r.style.color = ok ? 'var(--okT)' : 'var(--badT)'; }
       const sk = $('#specSkip'); if (sk) sk.remove();
       setTimeout(() => { if (document.querySelector(`#sheet [data-spec="${req.n}"]`)) closeSheet(); resolve(ok); }, 1800);
     };
@@ -3050,7 +3077,7 @@ function prResult(ok, note) {
   if (learned) { PS.active = PS.active.filter(x => x !== id); delete PS.due[id]; PS.retry.delete(id); }
   else { PS.due[id] = PS.step + (ok ? 4 : 2); ok ? PS.retry.delete(id) : PS.retry.add(id); }
   $('#prRes').innerHTML = (ok ? '✓ Right' : '✗ Not quite') + (note ? ` <span class="det">${note}</span>` : '');
-  $('#prRes').style.color = ok ? '#2f9e63' : '#e0533f';
+  $('#prRes').style.color = ok ? 'var(--okT)' : 'var(--badT)';
   const dots = n => `<span class="prdots" aria-hidden="true">${Array.from({ length: PR_LEARN }, (_, i) => `<i${i < n ? ' class="on"' : ''}></i>`).join('')}</span>`;
   $('#prInfo').innerHTML = learned ? `${dots(PR_LEARN)}Learned!` : ok ? `${dots(now)}One more right answer and it’s learned.` : 'It’ll come back in a moment.';
   const n = prLearned(k, PS.pool);
@@ -3314,7 +3341,7 @@ $('#sheet').addEventListener('click', e => {
 });
 
 /* ---------- header dialogs ---------- */
-$('#bNew').onclick = () => ONLINE && !ONLINE.host ? openSheet(`<h2>Leave the online game?</h2><p>The others can carry on – the host can play for you.</p><div style="display:flex;gap:10px;margin-top:16px"><button class="btn" id="yLeave">Leave</button><button class="btn ghost" id="nNew">Stay</button></div>`) : openSheet(`<h2>Start a new game?</h2><p>The current game will be lost.</p><div style="display:flex;gap:10px;margin-top:16px"><button class="btn" id="yNew">New game</button><button class="btn ghost" id="nNew">Keep playing</button></div>`);
+$('#bNew').onclick = () => !ONLINE && S && S.phase === 'end' ? (store.del('glob-game4'), goSetup(1)) : ONLINE && !ONLINE.host ? openSheet(`<h2>Leave the online game?</h2><p>The others can carry on – the host can play for you.</p><div style="display:flex;gap:10px;margin-top:16px"><button class="btn" id="yLeave">Leave</button><button class="btn ghost" id="nNew">Stay</button></div>`) : openSheet(`<h2>Start a new game?</h2><p>The current game will be lost.</p><div style="display:flex;gap:10px;margin-top:16px"><button class="btn" id="yNew">New game</button><button class="btn ghost" id="nNew">Keep playing</button></div>`);
 $('#sheet').addEventListener('click', e => {
   if (e.target.id === 'yNew') { closeSheet(); store.del('glob-game4'); goSetup(1); }
   if (e.target.id === 'yLeave') { closeSheet(); leaveOnline(); }
@@ -3330,15 +3357,7 @@ $('#bStyle').onclick = () => {
   $('#sheet .styles').onclick = e => { const b = e.target.closest('[data-pal]'); if (!b) return; setPal(b.dataset.pal, true); document.querySelectorAll('#sheet .stl').forEach(x => x.setAttribute('aria-pressed', x.dataset.pal === PAL)); };
 };
 $('#bRules').onclick = () => openSheet(L18.lang === 'de' && DEM ? DEM.rules(D ? D.countries.length : 197, D ? D.categories.length : 48) : `<button class="btn ghost x">Close</button><h2>How to play</h2><div class="rules-t">
-  <p>On the start screen, choose which <b>countries</b> and <b>categories</b> to play with – all of them, a preset or your own list.</p>
-  <h3>Online</h3>
-  <p>Tap <b>Play online</b> on the start screen. One device hosts: it chooses the settings, shows a 4-character room code and starts the game; friends join with that code from their own devices – several players can share a device. Each player tips and answers hurdles on their own device while the others watch; the host taps Reveal, Move pawns and Next round. If a device drops out, the host can play for that player. Online play needs a free Firebase project (see the setup guide).</p>
-  <h3>CPU players</h3>
-  <p>On the Game mode step, any player can be switched to a CPU – easy, medium, hard or expert. CPUs place their tip and answer their hurdles by themselves (always as multiple choice, with no time limit); you see what they picked. At least one player has to be human, who taps Reveal, Move pawns and Next round. Undo goes back to the last human tip.</p>
-  <h3>Three ways to play</h3>
-  <p><b>Race to the finish:</b> every player has to clear each hurdle themselves. The first pawn to reach space 30 wins – there is no round limit. If several get there in the same round, the one with the most points left over wins.</p>
-  <p><b>Hurdle hunt:</b> a hurdle cleared by one player is gone for everyone and worth 3 points to that player. Pawns run round the board: after 30 they carry on at Start. When every hurdle has been taken, a fresh set appears. After the chosen number of rounds, the most points win (spaces moved + 3 per hurdle).</p>
-  <p><b>No hurdles:</b> no quiz questions – only the tips move the pawns. Without a round limit, the first pawn to reach space 30 wins. With a round limit, the pawn furthest ahead after the last round wins; reaching 30 earlier still ends the game.</p>
+  <p>Guess how the countries on the table rank: who has the most people, the highest mountain, the warmest weather? The closer your tip, the further your pawn moves. Hurdles on the track are quiz questions – and the first pawn on space 30 wins.</p>
   <h3>A round</h3>
   <ol><li><b>Countries</b> are laid out – one per player, but at least four (experts: always six). Only countries with a figure for the round's category are drawn.</li>
   <li>A <b>category</b> is revealed.</li>
@@ -3347,8 +3366,18 @@ $('#bRules').onclick = () => openSheet(L18.lang === 'de' && DEM ? DEM.rules(D ? 
   <li><b>Score</b>: exact 3, one off 2, two off 1. Pawns move one space per point, in turn order.</li></ol>
   <h3>Hurdles</h3><p>A pawn can't pass a hurdle it hasn't cleared yet. The symbol on the space shows the type of question, always about a fresh country from the hurdle deck: <b style="color:var(--mapFg)">maps &amp; shapes</b> – find the country on the map, name a highlighted country, name a country from its outline; <b style="color:var(--flagFg)">flags</b> – pick the right flag or name the country of a flag; <b style="color:var(--capFg)">knowledge</b> – capital, the country of a capital, a neighbouring country, an official language, the currency, which of two countries ranks higher in a category, and the odd one out of four. On the start screen you choose which types are in play. Above every map, buttons zoom to a continent and then to a part of it. Answers are multiple choice or <b>Expert</b> – for all types, or set per type. With Expert answers there are no choices: say the answer out loud, tap Reveal, and the table judges right or wrong (Find on the map, Pick the flag, Higher or lower and Odd one out always stay tap-to-answer). With a time limit, a bar counts down – when it runs out, the answer counts as wrong. Right: the hurdle is cleared (race) or taken for 3 points (hurdle hunt) and the move goes on. Wrong: stop in front of it and lose the rest of the move – next round brings a new try. In a race, every hurdle stays on the board for the other players.</p>
   <p>You can choose a separate set of countries for the hurdle questions on the start screen.</p>
-  <h3>History</h3><p>Every game played to the end is saved: <b>History</b> in the header shows all games and a page per player – wins, win rate, tip accuracy by category, hurdles by type, results against the CPU and head-to-head records. Players are matched by name. The history is shared through your Firebase project, so every device that uses your game page sees the same list; without internet, games wait on the device and upload later.</p>
+  <h3>Three ways to play</h3>
+  <p><b>Race to the finish:</b> every player has to clear each hurdle themselves. The first pawn to reach space 30 wins – there is no round limit. If several get there in the same round, the one with the most points left over wins.</p>
+  <p><b>Hurdle hunt:</b> a hurdle cleared by one player is gone for everyone and worth 3 points to that player. Pawns run round the board: after 30 they carry on at Start. When every hurdle has been taken, a fresh set appears. After the chosen number of rounds, the most points win (spaces moved + 3 per hurdle).</p>
+  <p><b>No hurdles:</b> no quiz questions – only the tips move the pawns. Without a round limit, the first pawn to reach space 30 wins. With a round limit, the pawn furthest ahead after the last round wins; reaching 30 earlier still ends the game.</p>
+  <h3>Countries and categories</h3>
+  <p>In the game setup, choose which <b>countries</b> and <b>categories</b> to play with – all of them, a preset or your own list.</p>
+  <h3>CPU players</h3>
+  <p>On the Game mode step, any player can be switched to a CPU – easy, medium, hard or expert. CPUs place their tip and answer their hurdles by themselves (always as multiple choice, with no time limit); you see what they picked. At least one player has to be human, who taps Reveal, Move pawns and Next round. Undo goes back to the last human tip.</p>
+  <h3>Online</h3>
+  <p>Tap <b>Play online</b> on the start screen. One device hosts: it chooses the settings, shows a 4-character room code and starts the game; friends join with that code from their own devices – several players can share a device. Each player tips and answers hurdles on their own device while the others watch; the host taps Reveal, Move pawns and Next round. If a device drops out, the host can play for that player. Online play needs a free Firebase project (see the setup guide).</p>
   <h3>Practice</h3><p>Tap <b>Practice</b> on the start screen to learn one hurdle type on your own – capitals, flags, the map and more – for the whole world, a continent or smaller parts such as Central Europe, the Caribbean or the Middle East (pick several to combine them). On the map you start zoomed in on your choice, with the countries outside it dimmed. Answer by multiple choice or say it and reveal. A wrong answer comes back a couple of questions later; two right answers in a row and the country counts as learned. Progress is kept on this device.</p>
+  <h3>History</h3><p>Every game played to the end is saved: <b>History</b> in the header shows all games and a page per player – wins, win rate, tip accuracy by category, hurdles by type, results against the CPU and head-to-head records. Players are matched by name. The history is shared through your Firebase project, so every device that uses your game page sees the same list; without internet, games wait on the device and upload later.</p>
 
   <p style="color:var(--muted);font-size:14px">Figures: World Bank 2024–2025, IMF, CIA World Factbook, World Resources Institute (coastlines), UN Tourism, Global Carbon Project, CRU climate data, Our World in Data, Smithsonian Global Volcanism Program. ${D ? D.countries.length : 197} countries and ${D ? D.categories.length : 48} categories; the Classic set and 2026 edition match the print-and-play cards.</p></div>`);
 let sortKey = 'name', sortDir = 1;
@@ -3361,7 +3390,7 @@ function deckTable(q = '') {
 }
 $('#bDeck').onclick = () => {
   if (!D) return;
-  openSheet(`<button class="btn ghost x">Close</button><h2>All ${D.countries.length} countries</h2><input class="search" id="dq" placeholder="Search country or capital" aria-label="Search"><div class="dwrap" id="dwrap">${deckTable()}</div><p style="color:var(--muted);font-size:13px;margin-top:8px">Click a column to sort. – means no reliable figure; that country sits out rounds of that category.</p>`);
+  openSheet(`<button class="btn ghost x">Close</button><h2>All ${D.countries.length} countries</h2><input class="search" id="dq" placeholder="Search country or capital" aria-label="Search"><div class="dwrap" id="dwrap">${deckTable()}</div><p style="color:var(--muted);font-size:13px;margin-top:8px">Tap a column to sort. – means no reliable figure; that country sits out rounds of that category.</p>`);
   $('#dq').oninput = () => { $('#dwrap').innerHTML = deckTable($('#dq').value); };
   $('#dwrap').onclick = e => { const th = e.target.closest('th'); if (!th) return; const k = th.dataset.k; if (sortKey === k) sortDir = -sortDir; else { sortKey = k; sortDir = k === 'name' ? 1 : -1; } $('#dwrap').innerHTML = deckTable($('#dq').value); };
 };

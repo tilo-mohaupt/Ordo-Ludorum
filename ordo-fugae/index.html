@@ -29,7 +29,7 @@
    IDEA: a printed card game: event cards with the year hidden on the back, laid into a timeline.
    PICTURE: the drawn card beside your timeline; gaps between cards are where you place it.
    COLOUR and TYPE: Ordo Mundi's three styles – Mediterranean, Night flight, Swiss modern. Inter for all years and numbers. */
-:root,:root[data-pal=med]{color-scheme:light;--bg:#efe2cf;--ink:#2e2a24;--panel:#fbf4ea;--line:#d9c3a2;--muted:#6a5a46;--title:#1e4d6b;--head:#1e4d6b;--headInk:#fff;--headLine:rgba(255,255,255,.35);--card:#fffdf8;--cardInk:#1e4d6b;--cardLine:#ead9bf;--cardMuted:#6a5a46;--btn:#b5502f;--btnInk:#fff;--chipOn:#1e4d6b;--chipOnInk:#fff;--ctl:#1e4d6b;--accent:#1e4d6b;--accentInk:#fff;--field:#fffdf8;--now:rgba(30,77,107,.08);--focus:#d9a841;--ok:#2f8a57;--bad:#c8462f;--coin:#d9a841;--coinInk:#3a2a05;--coinRim:#a87a1c;--slot:rgba(30,77,107,.28);--r:18px;--rs:10px;--rb:14px;--shadow:0 8px 22px rgba(94,64,32,.16);--display:'DM Serif Display',Georgia,serif;--dw:400;--num:Inter,system-ui,sans-serif;--nw:800}
+:root,:root[data-pal=med]{color-scheme:light;--bg:#efe2cf;--ink:#2e2a24;--panel:#fbf4ea;--line:#d9c3a2;--muted:#6a5a46;--title:#1e4d6b;--head:#1e4d6b;--headInk:#fff;--headLine:rgba(255,255,255,.35);--card:#fffdf8;--cardInk:#1e4d6b;--cardLine:#ead9bf;--cardMuted:#6a5a46;--btn:#b5502f;--btnInk:#fff;--chipOn:#1e4d6b;--chipOnInk:#fff;--ctl:#1e4d6b;--accent:#1e4d6b;--accentInk:#fff;--field:#fffdf8;--now:rgba(30,77,107,.08);--focus:#d9a841;--ok:#1f7246;--bad:#b93a22;--coin:#d9a841;--coinInk:#3a2a05;--coinRim:#a87a1c;--slot:rgba(30,77,107,.28);--r:18px;--rs:10px;--rb:14px;--shadow:0 8px 22px rgba(94,64,32,.16);--display:'DM Serif Display',Georgia,serif;--dw:400;--num:Inter,system-ui,sans-serif;--nw:800}
 :root[data-pal=night]{color-scheme:dark;--bg:#0e1624;--ink:#e8eef6;--panel:#162235;--line:#2a3b55;--muted:#9cadc4;--title:#e8eef6;--head:#0a1019;--headInk:#e8eef6;--headLine:rgba(232,238,246,.3);--card:#1c2a41;--cardInk:#f1f5fb;--cardLine:#30466a;--cardMuted:#a8b8cf;--btn:#5eead4;--btnInk:#06221f;--chipOn:#5eead4;--chipOnInk:#06221f;--ctl:#5eead4;--accent:#5eead4;--accentInk:#06221f;--field:#101b2b;--now:rgba(255,255,255,.07);--focus:#f472b6;--ok:#34c47c;--bad:#f0705a;--coin:#fbbf24;--coinInk:#2a1d00;--coinRim:#b4860f;--slot:rgba(94,234,212,.35);--r:16px;--rs:10px;--rb:12px;--shadow:0 10px 28px rgba(0,0,0,.45);--display:'Space Grotesk',Inter,sans-serif;--dw:700;--num:'Space Grotesk',Inter,sans-serif;--nw:700}
 :root[data-pal=swiss]{color-scheme:light;--bg:#f1f2f5;--ink:#0f1a3a;--panel:#fff;--line:#d5d9e2;--muted:#4f5870;--title:#1b4fd1;--head:#1b4fd1;--headInk:#fff;--headLine:rgba(255,255,255,.4);--card:#fff;--cardInk:#0f1a3a;--cardLine:#dde1ea;--cardMuted:#4f5870;--btn:#e3262f;--btnInk:#fff;--chipOn:#1b4fd1;--chipOnInk:#fff;--ctl:#1b4fd1;--accent:#e3262f;--accentInk:#fff;--field:#fff;--now:rgba(27,79,209,.07);--focus:#e3262f;--ok:#14804a;--bad:#e3262f;--coin:#f2b705;--coinInk:#0f1a3a;--coinRim:#b38700;--slot:rgba(27,79,209,.3);--r:4px;--rs:3px;--rb:4px;--shadow:0 1px 3px rgba(15,26,58,.1);--display:Inter,system-ui,sans-serif;--dw:800;--num:Inter,system-ui,sans-serif;--nw:800}
 *{box-sizing:border-box;min-width:0}
@@ -56,8 +56,11 @@ header h1{font-size:26px;letter-spacing:-.3px;margin-right:auto;display:flex;ali
 header .hb{min-height:40px;padding:0 14px;border-radius:10px;border:1.5px solid var(--headLine);background:transparent;color:var(--headInk);font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
 header .round{font-weight:600;font-size:14px;opacity:.85}
 header .hb .ico{display:none}
+@media(max-width:900px){header{gap:8px}header .hb{padding:0 11px}header #hAll .lbx{display:none}header #hAll .ico{display:inline-flex}}
+@media(max-width:800px){header h1{font-size:23px;gap:8px}header .hb{padding:0 10px}}
 @media(max-width:600px){header h1{font-size:21px}header .hb{padding:0 10px;min-width:40px;justify-content:center}header .hb .lbx{display:none}header .hb .ico{display:inline-flex}}
-@media(max-width:480px){header h1 .htx{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}header #hAll{display:none}header{gap:6px;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}header h1{font-size:19px;gap:7px}header .hb{min-width:38px;padding:0 8px}}
+@media(max-width:480px){header h1 .htx{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}header{gap:6px;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}header h1{font-size:19px;gap:7px}header .hb{min-width:40px;padding:0 8px}}
+@media(max-width:374px){header{gap:4px}header .hb{min-width:36px;padding:0 6px}}
 main{padding-bottom:env(safe-area-inset-bottom)}
 
 /* intro */
@@ -94,6 +97,7 @@ main{padding-bottom:env(safe-area-inset-bottom)}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .chip{min-width:48px;min-height:44px;border-radius:var(--rb);border:1.5px solid var(--line);background:transparent;color:inherit;font-weight:700;font-size:17px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .chip[aria-pressed=true]{background:var(--chipOn);border-color:var(--chipOn);color:var(--chipOnInk)}
+.chip[aria-pressed=true] .sw{box-shadow:0 0 0 2px var(--chipOnInk)}
 .chips.sm .chip{font-size:15px}
 .chip small{font-weight:500;opacity:.75}
 .chip .kc{width:24px;height:24px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;flex:none;background:var(--k);color:var(--ki)}
@@ -136,10 +140,10 @@ main{padding-bottom:env(safe-area-inset-bottom)}
 .tc .yr small.bc{font-size:.4em;margin-left:3px}.mc .yr small.bc{font-size:.36em;margin-left:4px}
 .mc .yr small{font-size:.45em;margin-left:3px}
 .tc .yr .ca{display:block;font-size:.42em;font-weight:700;letter-spacing:.02em;margin-bottom:2px;color:var(--cardMuted)}
-.tc .tt{font:var(--dw) calc(var(--cw)*.118)/1.18 var(--display);padding:calc(var(--cw)*.06) 7px 7px;flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.tc .tt span{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+.tc .tt{font:var(--dw) max(9.8px,calc(var(--cw)*.118))/1.18 var(--display);padding:calc(var(--cw)*.06) 7px 7px;flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.tc .tt span{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:10 4 4;-webkit-hyphenate-limit-before:4;-webkit-hyphenate-limit-after:4;overflow-wrap:break-word}
 .tl .tc,.peek .tc{--cw:inherit}
-.tc.lw .tt{font-size:calc(var(--cw)*.1)}
+.tc.lw .tt{font-size:max(9.5px,calc(var(--cw)*.1))}
 .tc .q{font:var(--nw) calc(var(--cw)*.3)/1 var(--num);margin:auto;color:var(--cardMuted);opacity:.6}
 .tc.pend .face{box-shadow:0 0 0 4px var(--pc,var(--focus)),0 14px 28px rgba(0,0,0,.28)}
 .tc.pend{transform:translateY(-6px);animation:pop .25s ease-out}
@@ -159,7 +163,7 @@ button.tc{cursor:pointer}
 .mc .cin{position:absolute;inset:0;transition:transform .65s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
 .mc .face{border-radius:var(--r)}
 .mc .band{font:700 13px Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;height:44px}
-.mc .tt{font:var(--dw) clamp(19px,2vw,23px)/1.15 var(--display);padding:14px 14px 6px;flex:1;display:flex;align-items:center;justify-content:center;text-align:center;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+.mc .tt{font:var(--dw) clamp(19px,2vw,23px)/1.15 var(--display);padding:14px 14px 6px;flex:1;display:flex;align-items:center;justify-content:center;text-align:center;hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:10 4 4;-webkit-hyphenate-limit-before:4;-webkit-hyphenate-limit-after:4;overflow-wrap:break-word}
 .mc .q{font:var(--nw) 44px/1 var(--num);color:var(--cardMuted);opacity:.45;text-align:center;margin:0 0 18px;letter-spacing:.06em}
 .mc .yr{font:var(--nw) 46px/1 var(--num);text-align:center;margin:16px 6px 2px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .mc .yr .ca{display:block;font-size:14px;font-weight:700;color:var(--cardMuted);letter-spacing:.02em;margin-bottom:4px}
@@ -231,6 +235,12 @@ button.tc{cursor:pointer}
 .think{display:inline-flex;gap:4px;margin-left:6px;vertical-align:middle}.think i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.3;animation:th 1s infinite}.think i:nth-child(2){animation-delay:.15s}.think i:nth-child(3){animation-delay:.3s}
 @keyframes th{50%{opacity:1}}
 .res{font-weight:700}
+/* a PC has the room: bigger timeline cards while the line is short */
+@media(min-width:1240px){.board>.tl.few{--cw:124px}}
+/* phones: full-width buttons within reach of the thumb, the way out of a decision last */
+@media(max-width:600px){.tl .tc .tt{line-height:1.14;padding:3px 5px 5px}.ctrl .btns{width:100%;gap:8px;order:2}.ctrl .btns .btn{flex:1 1 auto;padding:0 12px;white-space:nowrap}.ctrl .chl{order:1}
+.wnav{gap:8px 10px;padding:10px 0 calc(10px + env(safe-area-inset-bottom))}.wnav .wwarn{flex:1 1 100%}.wnav .btn{flex:1 1 auto;padding:0 18px}.wnav .btn:last-child{flex-grow:3}
+.seg{display:flex;flex-wrap:nowrap}.seg button{flex:1 1 auto;padding:4px 8px;font-size:13.5px;line-height:1.2}}
 .res .ok{color:var(--ok)}.res .bad{color:var(--bad)}
 @media(max-width:900px){.stage{grid-template-columns:1fr}.deckcol{position:static;flex-direction:row;align-items:flex-start;justify-content:center;gap:18px}.mc{--cw:170px}.dside{align-items:stretch;max-width:300px;flex:1}.deckcol .left{text-align:left}}
 @media(max-width:600px){.tl{--cw:78px;row-gap:18px}.tl.pick .gp,.tl.wide .gp{width:38px}.gp{width:8px}.deckcol{gap:12px}.mc{--cw:134px}.mc .band{height:32px;font-size:11px}.mc .band span{display:none}.mc .tt{font-size:15.5px;padding:8px 8px 4px}.mc .q{font-size:26px;margin-bottom:10px}.mc .yr{font-size:30px;margin-top:8px}.mc .bk .tt{font-size:13px;padding:4px 8px 2px}.mc .fx{font-size:11.5px;line-height:1.3;padding:2px 8px 8px}.acts{gap:6px}.acts .btn,.guess{min-height:44px;font-size:14px;padding:0 10px}.pchip{flex-basis:140px;min-height:46px;padding:4px 8px 4px 6px;gap:7px}.pchip .sw{width:20px;height:20px;border-radius:6px}.pchip .nm{font-size:14px;min-width:44px}.pchip .nm small{font-size:11.5px}.pchip .cnt small{display:none}.pchip .coins .coin+.coin{display:none}.pchip .coins .cn{display:inline}.ctrl{gap:8px}.chb{min-height:40px}.pchip .cnt{font-size:17px}.board{padding:12px 10px 18px}.ctrl .btn{flex:1}}
@@ -369,6 +379,14 @@ textarea#fbcfg{width:100%;min-height:130px;border-radius:10px;border:1.5px solid
 .ov-lines line{stroke:var(--pc);stroke-width:2.2;stroke-dasharray:6 5;vector-effect:non-scaling-stroke;stroke-linecap:round}
 .lb{fill:var(--panel);stroke:var(--line);stroke-width:1}
 .lt{font:700 11.5px Inter,system-ui,sans-serif;fill:var(--ink);font-variant-numeric:tabular-nums}
+/* continent buttons above the map (Ordo Locorum, Ordo Fugae) */
+.zbar{display:flex;gap:6px;margin:0 0 8px;overflow-x:auto;scrollbar-width:none}
+.zbar::-webkit-scrollbar{display:none}
+.zb{flex:1 0 auto;min-height:36px;padding:0 12px;border-radius:var(--rb);border:1.5px solid var(--line);background:transparent;color:inherit;font-weight:700;font-size:13.5px}
+.zb[aria-pressed=true]{background:var(--chipOn);border-color:var(--chipOn);color:var(--chipOnInk)}
+.stage.loc .zb{min-height:40px}.zbar.off{visibility:hidden}
+/* phones: the continent buttons take the place of the heading (the bar below names the player), and + and − sit in the empty corner beside the globe, not on top of East Asia */
+@media(max-width:600px){.stage.loc .bhead{display:none}.stage.loc .zbar{gap:4px;margin-bottom:6px}.stage.loc .zb{padding:0 4px;font-size:13px}.stage.loc .zbar.off{display:none}.stage.loc .zoom{top:auto;right:auto;left:5px;bottom:5px;flex-direction:row;gap:5px}.stage.loc .zoom [data-z=all]{display:none}.stage.loc .mapwrap:has(.handover:not([hidden])){min-height:228px}}
 .hc{fill:color-mix(in srgb,var(--pc) 14%,transparent);stroke:var(--pc);stroke-width:2.2;stroke-dasharray:7 6;vector-effect:non-scaling-stroke}
 .num circle{fill:var(--btn);stroke:#fff;stroke-width:2}
 .num text{font:800 12px Inter,system-ui,sans-serif;fill:var(--btnInk)}
@@ -407,7 +425,7 @@ textarea#fbcfg{width:100%;min-height:130px;border-radius:10px;border:1.5px solid
 .hintline b{font-family:var(--num);font-weight:var(--nw)}
 .pchip .st{font:var(--nw) 14px var(--num);padding:2px 7px;border-radius:8px;display:inline-flex;align-items:center}
 .pchip .st.ok{background:var(--ok);color:#fff;padding:3px 4px}
-.pchip .st.rp{background:var(--pc);color:#fff}
+.pchip .st.rp{background:var(--pc);color:var(--pt,#fff)}
 .pchip.won{border-color:var(--ok);box-shadow:inset 0 0 0 2px var(--ok)}
 .results{width:100%;display:flex;flex-direction:column;gap:6px}
 .rrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;padding:7px 9px;border-radius:var(--rb);background:var(--panel);border:1.5px solid var(--line)}
@@ -450,7 +468,7 @@ textarea#fbcfg{width:100%;min-height:130px;border-radius:10px;border:1.5px solid
 .wonl{margin:0;padding-left:18px}.wonl li{margin:4px 0}.wonl small{color:var(--muted)}
 
 @media(max-width:900px){.stage.loc{grid-template-columns:1fr}.stage.loc .deckcol{position:static}.stage.loc .mc.loc{height:calc(var(--cw)*1.56)}.mc.loc .bk .yr{font-size:38px;margin-top:10px}.mc.loc .plc{font-size:13px}.mc.loc .bk .tt{font-size:14px}.mc.loc .fx{font-size:12px;padding:2px 10px 10px}}
-@media(max-width:600px){.stage.loc .board{padding:10px 8px 12px}.zoom{right:6px;top:6px;gap:4px}.zoom button{width:36px;height:36px}.hints .btn{min-height:40px;font-size:13.5px}.rrow{padding:5px 7px;gap:6px}.rrow .rp b{font-size:18px}.rkey{display:none}.stage.loc .bhead h3{font-size:18px}.hintline{font-size:13px;padding:6px 8px}.mc.loc .ww{margin-bottom:10px}.mc.loc .ww svg{width:16px;height:16px}.mc.loc .plc{font-size:11.5px;padding:0 6px}.mc.loc .bk .yr{margin-top:8px}.mc.loc .bk .tt{font-size:12px;padding:4px 8px 1px}.mc.loc .fx{font-size:11px}.hocard{padding:16px}.hocard b{font-size:21px}}
+@media(max-width:600px){.stage.loc .board{padding:10px 8px 12px}.zoom{right:6px;top:6px;gap:4px}.zoom button{width:36px;height:36px}.hints .btn{min-height:40px;font-size:13.5px}.rrow{padding:5px 7px;gap:6px}.rrow .rp b{font-size:18px}.rkey{display:none}.stage.loc .bhead h3{font-size:18px}.hintline{font-size:13px;padding:6px 8px}.mc.loc .ww{margin-bottom:10px}.mc.loc .ww svg{width:16px;height:16px}.mc.loc .plc{font-size:11.5px;padding:0 6px}.mc.loc .bk .yr{margin-top:8px}.mc.loc .bk .tt{font-size:12px;padding:4px 8px 1px}.mc.loc .fx{font-size:11px}.handover{padding:8px}.hocard{padding:12px 14px;gap:7px}.hocard .sw{width:30px;height:30px;border-radius:9px}.hocard b{font-size:21px}.hocard span{font-size:14px;line-height:1.35}}
 
 /* Ordo Fugae – on top of game.css (Ordo Temporum) and locorum.css (the map board of Ordo Locorum).
    VOICE: game night at the kitchen table – a travel board with pawns, dashed ferry lines and a case file of clues.
@@ -548,10 +566,6 @@ textarea#fbcfg{width:100%;min-height:130px;border-radius:10px;border:1.5px solid
 .inset .iv{fill:color-mix(in srgb,var(--accent) 10%,transparent);stroke:var(--accent)}
 .inset .iw{stroke:#fff}.inset .iff{fill:var(--fug);stroke:#fff}
 .inset .is{fill:none;stroke:var(--fug)}.inset .isd{fill:var(--fug);stroke:none}
-.zbar{display:flex;gap:6px;margin:0 0 8px;overflow-x:auto;scrollbar-width:none}
-.zbar::-webkit-scrollbar{display:none}
-.zb{flex:1 0 auto;min-height:36px;padding:0 12px;border-radius:var(--rb);border:1.5px solid var(--line);background:transparent;color:inherit;font-weight:700;font-size:13.5px}
-.zb[aria-pressed=true]{background:var(--chipOn);border-color:var(--chipOn);color:var(--chipOnInk)}
 .fhead{flex:1 1 220px;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--muted);margin-top:4px}
 .fbr{flex-basis:100%;height:0;margin:-3px 0}
 .opts .nofly{flex-basis:100%;display:flex;align-items:center;gap:6px}.nofly svg{flex:none}
@@ -584,7 +598,7 @@ textarea#fbcfg{width:100%;min-height:130px;border-radius:10px;border:1.5px solid
 .clog li.dbl{margin-bottom:-3px}
 .offer{display:flex;flex-direction:column;gap:8px}
 .obtn{border:0;background:none;padding:0;text-align:left;display:flex;flex-direction:column;gap:3px;border-radius:var(--rb)}
-.obtn small{font-size:12.5px;color:var(--muted);padding-left:6px}
+.obtn>small{font-size:12.5px;color:var(--muted);padding-left:6px}
 .obtn:hover .clue,.obtn:focus-visible .clue{border-color:var(--fug);box-shadow:inset 0 0 0 1.5px var(--fug)}
 .asks{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .abtn{display:flex;align-items:center;gap:8px;min-height:44px;padding:5px 10px 5px 6px;border-radius:var(--rb);border:1.5px solid var(--line);background:var(--panel);text-align:left;font-size:14px;font-weight:600;line-height:1.25}
@@ -879,6 +893,7 @@ window.I18N_DE = Object.assign(window.I18N_DE || {}, {
 });
 // The rules in German, drawn as a whole (the English rules are built in fugae_ui.js).
 window.FUGAE_RULES_DE = (sight, seas, hubs) => `<h2>So wird gespielt</h2>
+  <p>Ein Phantom reist heimlich von Land zu Land. Die Jäger bekommen jede Runde einen Hinweis und ziehen ihre Figuren. Ihr fangt das Phantom, wenn eine Figur in sein Land zieht – gelingt das bis zur letzten Runde nicht, entkommt es. Im Routenrennen plant stattdessen jeder den kürzesten Weg zwischen zwei Ländern.</p>
   <h3>Reisen</h3><ul>
     <li>Ein Zug ist eine Etappe: über eine <b>Landgrenze</b>, mit einer <b>Fähre</b> (oder durch einen Tunnel, über eine Brücke – die gestrichelten Linien auf der Weltkarte) oder mit einem <b>Flug</b>.</li>
     <li>Flüge gehen von den <b>Drehkreuzen</b> (den Flugzeug-Symbolen) zu jedem anderen Drehkreuz. Jedes andere Land fliegt zu seinen zwei nächsten Drehkreuzen. So überquert man Ozeane – und nur so erreicht man Länder wie Australien, Kuba oder Madagaskar.</li>
@@ -1039,7 +1054,7 @@ window.FUGAE_RULES_DE = (sight, seas, hubs) => `<h2>So wird gespielt</h2>
 .lang-b svg{width:24px;height:16px;display:block;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
 .lang-b[aria-pressed=true]{opacity:1;background:rgba(255,255,255,.2)}
 .lang-b:hover{opacity:.85}.lang-b:focus-visible{outline:3px solid var(--focus,#d9a841);outline-offset:1px}
-@media(max-width:480px){.lang-b{width:32px}.lang-b svg{width:21px;height:14px}}`;
+@media(max-width:480px){.lang-b{width:36px}.lang-b svg{width:21px;height:14px}}`;
   const listeners = [];
   function setLang(k) {
     if (k !== 'en' && k !== 'de') return;
@@ -1719,6 +1734,7 @@ const minPlayers = () => setup.mode === 'solo' ? 1 : setup.mode === 'chase' && s
 
 // the history matches players by name, so two "Ana"s in one game become "Ana" and "Ana 2" (as in Ordo Mundi)
 function uniqNames(list) { const seen = new Set(); return list.map(n => { let m = n, i = 2; while (seen.has(hKey(m))) m = n.slice(0, 14).trim() + ' ' + i++; seen.add(hKey(m)); return m; }); }
+const andList = l => l.length < 2 ? String(l[0] ?? '') : l.slice(0, -1).join(', ') + (DEu() ? ' und ' : ' and ') + l[l.length - 1];
 function dupHint() {
   const el = $('#dupHint'); if (!el) return;
   const rem = remoteSeats(), raw = Array.from({ length: setup.n + rem.length }, (_, i) => seatName(i, rem)), u = uniqNames(raw), i = u.findIndex((n, j) => n !== raw[j]);
@@ -2074,7 +2090,7 @@ function renderSetup() {
       ${setup.role === 'turns' ? `<p class="hint" style="margin-top:10px">Every player is the fugitive once, in seat order. Points: one per round survived, plus 3 for getting away.</p>` : ''}</section>
     <section><p class="lbl">Map</p>${arenaChips}<p class="hint">${setup.arena === 'world' ? 'Flights: 4 for the fugitive. The hunter pawns start with none – every sighting gives each pawn one, at most 2.' : `Flights: ${ff} for the fugitive, ${hf} for each hunter pawn. In a continent game only its countries and hub airports count.`}</p></section>
     <section><p class="lbl">Clues</p>${cards(CLUES, 'clue')}
-      <p class="hint" style="margin-top:10px">At the start of rounds ${SIGHT.filter(r => r <= setup.rounds).join(', ')} the fugitive is seen: the hunters learn the country. Then the fugitive moves on before they do.</p></section>
+      <p class="hint" style="margin-top:10px">At the start of rounds ${andList(SIGHT.filter(r => r <= setup.rounds))} the fugitive is seen: the hunters learn the country. Then the fugitive moves on before they do.</p></section>
     <section><div class="row2">
       <div><p class="lbl">Rounds</p><div class="chips sm" id="rChips">${ROUNDS.map(k => `<button class="chip" data-rounds="${k}" aria-pressed="${setup.rounds === k}">${k}</button>`).join('')}</div></div>
       <div><p class="lbl">Hunter pawns</p><div class="chips sm" id="pChips">${PAWNS.map(k => `<button class="chip" data-pawns="${k}" aria-pressed="${setup.pawns === k}">${k}</button>`).join('')}</div>
@@ -2662,6 +2678,7 @@ function openRules() {
   const hubsHTML = `<span translate="no">${hubs.map(([a, b]) => `${esc(a)} <small>(${esc(b)})</small>`).join(' · ')}</span>`;
   if (DEu() && window.FUGAE_RULES_DE) { openSheet(`<button class="btn ghost x">Close</button><div translate="no">${window.FUGAE_RULES_DE(SIGHT, seasHTML, hubsHTML)}</div>`); return; }
   openSheet(`<button class="btn ghost x">Close</button><h2>How to play</h2>
+    <p>One fugitive travels in secret from country to country. The hunters get a clue every round and move their pawns. Catch the fugitive by moving a pawn into the same country – if nobody does before the last round, the fugitive escapes. In the route race, everyone plans the shortest way between two countries instead.</p>
     <h3>Travelling</h3><ul>
       <li>One move is one leg: across a <b>land border</b>, on a <b>ferry</b> (or through a tunnel or over a bridge – the dashed lines on the map), or on a <b>flight</b>.</li>
       <li>Flights go from <b>hub airports</b> (the plane symbols) to every other hub. Every other country flies to its two nearest hubs. That is how you cross oceans – and the only way to reach countries like Australia, Cuba or Madagascar.</li>
@@ -2669,7 +2686,7 @@ function openRules() {
     <h3>The chase</h3><ul>
       <li>The fugitive picks a hiding place that is not next door to a hunter. Then, every round, the fugitive moves first – in secret – and the hunters move their pawns one by one. A pawn may also stay.</li>
       <li>The hunters always see <b>how</b> the fugitive travelled (border, ferry or flight), never <b>where</b>. Instead they get a <b>clue</b> about the country.</li>
-      <li>At the start of rounds ${SIGHT.join(', ')} the fugitive is <b>seen</b>: the hunters learn the country. Then the fugitive moves on in secret, before the hunters move. There is no clue in these rounds – the hunters only see how the fugitive travelled.</li>
+      <li>At the start of rounds ${andList(SIGHT)} the fugitive is <b>seen</b>: the hunters learn the country. Then the fugitive moves on in secret, before the hunters move. There is no clue in these rounds – the hunters only see how the fugitive travelled.</li>
       <li>A hunter who moves into the fugitive’s country makes the catch. The fugitive may not enter a country with a hunter in it – with no way out, the fugitive is cornered.</li>
       <li>Flights are limited, land borders and ferries are free. On the world map the fugitive has 4 flights; the pawns start with none, and every sighting gives each pawn one (at most ${TIXMAX} at a time). On a continent the fugitive has 3 flights and each pawn 1.</li>
       <li>The fugitive also has two <b>night trains</b>: move twice in one round. The hunters see both ways of travelling and get one clue for where the fugitive ends up.</li>

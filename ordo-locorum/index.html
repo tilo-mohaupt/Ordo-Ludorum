@@ -29,7 +29,7 @@
    IDEA: a printed card game: event cards with the year hidden on the back, laid into a timeline.
    PICTURE: the drawn card beside your timeline; gaps between cards are where you place it.
    COLOUR and TYPE: Ordo Mundi's three styles – Mediterranean, Night flight, Swiss modern. Inter for all years and numbers. */
-:root,:root[data-pal=med]{color-scheme:light;--bg:#efe2cf;--ink:#2e2a24;--panel:#fbf4ea;--line:#d9c3a2;--muted:#6a5a46;--title:#1e4d6b;--head:#1e4d6b;--headInk:#fff;--headLine:rgba(255,255,255,.35);--card:#fffdf8;--cardInk:#1e4d6b;--cardLine:#ead9bf;--cardMuted:#6a5a46;--btn:#b5502f;--btnInk:#fff;--chipOn:#1e4d6b;--chipOnInk:#fff;--ctl:#1e4d6b;--accent:#1e4d6b;--accentInk:#fff;--field:#fffdf8;--now:rgba(30,77,107,.08);--focus:#d9a841;--ok:#2f8a57;--bad:#c8462f;--coin:#d9a841;--coinInk:#3a2a05;--coinRim:#a87a1c;--slot:rgba(30,77,107,.28);--r:18px;--rs:10px;--rb:14px;--shadow:0 8px 22px rgba(94,64,32,.16);--display:'DM Serif Display',Georgia,serif;--dw:400;--num:Inter,system-ui,sans-serif;--nw:800}
+:root,:root[data-pal=med]{color-scheme:light;--bg:#efe2cf;--ink:#2e2a24;--panel:#fbf4ea;--line:#d9c3a2;--muted:#6a5a46;--title:#1e4d6b;--head:#1e4d6b;--headInk:#fff;--headLine:rgba(255,255,255,.35);--card:#fffdf8;--cardInk:#1e4d6b;--cardLine:#ead9bf;--cardMuted:#6a5a46;--btn:#b5502f;--btnInk:#fff;--chipOn:#1e4d6b;--chipOnInk:#fff;--ctl:#1e4d6b;--accent:#1e4d6b;--accentInk:#fff;--field:#fffdf8;--now:rgba(30,77,107,.08);--focus:#d9a841;--ok:#1f7246;--bad:#b93a22;--coin:#d9a841;--coinInk:#3a2a05;--coinRim:#a87a1c;--slot:rgba(30,77,107,.28);--r:18px;--rs:10px;--rb:14px;--shadow:0 8px 22px rgba(94,64,32,.16);--display:'DM Serif Display',Georgia,serif;--dw:400;--num:Inter,system-ui,sans-serif;--nw:800}
 :root[data-pal=night]{color-scheme:dark;--bg:#0e1624;--ink:#e8eef6;--panel:#162235;--line:#2a3b55;--muted:#9cadc4;--title:#e8eef6;--head:#0a1019;--headInk:#e8eef6;--headLine:rgba(232,238,246,.3);--card:#1c2a41;--cardInk:#f1f5fb;--cardLine:#30466a;--cardMuted:#a8b8cf;--btn:#5eead4;--btnInk:#06221f;--chipOn:#5eead4;--chipOnInk:#06221f;--ctl:#5eead4;--accent:#5eead4;--accentInk:#06221f;--field:#101b2b;--now:rgba(255,255,255,.07);--focus:#f472b6;--ok:#34c47c;--bad:#f0705a;--coin:#fbbf24;--coinInk:#2a1d00;--coinRim:#b4860f;--slot:rgba(94,234,212,.35);--r:16px;--rs:10px;--rb:12px;--shadow:0 10px 28px rgba(0,0,0,.45);--display:'Space Grotesk',Inter,sans-serif;--dw:700;--num:'Space Grotesk',Inter,sans-serif;--nw:700}
 :root[data-pal=swiss]{color-scheme:light;--bg:#f1f2f5;--ink:#0f1a3a;--panel:#fff;--line:#d5d9e2;--muted:#4f5870;--title:#1b4fd1;--head:#1b4fd1;--headInk:#fff;--headLine:rgba(255,255,255,.4);--card:#fff;--cardInk:#0f1a3a;--cardLine:#dde1ea;--cardMuted:#4f5870;--btn:#e3262f;--btnInk:#fff;--chipOn:#1b4fd1;--chipOnInk:#fff;--ctl:#1b4fd1;--accent:#e3262f;--accentInk:#fff;--field:#fff;--now:rgba(27,79,209,.07);--focus:#e3262f;--ok:#14804a;--bad:#e3262f;--coin:#f2b705;--coinInk:#0f1a3a;--coinRim:#b38700;--slot:rgba(27,79,209,.3);--r:4px;--rs:3px;--rb:4px;--shadow:0 1px 3px rgba(15,26,58,.1);--display:Inter,system-ui,sans-serif;--dw:800;--num:Inter,system-ui,sans-serif;--nw:800}
 *{box-sizing:border-box;min-width:0}
@@ -56,8 +56,11 @@ header h1{font-size:26px;letter-spacing:-.3px;margin-right:auto;display:flex;ali
 header .hb{min-height:40px;padding:0 14px;border-radius:10px;border:1.5px solid var(--headLine);background:transparent;color:var(--headInk);font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
 header .round{font-weight:600;font-size:14px;opacity:.85}
 header .hb .ico{display:none}
+@media(max-width:900px){header{gap:8px}header .hb{padding:0 11px}header #hAll .lbx{display:none}header #hAll .ico{display:inline-flex}}
+@media(max-width:800px){header h1{font-size:23px;gap:8px}header .hb{padding:0 10px}}
 @media(max-width:600px){header h1{font-size:21px}header .hb{padding:0 10px;min-width:40px;justify-content:center}header .hb .lbx{display:none}header .hb .ico{display:inline-flex}}
-@media(max-width:480px){header h1 .htx{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}header #hAll{display:none}header{gap:6px;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}header h1{font-size:19px;gap:7px}header .hb{min-width:38px;padding:0 8px}}
+@media(max-width:480px){header h1 .htx{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}header{gap:6px;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}header h1{font-size:19px;gap:7px}header .hb{min-width:40px;padding:0 8px}}
+@media(max-width:374px){header{gap:4px}header .hb{min-width:36px;padding:0 6px}}
 main{padding-bottom:env(safe-area-inset-bottom)}
 
 /* intro */
@@ -94,6 +97,7 @@ main{padding-bottom:env(safe-area-inset-bottom)}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .chip{min-width:48px;min-height:44px;border-radius:var(--rb);border:1.5px solid var(--line);background:transparent;color:inherit;font-weight:700;font-size:17px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .chip[aria-pressed=true]{background:var(--chipOn);border-color:var(--chipOn);color:var(--chipOnInk)}
+.chip[aria-pressed=true] .sw{box-shadow:0 0 0 2px var(--chipOnInk)}
 .chips.sm .chip{font-size:15px}
 .chip small{font-weight:500;opacity:.75}
 .chip .kc{width:24px;height:24px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;flex:none;background:var(--k);color:var(--ki)}
@@ -136,10 +140,10 @@ main{padding-bottom:env(safe-area-inset-bottom)}
 .tc .yr small.bc{font-size:.4em;margin-left:3px}.mc .yr small.bc{font-size:.36em;margin-left:4px}
 .mc .yr small{font-size:.45em;margin-left:3px}
 .tc .yr .ca{display:block;font-size:.42em;font-weight:700;letter-spacing:.02em;margin-bottom:2px;color:var(--cardMuted)}
-.tc .tt{font:var(--dw) calc(var(--cw)*.118)/1.18 var(--display);padding:calc(var(--cw)*.06) 7px 7px;flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.tc .tt span{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+.tc .tt{font:var(--dw) max(9.8px,calc(var(--cw)*.118))/1.18 var(--display);padding:calc(var(--cw)*.06) 7px 7px;flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.tc .tt span{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:10 4 4;-webkit-hyphenate-limit-before:4;-webkit-hyphenate-limit-after:4;overflow-wrap:break-word}
 .tl .tc,.peek .tc{--cw:inherit}
-.tc.lw .tt{font-size:calc(var(--cw)*.1)}
+.tc.lw .tt{font-size:max(9.5px,calc(var(--cw)*.1))}
 .tc .q{font:var(--nw) calc(var(--cw)*.3)/1 var(--num);margin:auto;color:var(--cardMuted);opacity:.6}
 .tc.pend .face{box-shadow:0 0 0 4px var(--pc,var(--focus)),0 14px 28px rgba(0,0,0,.28)}
 .tc.pend{transform:translateY(-6px);animation:pop .25s ease-out}
@@ -159,7 +163,7 @@ button.tc{cursor:pointer}
 .mc .cin{position:absolute;inset:0;transition:transform .65s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
 .mc .face{border-radius:var(--r)}
 .mc .band{font:700 13px Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;height:44px}
-.mc .tt{font:var(--dw) clamp(19px,2vw,23px)/1.15 var(--display);padding:14px 14px 6px;flex:1;display:flex;align-items:center;justify-content:center;text-align:center;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+.mc .tt{font:var(--dw) clamp(19px,2vw,23px)/1.15 var(--display);padding:14px 14px 6px;flex:1;display:flex;align-items:center;justify-content:center;text-align:center;hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:10 4 4;-webkit-hyphenate-limit-before:4;-webkit-hyphenate-limit-after:4;overflow-wrap:break-word}
 .mc .q{font:var(--nw) 44px/1 var(--num);color:var(--cardMuted);opacity:.45;text-align:center;margin:0 0 18px;letter-spacing:.06em}
 .mc .yr{font:var(--nw) 46px/1 var(--num);text-align:center;margin:16px 6px 2px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .mc .yr .ca{display:block;font-size:14px;font-weight:700;color:var(--cardMuted);letter-spacing:.02em;margin-bottom:4px}
@@ -231,6 +235,12 @@ button.tc{cursor:pointer}
 .think{display:inline-flex;gap:4px;margin-left:6px;vertical-align:middle}.think i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.3;animation:th 1s infinite}.think i:nth-child(2){animation-delay:.15s}.think i:nth-child(3){animation-delay:.3s}
 @keyframes th{50%{opacity:1}}
 .res{font-weight:700}
+/* a PC has the room: bigger timeline cards while the line is short */
+@media(min-width:1240px){.board>.tl.few{--cw:124px}}
+/* phones: full-width buttons within reach of the thumb, the way out of a decision last */
+@media(max-width:600px){.tl .tc .tt{line-height:1.14;padding:3px 5px 5px}.ctrl .btns{width:100%;gap:8px;order:2}.ctrl .btns .btn{flex:1 1 auto;padding:0 12px;white-space:nowrap}.ctrl .chl{order:1}
+.wnav{gap:8px 10px;padding:10px 0 calc(10px + env(safe-area-inset-bottom))}.wnav .wwarn{flex:1 1 100%}.wnav .btn{flex:1 1 auto;padding:0 18px}.wnav .btn:last-child{flex-grow:3}
+.seg{display:flex;flex-wrap:nowrap}.seg button{flex:1 1 auto;padding:4px 8px;font-size:13.5px;line-height:1.2}}
 .res .ok{color:var(--ok)}.res .bad{color:var(--bad)}
 @media(max-width:900px){.stage{grid-template-columns:1fr}.deckcol{position:static;flex-direction:row;align-items:flex-start;justify-content:center;gap:18px}.mc{--cw:170px}.dside{align-items:stretch;max-width:300px;flex:1}.deckcol .left{text-align:left}}
 @media(max-width:600px){.tl{--cw:78px;row-gap:18px}.tl.pick .gp,.tl.wide .gp{width:38px}.gp{width:8px}.deckcol{gap:12px}.mc{--cw:134px}.mc .band{height:32px;font-size:11px}.mc .band span{display:none}.mc .tt{font-size:15.5px;padding:8px 8px 4px}.mc .q{font-size:26px;margin-bottom:10px}.mc .yr{font-size:30px;margin-top:8px}.mc .bk .tt{font-size:13px;padding:4px 8px 2px}.mc .fx{font-size:11.5px;line-height:1.3;padding:2px 8px 8px}.acts{gap:6px}.acts .btn,.guess{min-height:44px;font-size:14px;padding:0 10px}.pchip{flex-basis:140px;min-height:46px;padding:4px 8px 4px 6px;gap:7px}.pchip .sw{width:20px;height:20px;border-radius:6px}.pchip .nm{font-size:14px;min-width:44px}.pchip .nm small{font-size:11.5px}.pchip .cnt small{display:none}.pchip .coins .coin+.coin{display:none}.pchip .coins .cn{display:inline}.ctrl{gap:8px}.chb{min-height:40px}.pchip .cnt{font-size:17px}.board{padding:12px 10px 18px}.ctrl .btn{flex:1}}
@@ -369,6 +379,14 @@ textarea#fbcfg{width:100%;min-height:130px;border-radius:10px;border:1.5px solid
 .ov-lines line{stroke:var(--pc);stroke-width:2.2;stroke-dasharray:6 5;vector-effect:non-scaling-stroke;stroke-linecap:round}
 .lb{fill:var(--panel);stroke:var(--line);stroke-width:1}
 .lt{font:700 11.5px Inter,system-ui,sans-serif;fill:var(--ink);font-variant-numeric:tabular-nums}
+/* continent buttons above the map (Ordo Locorum, Ordo Fugae) */
+.zbar{display:flex;gap:6px;margin:0 0 8px;overflow-x:auto;scrollbar-width:none}
+.zbar::-webkit-scrollbar{display:none}
+.zb{flex:1 0 auto;min-height:36px;padding:0 12px;border-radius:var(--rb);border:1.5px solid var(--line);background:transparent;color:inherit;font-weight:700;font-size:13.5px}
+.zb[aria-pressed=true]{background:var(--chipOn);border-color:var(--chipOn);color:var(--chipOnInk)}
+.stage.loc .zb{min-height:40px}.zbar.off{visibility:hidden}
+/* phones: the continent buttons take the place of the heading (the bar below names the player), and + and − sit in the empty corner beside the globe, not on top of East Asia */
+@media(max-width:600px){.stage.loc .bhead{display:none}.stage.loc .zbar{gap:4px;margin-bottom:6px}.stage.loc .zb{padding:0 4px;font-size:13px}.stage.loc .zbar.off{display:none}.stage.loc .zoom{top:auto;right:auto;left:5px;bottom:5px;flex-direction:row;gap:5px}.stage.loc .zoom [data-z=all]{display:none}.stage.loc .mapwrap:has(.handover:not([hidden])){min-height:228px}}
 .hc{fill:color-mix(in srgb,var(--pc) 14%,transparent);stroke:var(--pc);stroke-width:2.2;stroke-dasharray:7 6;vector-effect:non-scaling-stroke}
 .num circle{fill:var(--btn);stroke:#fff;stroke-width:2}
 .num text{font:800 12px Inter,system-ui,sans-serif;fill:var(--btnInk)}
@@ -407,7 +425,7 @@ textarea#fbcfg{width:100%;min-height:130px;border-radius:10px;border:1.5px solid
 .hintline b{font-family:var(--num);font-weight:var(--nw)}
 .pchip .st{font:var(--nw) 14px var(--num);padding:2px 7px;border-radius:8px;display:inline-flex;align-items:center}
 .pchip .st.ok{background:var(--ok);color:#fff;padding:3px 4px}
-.pchip .st.rp{background:var(--pc);color:#fff}
+.pchip .st.rp{background:var(--pc);color:var(--pt,#fff)}
 .pchip.won{border-color:var(--ok);box-shadow:inset 0 0 0 2px var(--ok)}
 .results{width:100%;display:flex;flex-direction:column;gap:6px}
 .rrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;padding:7px 9px;border-radius:var(--rb);background:var(--panel);border:1.5px solid var(--line)}
@@ -450,7 +468,7 @@ textarea#fbcfg{width:100%;min-height:130px;border-radius:10px;border:1.5px solid
 .wonl{margin:0;padding-left:18px}.wonl li{margin:4px 0}.wonl small{color:var(--muted)}
 
 @media(max-width:900px){.stage.loc{grid-template-columns:1fr}.stage.loc .deckcol{position:static}.stage.loc .mc.loc{height:calc(var(--cw)*1.56)}.mc.loc .bk .yr{font-size:38px;margin-top:10px}.mc.loc .plc{font-size:13px}.mc.loc .bk .tt{font-size:14px}.mc.loc .fx{font-size:12px;padding:2px 10px 10px}}
-@media(max-width:600px){.stage.loc .board{padding:10px 8px 12px}.zoom{right:6px;top:6px;gap:4px}.zoom button{width:36px;height:36px}.hints .btn{min-height:40px;font-size:13.5px}.rrow{padding:5px 7px;gap:6px}.rrow .rp b{font-size:18px}.rkey{display:none}.stage.loc .bhead h3{font-size:18px}.hintline{font-size:13px;padding:6px 8px}.mc.loc .ww{margin-bottom:10px}.mc.loc .ww svg{width:16px;height:16px}.mc.loc .plc{font-size:11.5px;padding:0 6px}.mc.loc .bk .yr{margin-top:8px}.mc.loc .bk .tt{font-size:12px;padding:4px 8px 1px}.mc.loc .fx{font-size:11px}.hocard{padding:16px}.hocard b{font-size:21px}}
+@media(max-width:600px){.stage.loc .board{padding:10px 8px 12px}.zoom{right:6px;top:6px;gap:4px}.zoom button{width:36px;height:36px}.hints .btn{min-height:40px;font-size:13.5px}.rrow{padding:5px 7px;gap:6px}.rrow .rp b{font-size:18px}.rkey{display:none}.stage.loc .bhead h3{font-size:18px}.hintline{font-size:13px;padding:6px 8px}.mc.loc .ww{margin-bottom:10px}.mc.loc .ww svg{width:16px;height:16px}.mc.loc .plc{font-size:11.5px;padding:0 6px}.mc.loc .bk .yr{margin-top:8px}.mc.loc .bk .tt{font-size:12px;padding:4px 8px 1px}.mc.loc .fx{font-size:11px}.handover{padding:8px}.hocard{padding:12px 14px;gap:7px}.hocard .sw{width:30px;height:30px;border-radius:9px}.hocard b{font-size:21px}.hocard span{font-size:14px;line-height:1.35}}
 </style>
 <script>// Ordo Locorum – German texts. Keys are the English texts exactly as the game draws them (see lang.js for {placeholders}).
 // Words: map = Weltkarte (Karte alone means a card), pin = Nadel, guess = Tipp, hint = Hinweis, token = Chip, spot on = Volltreffer.
@@ -550,10 +568,13 @@ window.I18N_DE = Object.assign(window.I18N_DE || {}, {
   'Saved on this device – the shared history needs the new Firebase rules.': 'Auf diesem Gerät gespeichert – der gemeinsame Verlauf braucht die neuen Firebase-Regeln.',
   'Saved on this device – it will be uploaded when there’s internet.': 'Auf diesem Gerät gespeichert – es wird hochgeladen, sobald es Internet gibt.',
   // rules
+  'Two players have the same name. In the game, the second one is called “{n}”.': 'Zwei Spieler haben denselben Namen. Im Spiel heißt der zweite „{n}“.',
   'How to play': 'So wird gespielt',
   'Every card names a moment in history. Where did it happen, and when? Everyone answers the same card in secret – then all the pins are revealed.':
     'Jede Karte nennt einen Moment der Geschichte. Wo ist es passiert, und wann? Alle beantworten dieselbe Karte geheim – dann werden alle Nadeln aufgedeckt.',
   'Your turn': 'Dein Zug',
+  'World': 'Welt', 'Africa': 'Afrika', 'Asia': 'Asien', 'Americas': 'Amerika', 'Oceania': 'Ozeanien', 'Zoom to a continent': 'Auf einen Kontinent zoomen',
+  'The buttons above the map jump to a continent – the closer you look, the better you aim.': 'Die Knöpfe über der Weltkarte springen zu einem Kontinent – je näher du dran bist, desto genauer triffst du.',
   'Tap the map where you think it happened. Drag to move the map, pinch or scroll to zoom, and tap again to move your pin.':
     'Tippe auf die Weltkarte, wo es deiner Meinung nach geschah. Zum Verschieben ziehen, zum Zoomen mit zwei Fingern aufziehen oder scrollen – und nochmal tippen, um deine Nadel zu versetzen.',
   'Set the year with the keypad, then lock it in.': 'Stell das Jahr mit dem Tastenfeld ein und leg dann fest.',
@@ -757,7 +778,7 @@ window.I18N_DE = Object.assign(window.I18N_DE || {}, {
 .lang-b svg{width:24px;height:16px;display:block;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
 .lang-b[aria-pressed=true]{opacity:1;background:rgba(255,255,255,.2)}
 .lang-b:hover{opacity:.85}.lang-b:focus-visible{outline:3px solid var(--focus,#d9a841);outline-offset:1px}
-@media(max-width:480px){.lang-b{width:32px}.lang-b svg{width:21px;height:14px}}`;
+@media(max-width:480px){.lang-b{width:36px}.lang-b svg{width:21px;height:14px}}`;
   const listeners = [];
   function setLang(k) {
     if (k !== 'en' && k !== 'de') return;
@@ -980,6 +1001,14 @@ const mine = p => !ONLINE || !!(S && S.players[p] && S.players[p].dev === ONLINE
 const isHost = () => !ONLINE || ONLINE.host;
 const left = () => S.deck ? S.deck.length : (S.left || 0);
 
+// two players with the same name become "Ana" and "Ana 2": the history matches people by name
+function uniqNames(list) { const seen = new Set(); return list.map(n => { let m = n, i = 2; while (seen.has(hKey(m))) m = n.slice(0, 14).trim() + ' ' + i++; seen.add(hKey(m)); return m; }); }
+function dupHint() {
+  const el = $('#dupHint'); if (!el) return;
+  const raw = setup.mode === 'solo' ? [] : Array.from({ length: setup.n }, (_, i) => (setup.names[i] || '').trim() || ((setup.types[i] || 'h') === 'h' ? DEF_NAMES[i] : `CPU ${DEF_NAMES[i]}`)).concat(remoteSeats().map(r => r.name));
+  const u = uniqNames(raw), i = u.findIndex((n, j) => n !== raw[j]);
+  el.hidden = i < 0; el.textContent = i < 0 ? '' : L18.t(`Two players have the same name. In the game, the second one is called “${u[i]}”.`);
+}
 function buildPlayers(remote) {
   if (setup.mode === 'solo') return [{ name: (setup.names[0] || '').trim() || L18.t('You'), cpu: null, dev: 'local' }];
   const P = [];
@@ -988,7 +1017,8 @@ function buildPlayers(remote) {
     P.push({ name: (setup.names[i] || '').trim() || (t === 'h' ? DEF_NAMES[i] : `CPU ${DEF_NAMES[i]}`), cpu: t === 'h' ? null : t, dev: ONLINE ? ONLINE.me : 'local' });
   }
   for (const r of remote || []) P.push({ name: r.name, cpu: null, dev: r.uid });
-  return P.slice(0, 6);
+  const L = P.slice(0, 6), u = uniqNames(L.map(p => p.name)); L.forEach((p, i) => { p.name = u[i]; });
+  return L;
 }
 const cfgFromSetup = () => ({ mode: setup.mode, target: targetOf(setup), tok: setup.tok, cats: setup.cats.slice(), eras: setup.eras.slice(), diff: setup.diff });
 function newGame(cfg, players) {
@@ -1174,31 +1204,55 @@ function mapHTML(id, label) {
     <div class="zoom"><button type="button" data-z="in" aria-label="Zoom in">${ic('plus', 18, 2.4)}</button><button type="button" data-z="out" aria-label="Zoom out">${ic('minus', 18, 2.4)}</button><button type="button" data-z="all" aria-label="Whole world">${ic('expand', 17, 2.2)}</button></div></div>`;
 }
 const mk = (la, lo, cls, inner, style = '') => { const [x, y] = proj(la, lo); return `<g data-mk data-x="${x.toFixed(2)}" data-y="${y.toFixed(2)}" class="${cls}" style="${style}">${inner}</g>`; };
-const labelSVG = (t, dy) => { const w = Math.round(t.length * 6.6 + 14); return `<g transform="translate(0 ${dy})"><rect class="lb" x="${-w / 2}" y="-10" width="${w}" height="20" rx="10"/><text class="lt" y="4.5" text-anchor="middle">${esc(t)}</text></g>`; };
+const labelSVG = (t, dy) => { const w = Math.round(t.length * 6.6 + 14); return `<g class="kl" data-w="${w}" transform="translate(0 ${dy})"><rect class="lb" x="${-w / 2}" y="-10" width="${w}" height="20" rx="10"/><text class="lt" y="4.5" text-anchor="middle">${esc(t)}</text></g>`; };
 function circlePath(c, r) {
   let d = '';
   for (let i = 0; i <= 72; i++) { const q = dest(c[0], c[1], i * 5, r), [x, y] = proj(q[0], q[1]); d += (i ? 'L' : 'M') + x.toFixed(1) + ',' + y.toFixed(1); }
   return d + 'Z';
 }
+// the km labels keep clear of the star, the other pins and each other: below the pin, or above it, or beside it
+function placeLabels(svg, vb, u) {
+  const L = [...svg.querySelectorAll('.pin .kl')]; if (!L.length) return;
+  const px = g => [(+g.dataset.x - vb.x) / u, (+g.dataset.y - vb.y) / u], W = vb.w / u, H = vb.h / u;
+  const boxes = [...svg.querySelectorAll('.target[data-mk]')].map(g => { const [x, y] = px(g); return [x - 13, y - 13, x + 13, y + 13]; });
+  const pins = L.map(l => { const g = l.closest('[data-mk]'), [x, y] = px(g); return { l, x, y, w: +l.dataset.w }; });
+  pins.forEach(p => { p.box = [p.x - 9, p.y - 26, p.x + 9, p.y]; });
+  const hit = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+  for (const p of pins) {
+    let best = null;
+    for (const [dx, dy] of [[0, 12], [0, -38], [p.w / 2 + 13, -13], [-p.w / 2 - 13, -13], [p.w / 2 + 6, 14], [-p.w / 2 - 6, 14]]) {
+      const b = [p.x + dx - p.w / 2, p.y + dy - 10, p.x + dx + p.w / 2, p.y + dy + 10];
+      let c = boxes.reduce((s, q) => s + hit(b, q), 0) + pins.reduce((s, q) => s + (q === p ? 0 : hit(b, q.box)), 0);
+      c += 40 * (Math.max(0, 2 - b[0]) + Math.max(0, b[2] - W + 2) + Math.max(0, 2 - b[1]) + Math.max(0, b[3] - H + 2));
+      if (!best || c < best.c) best = { c, dx, dy, b };
+      if (!c) break;
+    }
+    p.l.setAttribute('transform', `translate(${best.dx} ${best.dy})`); boxes.push(best.b);
+  }
+}
 // pan, pinch and wheel zoom; a tap (no drag) calls onTap(lat, lon)
+const WORLD = { x: 0, y: 0, w: 1e6, h: 1e6 };   // clamped to the whole world in the box
 function mapCtl(box, o = {}) {
   const svg = box.querySelector('.lmap'), M = MAP, minW = M.W / 16;
-  let vb = o.vb ? Object.assign({}, o.vb) : { x: 0, y: 0, w: M.W, h: M.H };
-  const clamp = () => { vb.w = Math.min(M.W, Math.max(minW, vb.w)); vb.h = vb.w * M.H / M.W; vb.x = Math.min(M.W - vb.w, Math.max(0, vb.x)); vb.y = Math.min(M.H - vb.h, Math.max(0, vb.y)); };
+  const asp = () => svg.clientWidth && svg.clientHeight ? svg.clientHeight / svg.clientWidth : M.H / M.W;   // the view follows the shape of the box
+  const maxW = () => Math.max(M.W, M.H / asp());                                                             // the whole world, in a box of any shape
+  let vb = Object.assign({}, o.vb || WORLD), full = false;
+  const clamp = () => { vb.w = Math.min(maxW(), Math.max(minW, vb.w)); vb.h = vb.w * asp(); full = vb.w > maxW() - 1; vb.x = vb.w >= M.W ? (M.W - vb.w) / 2 : Math.min(M.W - vb.w, Math.max(0, vb.x)); vb.y = vb.h >= M.H ? (M.H - vb.h) / 2 : Math.min(M.H - vb.h, Math.max(0, vb.y)); };
   const unit = () => vb.w / Math.max(1, svg.clientWidth || M.W);
   const draw = () => {
     svg.setAttribute('viewBox', `${vb.x.toFixed(2)} ${vb.y.toFixed(2)} ${vb.w.toFixed(2)} ${vb.h.toFixed(2)}`);
     const u = unit();
     svg.querySelectorAll('[data-mk]').forEach(g => g.setAttribute('transform', `translate(${g.dataset.x} ${g.dataset.y}) scale(${u.toFixed(4)})`));
+    placeLabels(svg, vb, u);
     if (o.onView) o.onView(Object.assign({}, vb));
   };
-  const toSvg = (cx, cy) => { const r = svg.getBoundingClientRect(); return { x: vb.x + (cx - r.left) / r.width * vb.w, y: vb.y + (cy - r.top) / r.height * vb.h }; };
+  const toSvg = (cx, cy) => { const m = svg.getScreenCTM(); if (m) { const q = new DOMPoint(cx, cy).matrixTransform(m.inverse()); return { x: q.x, y: q.y }; } const r = svg.getBoundingClientRect(); return { x: vb.x + (cx - r.left) / r.width * vb.w, y: vb.y + (cy - r.top) / r.height * vb.h }; };
   const zoomAt = (f, cx, cy) => {
     const pt = cx === undefined ? { x: vb.x + vb.w / 2, y: vb.y + vb.h / 2 } : toSvg(cx, cy);
-    const nw = Math.min(M.W, Math.max(minW, vb.w / f)), k = nw / vb.w;
+    const nw = Math.min(maxW(), Math.max(minW, vb.w / f)), k = nw / vb.w;
     vb.x = pt.x - (pt.x - vb.x) * k; vb.y = pt.y - (pt.y - vb.y) * k; vb.w = nw; clamp(); draw();
   };
-  box.querySelector('.zoom').onclick = e => { const b = e.target.closest('[data-z]'); if (!b) return; const z = b.dataset.z; if (z === 'in') zoomAt(1.8); else if (z === 'out') zoomAt(1 / 1.8); else { vb = { x: 0, y: 0, w: M.W, h: M.H }; draw(); } };
+  box.querySelector('.zoom').onclick = e => { const b = e.target.closest('[data-z]'); if (!b) return; const z = b.dataset.z; if (z === 'in') zoomAt(1.8); else if (z === 'out') zoomAt(1 / 1.8); else { vb = Object.assign({}, WORLD); clamp(); draw(); } };
   svg.addEventListener('wheel', e => { e.preventDefault(); zoomAt(e.deltaY < 0 ? 1.25 : 0.8, e.clientX, e.clientY); }, { passive: false });
   const ptrs = new Map(); let drag = null, moved = false, pinch = null;
   svg.addEventListener('pointerdown', e => {
@@ -1225,20 +1279,27 @@ function mapCtl(box, o = {}) {
   };
   svg.addEventListener('pointerup', end);
   svg.addEventListener('pointercancel', e => { ptrs.delete(e.pointerId); drag = null; pinch = null; });
-  if (window.ResizeObserver) new ResizeObserver(() => draw()).observe(svg);
+  const resized = () => { if (full) vb = Object.assign({}, WORLD); const cy = vb.y + vb.h / 2; vb.h = vb.w * asp(); vb.y = cy - vb.h / 2; clamp(); draw(); };
+  if (window.ResizeObserver) new ResizeObserver(resized).observe(svg);
   clamp(); draw();
   return {
-    draw,
+    draw, resized,
     set(v) { vb = Object.assign({}, v); clamp(); draw(); },
     get vb() { return Object.assign({}, vb); },
-    fit(pts, padPx = 46, minFrac = 1 / 7) {      // show all these [lat, lon] points
+    get full() { return full; },
+    frame([la0, la1, lo0, lo1]) {      // show this part of the world, as large as the box allows
+      const xy = []; for (let i = 0; i <= 8; i++) { const la = la0 + (la1 - la0) * i / 8, lo = lo0 + (lo1 - lo0) * i / 8; xy.push(proj(la, lo0), proj(la, lo1), proj(la0, lo), proj(la1, lo)); }
+      const x = xy.map(p => p[0]), y = xy.map(p => p[1]), x0 = Math.min(...x), x1 = Math.max(...x), y0 = Math.min(...y), y1 = Math.max(...y), A = asp(), w = Math.max(x1 - x0, (y1 - y0) / A);
+      vb = { w, h: w * A, x: (x0 + x1 - w) / 2, y: (y0 + y1 - w * A) / 2 }; clamp(); draw();
+    },
+    fit(pts, padPx = 46, minFrac = innerWidth <= 600 ? 1 / 9 : 1 / 12) {      // show all these [lat, lon] points
       if (!pts.length) return;
       const xy = pts.map(p => proj(p[0], p[1]));
       let x0 = Math.min(...xy.map(p => p[0])), x1 = Math.max(...xy.map(p => p[0])), y0 = Math.min(...xy.map(p => p[1])), y1 = Math.max(...xy.map(p => p[1]));
-      const cw = Math.max(1, svg.clientWidth || M.W), pad = padPx / cw;
-      let w = Math.max((x1 - x0) / (1 - 2 * pad), (y1 - y0) * M.W / M.H / (1 - 2 * pad) * 1.15, M.W * minFrac);
-      w = Math.min(M.W, w);
-      vb = { w, h: w * M.H / M.W, x: (x0 + x1) / 2 - w / 2, y: (y0 + y1) / 2 - w * M.H / M.W / 2 - w * M.H / M.W * 0.05 }; clamp(); draw();
+      const cw = Math.max(1, svg.clientWidth || M.W), pad = padPx / cw, A = asp();
+      let w = Math.max((x1 - x0) / (1 - 2 * pad), (y1 - y0) / A / (1 - 2 * pad) * 1.15, M.W * minFrac);
+      w = Math.min(maxW(), w);
+      vb = { w, h: w * A, x: (x0 + x1) / 2 - w / 2, y: (y0 + y1) / 2 - w * A / 2 - w * A * 0.05 }; clamp(); draw();
     },
     toSvg,
   };
@@ -1280,7 +1341,7 @@ function header() {
     <button class="hb" id="hStyle">${ic('palette', 16, 2)}<span class="lbx">Style</span></button>
     <button class="hb" id="hRules" aria-label="Rules"><span class="ico">${ic('help', 18, 2)}</span><span class="lbx">Rules</span></button>
     <button class="hb" id="hHist" aria-label="History"><span class="ico">${ic('clock', 18, 2)}</span><span class="lbx">History</span></button>
-    <button class="hb" id="hAll">All events</button>
+    <button class="hb" id="hAll" aria-label="All events"><span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg></span><span class="lbx">All events</span></button>
     <button class="hb" id="hMenu" hidden aria-label="Menu"><span class="ico">${ic('menu', 18, 2.2)}</span><span class="lbx">Menu</span></button>
     ${L18.flagsHTML()}`;
   $('#hGames').hidden = !document.documentElement.dataset.sw;   // on the Ordo Ludorum site the start screen is one folder up
@@ -1354,6 +1415,7 @@ function renderSetup() {
       <section><p class="lbl">${solo ? 'Player' : ONLINE ? 'Players on this device' : 'Players'}</p>
         ${solo ? '' : `<div class="chips sm" id="nChips">${nChips.map(k => `<button class="chip" data-n="${k}" aria-pressed="${k === setup.n}">${k}</button>`).join('')}</div>`}
         ${rows}
+        <p class="hint" id="dupHint" translate="no" hidden></p>
         ${!solo && !ONLINE ? '<p class="hint">Mix people and computer players. Everyone guesses on this device in turn – the others look away.</p>' : ''}</section>
       <section><p class="lbl">Categories</p><div class="chips sm" id="cChips">${CATS.map(c => `<button class="chip" data-cat="${c.k}" aria-pressed="${setup.cats.includes(c.k)}" style="${kvar(c.k)}"><span class="kc">${ic(c.k, 15, 2.1)}</span>${c.n} <small>${counts[c.k]}</small></button>`).join('')}</div>
         <p class="lbl">Eras</p><div class="chips sm" id="eChips">${ERAS.map(e => `<button class="chip" data-era="${e.k}" aria-pressed="${setup.eras.includes(e.k)}">${e.n}${e.s ? ` <small>${e.s}</small>` : ''} <small>· ${ecounts[e.k]}</small></button>`).join('')}</div>
@@ -1366,7 +1428,7 @@ function renderSetup() {
     </div>
     <div class="wnav"><span class="wwarn ${tooFew || noHuman ? 'bad' : ''}">${tooFew ? `Only ${pool.length} cards – choose more categories or eras.` : noHuman ? 'At least one player has to be a person.' : small ? `${num(pool.length)} cards – the deck may run out first; then the leader wins.` : `${num(pool.length)} cards in the deck`}</span>
       <button class="btn ghost" id="sBack">Back</button><button class="btn" id="sGo" ${tooFew || noHuman ? 'disabled' : ''}>${solo ? 'Start practice' : 'Start game'}</button></div>`;
-  wireSetup();
+  wireSetup(); dupHint();
   olLobbyPush();
 }
 function readNames() { for (let i = 0; i < 6; i++) { const el = $('#nm' + i); if (el) setup.names[i] = el.value; const ty = $('#ty' + i); if (ty) setup.types[i] = ty.value; } }
@@ -1389,7 +1451,7 @@ function wireSetup() {
     saveSetup(); renderSetup();
   };
   root.onchange = e => { if (e.target.matches('select')) { readNames(); saveSetup(); renderSetup(); } };
-  root.oninput = e => { if (e.target.matches('input')) { readNames(); saveSetup(); olLobbyPush(); } };
+  root.oninput = e => { if (e.target.matches('input')) { readNames(); saveSetup(); dupHint(); olLobbyPush(); } };
 }
 function startGame() {
   newGame(cfgFromSetup(), buildPlayers(remoteSeats()));
@@ -1406,20 +1468,42 @@ function render() {
   cpuKick();
 }
 // the game screen keeps its map between moves, so pan and zoom stay where they are
+const ZREG = [['world', 'World'], ['eu', 'Europe', [35, 67, -23, 42]], ['af', 'Africa', [-35, 37.5, -18, 52]], ['as', 'Asia', [-10, 60, 26, 146]], ['am', 'Americas', [-54, 58, -128, -34]], ['oc', 'Oceania', [-47, 8, 112, 190]]];
+function zoomTo(k) {
+  const z = ZREG.find(r => r[0] === k); if (!z || !UI.ctl) return;
+  if (z[2]) UI.ctl.frame(z[2]); else UI.ctl.set(WORLD);
+  UI.zv = Object.assign({ k }, UI.ctl.vb); markZone(UI.zv);
+}
+// the button of the continent on view stays marked until the map is moved
+function markZone(v) {
+  const z = UI.zv, on = UI.ctl && UI.ctl.full ? 'world' : z && z.k !== 'world' && Math.abs(z.w - v.w) < 1 && Math.abs(z.x - v.x) < 1 && Math.abs(z.y - v.y) < 1 ? z.k : null;
+  document.querySelectorAll('#gZbar .zb').forEach(b => b.setAttribute('aria-pressed', b.dataset.zr === on));
+}
 function ensureLayout() {
   if (screen === 'game' && UI.gid === S.gid && $('#game #gmap')) return;
   UI.gid = S.gid; UI.fitKey = null;
   $('#game').innerHTML = `<div class="pbar" id="gPbar"></div>
     <div class="stage loc"><div class="deckcol" id="gDeck"></div>
-      <div class="board"><div class="bhead" id="gHead"></div><div class="mapwrap">${mapHTML('gmap', 'World map – tap where it happened')}<div class="handover" id="gHand" hidden></div></div><p class="mapnote" id="gNote"></p></div></div>
+      <div class="board"><div class="bhead" id="gHead"></div><div class="zbar" id="gZbar" role="group" aria-label="Zoom to a continent">${ZREG.map(([k, n]) => `<button type="button" class="zb" data-zr="${k}" aria-pressed="false">${n}</button>`).join('')}</div><div class="mapwrap">${mapHTML('gmap', 'World map – tap where it happened')}<div class="handover" id="gHand" hidden></div></div><p class="mapnote" id="gNote"></p></div></div>
     <div class="ctrl" id="gCtrl"></div>`;
-  UI.ctl = mapCtl($('#gmap'), { vb: UI.vb, onView: v => { UI.vb = v; }, onTap: (la, lo) => mapTap(la, lo) });
+  UI.ctl = mapCtl($('#gmap'), { vb: UI.vb, onView: v => { UI.vb = v; markZone(v); }, onTap: (la, lo) => mapTap(la, lo) });
+  $('#gZbar').onclick = e => { const b = e.target.closest('[data-zr]'); if (b) zoomTo(b.dataset.zr); };
+  markZone(UI.ctl.vb);
   wireGame();
 }
 function draftFor(p) {
   if (!UI.draft || UI.draft.p !== p || UI.draft.card !== S.card || UI.draft.round !== S.round) UI.draft = { p, card: S.card, round: S.round, la: null, lo: null, y: null };
   return UI.draft;
 }
+// the map takes the height the window has left, up to 0.64 of its width; room for the hint line is always kept, so it doesn't jump
+function fitMap() {
+  const box = $('#gmap'), svg = box && box.querySelector('.lmap'); if (!svg || !box.offsetParent) return;
+  const w = svg.clientWidth, y0 = box.getBoundingClientRect().top + scrollY, small = innerWidth <= 600;
+  const free = innerHeight - y0 - $('#gCtrl').offsetHeight - (small ? 34 : 67), h = Math.floor(Math.max(w * (small ? 0.6 : 0.44), Math.min(w * 0.64, free)));
+  svg.style.aspectRatio = 'auto'; svg.style.height = h + 'px';
+  if (UI.ctl) UI.ctl.resized();
+}
+addEventListener('resize', () => { if (S && $('#gmap')) fitMap(); });
 function handoverFor(p) {
   if (p === null || UI.ready === `${p}:${S.round}`) return false;
   return S.players.some((pl, i) => i !== p && !pl.cpu && mine(i) && S.done.includes(i));   // someone else on this device has already guessed this card
@@ -1444,7 +1528,7 @@ function renderGame() {
     const r = rv && rv.rows[i], done = !rv && S.done.includes(i);
     const status = rv ? (r.none ? '–' : `+${r.pts}`) : done ? ic('check', 16, 2.6) : '';
     const cnt = duel ? `${p.cards.length}<small>/${S.target}</small>` : `${p.pts}<small>${solo ? ` / ${S.round * 10}` : ''}</small>`;
-    return `<button class="pchip ${!rv && i === me ? 'now' : ''} ${rv && rv.won.includes(i) ? 'won' : ''}" data-peek="${i}" style="--pc:${pcol(p).c}" aria-label="${esc(`${p.name}: ${L18.t(duel ? p.cards.length + (p.cards.length === 1 ? ' card' : ' cards') : p.pts + (p.pts === 1 ? ' point' : ' points'))}, ${L18.t(p.tok + (p.tok === 1 ? ' token' : ' tokens'))}${done ? L18.t(', locked in') : ''}.`)}">${swHTML(p)}<span class="nm"><span translate="no">${esc(p.name)}</span>${pTag(p) ? `<small>${pTag(p)}</small>` : ''}</span><span class="cnt">${cnt}</span>${status ? `<span class="st ${rv ? 'rp' : 'ok'}">${status}</span>` : ''}${coinsHTML(p.tok, rv && r && r.tok)}</button>`;
+    return `<button class="pchip ${!rv && i === me ? 'now' : ''} ${rv && rv.won.includes(i) ? 'won' : ''}" data-peek="${i}" style="--pc:${pcol(p).c};--pt:${pcol(p).t}" aria-label="${esc(`${p.name}: ${L18.t(duel ? p.cards.length + (p.cards.length === 1 ? ' card' : ' cards') : p.pts + (p.pts === 1 ? ' point' : ' points'))}, ${L18.t(p.tok + (p.tok === 1 ? ' token' : ' tokens'))}${done ? L18.t(', locked in') : ''}.`)}">${swHTML(p)}<span class="nm"><span translate="no">${esc(p.name)}</span>${pTag(p) ? `<small>${pTag(p)}</small>` : ''}</span><span class="cnt">${cnt}</span>${status ? `<span class="st ${rv ? 'rp' : 'ok'}">${status}</span>` : ''}${coinsHTML(p.tok, rv && r && r.tok)}</button>`;
   }).join('');
 
   // the card and what to do with it
@@ -1500,7 +1584,7 @@ function renderGame() {
 
   // the hand-over cover: one device, several people
   const ho = $('#gHand');
-  ho.hidden = !hand;
+  ho.hidden = !hand; $('#gZbar').classList.toggle('off', hand);
   if (hand) ho.innerHTML = `<div class="hocard" style="--pc:${pcol(P[me]).c}">${swHTML(P[me])}<b>Pass to ${esc(P[me].name)}</b><span>The others look away – your pin stays secret until everyone has guessed.</span><button class="btn" id="hReady">I'm ${esc(P[me].name)} – show my map</button></div>`;
 
   // control bar
@@ -1534,12 +1618,13 @@ function renderGame() {
   }
   $('#gCtrl').innerHTML = `<div class="who">${who}</div><div class="btns">${btns}</div>`;
 
-  if (animDeal) { UI.dealKey = dealKey; if (UI.ctl) UI.ctl.set({ x: 0, y: 0, w: MAP.W, h: MAP.H }); }
+  if (animDeal) { UI.dealKey = dealKey; if (UI.ctl) UI.ctl.set(WORLD); }
   if (animFlip) {
     UI.flipKey = flipKey;
     requestAnimationFrame(() => requestAnimationFrame(() => { $$('#game .mc').forEach(el => el.classList.add('flip')); }));
     announce();
   }
+  fitMap();
 }
 function announce() { const l = $('#live'); if (l) { l.textContent = ''; setTimeout(() => { const r = $('#game .who .res'); l.textContent = r ? r.textContent : ''; }, 60); } }
 function wireGame() {
@@ -1550,7 +1635,7 @@ function wireGame() {
     const p = localGuesser();
     switch (b.id) {
       case 'cLock': { if (p === null) return; const d = draftFor(p); if (d.la === null || d.y === null) return; UI.draft = null; act({ t: 'guess', p, la: d.la, lo: d.lo, y: d.y }); break; }
-      case 'hReady': UI.ready = `${p}:${S.round}`; if (UI.ctl) UI.ctl.set({ x: 0, y: 0, w: MAP.W, h: MAP.H }); renderGame(); break;
+      case 'hReady': UI.ready = `${p}:${S.round}`; if (UI.ctl) UI.ctl.set(WORLD); renderGame(); break;
       case 'hW': if (p !== null) act({ t: 'hint', p, k: 'w' }); break;
       case 'hT': if (p !== null) act({ t: 'hint', p, k: 't' }); break;
       case 'gYear': openKeypad(); break;
@@ -1629,6 +1714,7 @@ function openRules() {
     <p>Every card names a moment in history. Where did it happen, and when? Everyone answers the same card in secret – then all the pins are revealed.</p>
     <h3>Your turn</h3><ul>
       <li>Tap the map where you think it happened. Drag to move the map, pinch or scroll to zoom, and tap again to move your pin.</li>
+      <li>The buttons above the map jump to a continent – the closer you look, the better you aim.</li>
       <li>Set the year with the keypad, then lock it in.</li>
       <li>On one device, everyone guesses in turn while the others look away. Online, everyone guesses at the same time on their own device.</li></ul>
     <h3>Points</h3>

@@ -29,7 +29,7 @@
    IDEA: a printed card game: event cards with the year hidden on the back, laid into a timeline.
    PICTURE: the drawn card beside your timeline; gaps between cards are where you place it.
    COLOUR and TYPE: Ordo Mundi's three styles – Mediterranean, Night flight, Swiss modern. Inter for all years and numbers. */
-:root,:root[data-pal=med]{color-scheme:light;--bg:#efe2cf;--ink:#2e2a24;--panel:#fbf4ea;--line:#d9c3a2;--muted:#6a5a46;--title:#1e4d6b;--head:#1e4d6b;--headInk:#fff;--headLine:rgba(255,255,255,.35);--card:#fffdf8;--cardInk:#1e4d6b;--cardLine:#ead9bf;--cardMuted:#6a5a46;--btn:#b5502f;--btnInk:#fff;--chipOn:#1e4d6b;--chipOnInk:#fff;--ctl:#1e4d6b;--accent:#1e4d6b;--accentInk:#fff;--field:#fffdf8;--now:rgba(30,77,107,.08);--focus:#d9a841;--ok:#2f8a57;--bad:#c8462f;--coin:#d9a841;--coinInk:#3a2a05;--coinRim:#a87a1c;--slot:rgba(30,77,107,.28);--r:18px;--rs:10px;--rb:14px;--shadow:0 8px 22px rgba(94,64,32,.16);--display:'DM Serif Display',Georgia,serif;--dw:400;--num:Inter,system-ui,sans-serif;--nw:800}
+:root,:root[data-pal=med]{color-scheme:light;--bg:#efe2cf;--ink:#2e2a24;--panel:#fbf4ea;--line:#d9c3a2;--muted:#6a5a46;--title:#1e4d6b;--head:#1e4d6b;--headInk:#fff;--headLine:rgba(255,255,255,.35);--card:#fffdf8;--cardInk:#1e4d6b;--cardLine:#ead9bf;--cardMuted:#6a5a46;--btn:#b5502f;--btnInk:#fff;--chipOn:#1e4d6b;--chipOnInk:#fff;--ctl:#1e4d6b;--accent:#1e4d6b;--accentInk:#fff;--field:#fffdf8;--now:rgba(30,77,107,.08);--focus:#d9a841;--ok:#1f7246;--bad:#b93a22;--coin:#d9a841;--coinInk:#3a2a05;--coinRim:#a87a1c;--slot:rgba(30,77,107,.28);--r:18px;--rs:10px;--rb:14px;--shadow:0 8px 22px rgba(94,64,32,.16);--display:'DM Serif Display',Georgia,serif;--dw:400;--num:Inter,system-ui,sans-serif;--nw:800}
 :root[data-pal=night]{color-scheme:dark;--bg:#0e1624;--ink:#e8eef6;--panel:#162235;--line:#2a3b55;--muted:#9cadc4;--title:#e8eef6;--head:#0a1019;--headInk:#e8eef6;--headLine:rgba(232,238,246,.3);--card:#1c2a41;--cardInk:#f1f5fb;--cardLine:#30466a;--cardMuted:#a8b8cf;--btn:#5eead4;--btnInk:#06221f;--chipOn:#5eead4;--chipOnInk:#06221f;--ctl:#5eead4;--accent:#5eead4;--accentInk:#06221f;--field:#101b2b;--now:rgba(255,255,255,.07);--focus:#f472b6;--ok:#34c47c;--bad:#f0705a;--coin:#fbbf24;--coinInk:#2a1d00;--coinRim:#b4860f;--slot:rgba(94,234,212,.35);--r:16px;--rs:10px;--rb:12px;--shadow:0 10px 28px rgba(0,0,0,.45);--display:'Space Grotesk',Inter,sans-serif;--dw:700;--num:'Space Grotesk',Inter,sans-serif;--nw:700}
 :root[data-pal=swiss]{color-scheme:light;--bg:#f1f2f5;--ink:#0f1a3a;--panel:#fff;--line:#d5d9e2;--muted:#4f5870;--title:#1b4fd1;--head:#1b4fd1;--headInk:#fff;--headLine:rgba(255,255,255,.4);--card:#fff;--cardInk:#0f1a3a;--cardLine:#dde1ea;--cardMuted:#4f5870;--btn:#e3262f;--btnInk:#fff;--chipOn:#1b4fd1;--chipOnInk:#fff;--ctl:#1b4fd1;--accent:#e3262f;--accentInk:#fff;--field:#fff;--now:rgba(27,79,209,.07);--focus:#e3262f;--ok:#14804a;--bad:#e3262f;--coin:#f2b705;--coinInk:#0f1a3a;--coinRim:#b38700;--slot:rgba(27,79,209,.3);--r:4px;--rs:3px;--rb:4px;--shadow:0 1px 3px rgba(15,26,58,.1);--display:Inter,system-ui,sans-serif;--dw:800;--num:Inter,system-ui,sans-serif;--nw:800}
 *{box-sizing:border-box;min-width:0}
@@ -56,8 +56,11 @@ header h1{font-size:26px;letter-spacing:-.3px;margin-right:auto;display:flex;ali
 header .hb{min-height:40px;padding:0 14px;border-radius:10px;border:1.5px solid var(--headLine);background:transparent;color:var(--headInk);font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
 header .round{font-weight:600;font-size:14px;opacity:.85}
 header .hb .ico{display:none}
+@media(max-width:900px){header{gap:8px}header .hb{padding:0 11px}header #hAll .lbx{display:none}header #hAll .ico{display:inline-flex}}
+@media(max-width:800px){header h1{font-size:23px;gap:8px}header .hb{padding:0 10px}}
 @media(max-width:600px){header h1{font-size:21px}header .hb{padding:0 10px;min-width:40px;justify-content:center}header .hb .lbx{display:none}header .hb .ico{display:inline-flex}}
-@media(max-width:480px){header h1 .htx{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}header #hAll{display:none}header{gap:6px;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}header h1{font-size:19px;gap:7px}header .hb{min-width:38px;padding:0 8px}}
+@media(max-width:480px){header h1 .htx{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}header{gap:6px;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}header h1{font-size:19px;gap:7px}header .hb{min-width:40px;padding:0 8px}}
+@media(max-width:374px){header{gap:4px}header .hb{min-width:36px;padding:0 6px}}
 main{padding-bottom:env(safe-area-inset-bottom)}
 
 /* intro */
@@ -94,6 +97,7 @@ main{padding-bottom:env(safe-area-inset-bottom)}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .chip{min-width:48px;min-height:44px;border-radius:var(--rb);border:1.5px solid var(--line);background:transparent;color:inherit;font-weight:700;font-size:17px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .chip[aria-pressed=true]{background:var(--chipOn);border-color:var(--chipOn);color:var(--chipOnInk)}
+.chip[aria-pressed=true] .sw{box-shadow:0 0 0 2px var(--chipOnInk)}
 .chips.sm .chip{font-size:15px}
 .chip small{font-weight:500;opacity:.75}
 .chip .kc{width:24px;height:24px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;flex:none;background:var(--k);color:var(--ki)}
@@ -136,10 +140,10 @@ main{padding-bottom:env(safe-area-inset-bottom)}
 .tc .yr small.bc{font-size:.4em;margin-left:3px}.mc .yr small.bc{font-size:.36em;margin-left:4px}
 .mc .yr small{font-size:.45em;margin-left:3px}
 .tc .yr .ca{display:block;font-size:.42em;font-weight:700;letter-spacing:.02em;margin-bottom:2px;color:var(--cardMuted)}
-.tc .tt{font:var(--dw) calc(var(--cw)*.118)/1.18 var(--display);padding:calc(var(--cw)*.06) 7px 7px;flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.tc .tt span{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+.tc .tt{font:var(--dw) max(9.8px,calc(var(--cw)*.118))/1.18 var(--display);padding:calc(var(--cw)*.06) 7px 7px;flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.tc .tt span{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:10 4 4;-webkit-hyphenate-limit-before:4;-webkit-hyphenate-limit-after:4;overflow-wrap:break-word}
 .tl .tc,.peek .tc{--cw:inherit}
-.tc.lw .tt{font-size:calc(var(--cw)*.1)}
+.tc.lw .tt{font-size:max(9.5px,calc(var(--cw)*.1))}
 .tc .q{font:var(--nw) calc(var(--cw)*.3)/1 var(--num);margin:auto;color:var(--cardMuted);opacity:.6}
 .tc.pend .face{box-shadow:0 0 0 4px var(--pc,var(--focus)),0 14px 28px rgba(0,0,0,.28)}
 .tc.pend{transform:translateY(-6px);animation:pop .25s ease-out}
@@ -159,7 +163,7 @@ button.tc{cursor:pointer}
 .mc .cin{position:absolute;inset:0;transition:transform .65s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
 .mc .face{border-radius:var(--r)}
 .mc .band{font:700 13px Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;height:44px}
-.mc .tt{font:var(--dw) clamp(19px,2vw,23px)/1.15 var(--display);padding:14px 14px 6px;flex:1;display:flex;align-items:center;justify-content:center;text-align:center;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+.mc .tt{font:var(--dw) clamp(19px,2vw,23px)/1.15 var(--display);padding:14px 14px 6px;flex:1;display:flex;align-items:center;justify-content:center;text-align:center;hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:10 4 4;-webkit-hyphenate-limit-before:4;-webkit-hyphenate-limit-after:4;overflow-wrap:break-word}
 .mc .q{font:var(--nw) 44px/1 var(--num);color:var(--cardMuted);opacity:.45;text-align:center;margin:0 0 18px;letter-spacing:.06em}
 .mc .yr{font:var(--nw) 46px/1 var(--num);text-align:center;margin:16px 6px 2px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .mc .yr .ca{display:block;font-size:14px;font-weight:700;color:var(--cardMuted);letter-spacing:.02em;margin-bottom:4px}
@@ -231,6 +235,12 @@ button.tc{cursor:pointer}
 .think{display:inline-flex;gap:4px;margin-left:6px;vertical-align:middle}.think i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.3;animation:th 1s infinite}.think i:nth-child(2){animation-delay:.15s}.think i:nth-child(3){animation-delay:.3s}
 @keyframes th{50%{opacity:1}}
 .res{font-weight:700}
+/* a PC has the room: bigger timeline cards while the line is short */
+@media(min-width:1240px){.board>.tl.few{--cw:124px}}
+/* phones: full-width buttons within reach of the thumb, the way out of a decision last */
+@media(max-width:600px){.tl .tc .tt{line-height:1.14;padding:3px 5px 5px}.ctrl .btns{width:100%;gap:8px;order:2}.ctrl .btns .btn{flex:1 1 auto;padding:0 12px;white-space:nowrap}.ctrl .chl{order:1}
+.wnav{gap:8px 10px;padding:10px 0 calc(10px + env(safe-area-inset-bottom))}.wnav .wwarn{flex:1 1 100%}.wnav .btn{flex:1 1 auto;padding:0 18px}.wnav .btn:last-child{flex-grow:3}
+.seg{display:flex;flex-wrap:nowrap}.seg button{flex:1 1 auto;padding:4px 8px;font-size:13.5px;line-height:1.2}}
 .res .ok{color:var(--ok)}.res .bad{color:var(--bad)}
 @media(max-width:900px){.stage{grid-template-columns:1fr}.deckcol{position:static;flex-direction:row;align-items:flex-start;justify-content:center;gap:18px}.mc{--cw:170px}.dside{align-items:stretch;max-width:300px;flex:1}.deckcol .left{text-align:left}}
 @media(max-width:600px){.tl{--cw:78px;row-gap:18px}.tl.pick .gp,.tl.wide .gp{width:38px}.gp{width:8px}.deckcol{gap:12px}.mc{--cw:134px}.mc .band{height:32px;font-size:11px}.mc .band span{display:none}.mc .tt{font-size:15.5px;padding:8px 8px 4px}.mc .q{font-size:26px;margin-bottom:10px}.mc .yr{font-size:30px;margin-top:8px}.mc .bk .tt{font-size:13px;padding:4px 8px 2px}.mc .fx{font-size:11.5px;line-height:1.3;padding:2px 8px 8px}.acts{gap:6px}.acts .btn,.guess{min-height:44px;font-size:14px;padding:0 10px}.pchip{flex-basis:140px;min-height:46px;padding:4px 8px 4px 6px;gap:7px}.pchip .sw{width:20px;height:20px;border-radius:6px}.pchip .nm{font-size:14px;min-width:44px}.pchip .nm small{font-size:11.5px}.pchip .cnt small{display:none}.pchip .coins .coin+.coin{display:none}.pchip .coins .cn{display:inline}.ctrl{gap:8px}.chb{min-height:40px}.pchip .cnt{font-size:17px}.board{padding:12px 10px 18px}.ctrl .btn{flex:1}}
@@ -367,7 +377,7 @@ textarea#fbcfg{width:100%;min-height:130px;border-radius:10px;border:1.5px solid
 .ql li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:10px;padding:7px 8px;border-radius:var(--rs);min-height:44px}
 .ql li.on{background:color-mix(in srgb,var(--k) 7%,transparent)}
 .ql li.off{border:1.5px dashed var(--cardLine);color:var(--cardMuted)}
-.ql li.dim{opacity:.6}
+.ql li.dim{opacity:.82}
 .ql li.new{animation:clin .45s cubic-bezier(.2,.8,.2,1)}
 @keyframes clin{from{opacity:0;transform:translateX(-14px)}to{opacity:1}}
 .ql .qn{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:var(--nw) 14px var(--num);background:var(--k);color:var(--ki)}
@@ -395,7 +405,7 @@ textarea#fbcfg{width:100%;min-height:130px;border-radius:10px;border:1.5px solid
 .rrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 10px;border-radius:var(--rb);background:var(--panel);border:1.5px solid var(--line);min-height:52px}
 .rrow.won{border-color:var(--ok);box-shadow:inset 0 0 0 1.5px var(--ok)}
 .rrow.now{border-color:var(--pc);box-shadow:inset 0 0 0 2px var(--pc);background:var(--now)}
-.rrow.out{opacity:.72}
+.rrow.out{opacity:.88}
 .rrow .sw{width:24px;height:24px;border-radius:6px}
 .rrow .nm{font-weight:700;font-size:15px;line-height:1.2;overflow:hidden;text-overflow:ellipsis}
 .rrow .nm small{display:block;font-weight:500;font-size:13px;color:var(--muted);white-space:normal}
@@ -447,7 +457,7 @@ textarea#fbcfg{width:100%;min-height:130px;border-radius:10px;border:1.5px solid
 .hero-quis .qc .ql .qt{font-size:14px}
 .hq-back{position:absolute;left:4%;top:18px;transform:rotate(-7deg);opacity:.92}
 .hq-front{position:relative;width:fit-content;margin:34px 4% 0 auto;transform:rotate(3deg)}
-.hq-toks{position:absolute;left:8%;bottom:8px;display:flex;gap:10px}
+.hq-toks{position:absolute;left:-10px;bottom:-4px;display:flex;gap:6px}
 .tokb{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--pc);color:var(--pt,#fff);font:var(--nw) 21px var(--num);letter-spacing:-.02em;box-shadow:0 4px 10px rgba(0,0,0,.25),inset 0 0 0 3px rgba(255,255,255,.55)}
 .tokb.up{transform:translateY(-14px) rotate(-8deg)}
 @media(max-width:900px){.hero-quis{max-width:560px;width:100%;margin:0 auto;order:-1}}
@@ -473,7 +483,7 @@ textarea#fbcfg{width:100%;min-height:130px;border-radius:10px;border:1.5px solid
 .facts li.factl button b { text-decoration: none; display: inline-block; }
 .facts li.factl:hover { border-color: var(--ink); }
 @media (max-width: 600px) { .facts li.factl button { padding: 6px 11px; } }
-@media(max-width:600px){.hq-front .ql li.off{display:none}.hq-back .ql li:nth-child(n+4){display:none}.hq-toks{left:0;gap:6px}.hero-quis .tokb{width:36px;height:36px;font-size:15px}}
+@media(max-width:600px){.hq-front .ql li:nth-child(n+3){display:none}.hq-back .ql li:nth-child(n+3){display:none}.hq-toks{left:0;gap:6px}.hero-quis .tokb{width:36px;height:36px;font-size:15px}}
 @media(max-width:900px){header #hAll{display:none}}   /* the people count on the start screen opens the list instead */
 </style>
 <script>// Quis Sum? – German texts. Keys are the English texts exactly as the game draws them (see lang.js for {placeholders}).
@@ -561,6 +571,7 @@ window.I18N_DE = Object.assign(window.I18N_DE || {}, {
   'Start new game': 'Neues Spiel', 'Play online': 'Online spielen', 'Practice': 'Training', 'Continue saved game': 'Gespeichertes Spiel fortsetzen',
   'Rejoin room {c}': 'Raum {c} wieder beitreten', 'Forget': 'Vergessen', 'clue by clue': 'Hinweis für Hinweis', 'practice': 'Training',
   // setup
+  'Two players have the same name. In the game, the second one is called “{n}”.': 'Zwei Spieler haben denselben Namen. Im Spiel heißt der zweite „{n}“.',
   'New game': 'Neues Spiel', 'Online game': 'Online-Spiel', 'How to play': 'Spielart', 'Answers': 'Antworten',
   'Name each person with as few clues as you can: 6 points with one clue, 1 point with all six. Your best score is kept.':
     'Nenn jede Person mit so wenigen Hinweisen wie möglich: 6 Punkte mit einem Hinweis, 1 Punkt mit allen sechs. Deine Bestleistung wird gespeichert.',
@@ -595,7 +606,7 @@ window.I18N_DE = Object.assign(window.I18N_DE || {}, {
   'Pass to {a}': 'Weiter an {a}', 'I’m {a} – show me': 'Ich bin {a} – zeig es mir',
   'The others look away – your answer stays secret until the card is revealed.': 'Die anderen schauen weg – deine Antwort bleibt geheim, bis die Karte aufgedeckt wird.', 'With {n} – a right answer scores {p}.': 'Mit {n} – eine richtige Antwort bringt {p}.',
   'Lock it in': 'Festlegen', 'Not yet': 'Noch nicht', 'Start typing a name': 'Namen eintippen', 'Name': 'Name',
-  'Pick a name from the list – everyone in the deck is there.': 'Wähle einen Namen aus der Liste – alle Personen im Stapel stehen darauf.', 'Nobody in the deck by that name.': 'Niemand im Stapel heißt so.',
+  'Tap a name in the list, then lock it in. Everyone in the deck is there.': 'Tippe auf einen Namen in der Liste und lege ihn fest. Alle Personen im Stapel stehen darauf.', 'Nobody in the deck by that name.': 'Niemand im Stapel heißt so.',
   'Search people': 'Personen suchen', 'All': 'Alle',
   'right answers': 'richtige Antworten', 'clues needed on average': 'Hinweise im Schnitt', 'bids won': 'gewonnene Gebote', 'cards won by “Name it!”': 'Karten durch „Raus damit!“',
   // end
@@ -763,7 +774,7 @@ window.QUIS_RULES_DE = `<h2>So wird gespielt</h2>
 .lang-b svg{width:24px;height:16px;display:block;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
 .lang-b[aria-pressed=true]{opacity:1;background:rgba(255,255,255,.2)}
 .lang-b:hover{opacity:.85}.lang-b:focus-visible{outline:3px solid var(--focus,#d9a841);outline-offset:1px}
-@media(max-width:480px){.lang-b{width:32px}.lang-b svg{width:21px;height:14px}}`;
+@media(max-width:480px){.lang-b{width:36px}.lang-b svg{width:21px;height:14px}}`;
   const listeners = [];
   function setLang(k) {
     if (k !== 'en' && k !== 'de') return;
@@ -940,6 +951,14 @@ const isHost = () => !ONLINE || ONLINE.host;
 const isLocalHuman = p => !!(S && S.players[p] && !S.players[p].cpu && mine(p));
 const localHumans = () => S.players.map((_, i) => i).filter(isLocalHuman);
 
+// two players with the same name become "Ana" and "Ana 2": the history matches people by name
+function uniqNames(list) { const seen = new Set(); return list.map(n => { let m = n, i = 2; while (seen.has(hKey(m))) m = n.slice(0, 14).trim() + ' ' + i++; seen.add(hKey(m)); return m; }); }
+function dupHint() {
+  const el = $('#dupHint'); if (!el) return;
+  const raw = setup.mode === 'solo' ? [] : Array.from({ length: setup.n }, (_, i) => (setup.names[i] || '').trim() || ((setup.types[i] || 'h') === 'h' ? DEF_NAMES[i] : `CPU ${DEF_NAMES[i]}`)).concat(remoteSeats().map(r => r.name));
+  const u = uniqNames(raw), i = u.findIndex((n, j) => n !== raw[j]);
+  el.hidden = i < 0; el.textContent = i < 0 ? '' : L18.t(`Two players have the same name. In the game, the second one is called “${u[i]}”.`);
+}
 function buildPlayers(remote) {
   if (setup.mode === 'solo') return [{ name: (setup.names[0] || '').trim() || T('You'), cpu: null, dev: 'local' }];
   const P = [];
@@ -948,7 +967,8 @@ function buildPlayers(remote) {
     P.push({ name: (setup.names[i] || '').trim() || (t === 'h' ? DEF_NAMES[i] : `CPU ${DEF_NAMES[i]}`), cpu: t === 'h' ? null : t, dev: ONLINE ? ONLINE.me : 'local' });
   }
   for (const r of remote || []) P.push({ name: r.name, cpu: null, dev: r.uid });
-  return P.slice(0, 6);
+  const L = P.slice(0, 6), u = uniqNames(L.map(p => p.name)); L.forEach((p, i) => { p.name = u[i]; });
+  return L;
 }
 const cfgFromSetup = () => ({ mode: setup.mode, ans: ONLINE && setup.ans === 'say' ? 'type' : setup.ans, target: targetOf(setup), cats: setup.cats.slice(), eras: setup.eras.slice(), diff: setup.diff });
 function newGame(cfg, players) {
@@ -1292,6 +1312,7 @@ function renderSetup() {
       <section><p class="lbl">${solo ? 'Player' : ONLINE ? 'Players on this device' : 'Players'}</p>
         ${solo ? '' : `<div class="chips sm" id="nChips">${nChips.map(k => `<button class="chip" data-n="${k}" aria-pressed="${k === setup.n}">${k}</button>`).join('')}</div>`}
         ${rows}
+        <p class="hint" id="dupHint" translate="no" hidden></p>
         ${!solo && !ONLINE ? '<p class="hint">Mix people and computer players. Answers are made in turn on this device – the others look away.</p>' : ''}</section>
       <section><p class="lbl">Answers</p><div class="modes three sm">${answers.map(([k, n, d]) => `<button class="mode" data-ans="${k}" aria-pressed="${setup.ans === k}"><span class="mi">${ic(k, 22, 1.9)}</span><b>${n}</b><span>${d}</span></button>`).join('')}</div>${sayNote}</section>
       <section><p class="lbl">Categories</p><div class="chips sm" id="cChips">${CATS.map(c => `<button class="chip" data-cat="${c.k}" aria-pressed="${setup.cats.includes(c.k)}" style="${kvar(c.k)}"><span class="kc">${ic(c.k, 15, 2.1)}</span>${c.n} <small>${counts[c.k]}</small></button>`).join('')}</div>
@@ -1302,7 +1323,7 @@ function renderSetup() {
     </div>
     <div class="wnav"><span class="wwarn ${tooFew || noHuman ? 'bad' : ''}">${tooFew ? `Only ${pool.length} people – choose more categories or eras.` : noHuman ? 'At least one player has to be a person.' : small ? `${num(pool.length)} people – the deck may run out first; then the leader wins.` : `${num(pool.length)} people in the deck`}</span>
       <button class="btn ghost" id="sBack">Back</button><button class="btn" id="sGo" ${tooFew || noHuman ? 'disabled' : ''}>${solo ? 'Start practice' : 'Start game'}</button></div>`;
-  wireSetup();
+  wireSetup(); dupHint();
   olLobbyPush();
 }
 function readNames() { for (let i = 0; i < 6; i++) { const el = $('#nm' + i); if (el) setup.names[i] = el.value; const ty = $('#ty' + i); if (ty) setup.types[i] = ty.value; } }
@@ -1325,7 +1346,7 @@ function wireSetup() {
     saveSetup(); renderSetup();
   };
   root.onchange = e => { if (e.target.matches('select')) { readNames(); saveSetup(); renderSetup(); } };
-  root.oninput = e => { if (e.target.matches('input')) { readNames(); saveSetup(); olLobbyPush(); } };
+  root.oninput = e => { if (e.target.matches('input')) { readNames(); saveSetup(); dupHint(); olLobbyPush(); } };
 }
 function startGame() {
   newGame(cfgFromSetup(), buildPlayers(remoteSeats()));
@@ -1504,7 +1525,7 @@ const stillTodo = (p, k) => { const t = localTodo(); return !!(t && (t.p === p |
 // a typed or picked answer; secret behind a cover when others on this device could see it
 function openAnswer(p) {
   if (!S || S.ans === 'say') return;
-  let stage = needCover() ? 'cover' : 'input', q = '', pick = null, hl = 0;
+  let stage = needCover() ? 'cover' : 'input', q = '', pick = null, hl = -1;
   const solo = S.mode === 'solo', P = S.players;
   const draw = () => {
     if (!S || !stillTodo(p)) { closeSheet(); return; }
@@ -1518,7 +1539,7 @@ function openAnswer(p) {
       $('#sheet').onkeydown = e => { if (/^[1-4]$/.test(e.key)) { $$('#aOpts .opt')[+e.key - 1].click(); e.preventDefault(); } else if (e.key === 'Enter' && pick != null) { lock(); e.preventDefault(); } };
     } else {
       openSheet(`<button class="btn ghost x">Not yet</button>${head}<div class="ansbox"><input id="aQ" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Start typing a name" aria-label="Name" value="${esc(q)}" autofocus><div class="sugg" id="aS" role="listbox" translate="no"></div></div>
-        <p class="hint">Pick a name from the list – everyone in the deck is there.</p>
+        <p class="hint">Tap a name in the list, then lock it in. Everyone in the deck is there.</p>
         <div class="kpbtns"><button class="btn" id="aOk" disabled>${esc(T('Lock it in'))}</button></div>`, { narrow: true });
       const list = () => {
         const ids = search(q); hl = Math.min(hl, Math.max(0, ids.length - 1));
@@ -1527,13 +1548,13 @@ function openAnswer(p) {
         $('#aOk').disabled = pick == null;
       };
       list();
-      $('#aQ').oninput = e => { q = e.target.value; pick = null; hl = 0; list(); };
+      $('#aQ').oninput = e => { q = e.target.value; pick = null; hl = -1; list(); };
       $('#aS').onclick = e => { const b = e.target.closest('[data-id]'); if (!b) return; pick = +b.dataset.id; q = pN(PEOPLE[pick]); $('#aQ').value = q; list(); };
       $('#aQ').onkeydown = e => {
         const ids = search(q);
         if (e.key === 'ArrowDown') { hl = Math.min(ids.length - 1, hl + 1); list(); e.preventDefault(); }
         else if (e.key === 'ArrowUp') { hl = Math.max(0, hl - 1); list(); e.preventDefault(); }
-        else if (e.key === 'Enter') { e.preventDefault(); if (pick != null) lock(); else if (ids.length) { pick = ids[hl]; q = pN(PEOPLE[pick]); $('#aQ').value = q; list(); } }
+        else if (e.key === 'Enter') { e.preventDefault(); if (pick != null) lock(); else if (ids.length) { pick = ids[Math.max(0, hl)]; q = pN(PEOPLE[pick]); $('#aQ').value = q; list(); } }
       };
     }
     $('#aOk').onclick = lock;
