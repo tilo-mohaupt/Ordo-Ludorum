@@ -540,6 +540,22 @@ textarea#fbcfg{width:100%;min-height:130px;border-radius:10px;border:1.5px solid
 .cbtn{border:0;background:none;padding:0;width:100%;display:block;text-align:left;border-radius:var(--rb)}
 .cbtn:disabled{cursor:default;opacity:1}
 
+/* the small map in the corner, and the continent bar above the world map */
+.inset{position:absolute;left:8px;bottom:8px;z-index:2;width:clamp(118px,27%,210px);padding:0;border:1.5px solid var(--line);border-radius:var(--rs);overflow:hidden;background:var(--sea);box-shadow:var(--shadow);cursor:pointer;line-height:0}
+.inset[hidden]{display:none}
+.inset svg{display:block;width:100%;height:auto}
+.inset .il{fill:var(--land);stroke:none}.inset .ip{fill:color-mix(in srgb,var(--poss) 75%,var(--land))}.inset .ih{fill:color-mix(in srgb,var(--accent) 60%,var(--land))}
+.inset .iv{fill:color-mix(in srgb,var(--accent) 10%,transparent);stroke:var(--accent)}
+.inset .iw{stroke:#fff}.inset .iff{fill:var(--fug);stroke:#fff}
+.inset .is{fill:none;stroke:var(--fug)}.inset .isd{fill:var(--fug);stroke:none}
+.zbar{display:flex;gap:6px;margin:0 0 8px;overflow-x:auto;scrollbar-width:none}
+.zbar::-webkit-scrollbar{display:none}
+.zb{flex:1 0 auto;min-height:36px;padding:0 12px;border-radius:var(--rb);border:1.5px solid var(--line);background:transparent;color:inherit;font-weight:700;font-size:13.5px}
+.zb[aria-pressed=true]{background:var(--chipOn);border-color:var(--chipOn);color:var(--chipOnInk)}
+.fhead{flex:1 1 220px;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--muted);margin-top:4px}
+.fbr{flex-basis:100%;height:0;margin:-3px 0}
+.opts .nofly{flex-basis:100%;display:flex;align-items:center;gap:6px}.nofly svg{flex:none}
+
 /* phones: the clues in a strip above the map */
 .cstrip{display:none}
 
@@ -640,6 +656,8 @@ textarea#fbcfg{width:100%;min-height:130px;border-radius:10px;border:1.5px solid
   .cstrip:not([hidden]){display:flex;gap:6px;overflow-x:auto;margin:0 -8px 8px;padding:0 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .cstrip::-webkit-scrollbar{display:none}
   .stage.fug.sidefirst .cstrip{display:none}
+  .zbar:not(.need){display:none}
+  .zbar{gap:5px}.zb{padding:0 9px;font-size:13px}.fhead{flex-basis:100%}
   .cs{display:flex;align-items:center;gap:5px;flex:none}
   .cs .rn{display:inline-flex;flex-direction:column;align-items:center;gap:1px;font:700 11.5px var(--num);color:var(--muted)}.cs .rn span{display:inline-flex;gap:1px}
   .cs .clue{min-height:44px;padding:4px 10px 4px 5px;gap:7px;width:auto}.cs .clue .ci{width:26px;height:26px}.cs .clue .cx small{font-size:10.5px}.cs .clue .cx b{font-size:13.5px;white-space:nowrap}
@@ -699,6 +717,7 @@ window.I18N_DE = Object.assign(window.I18N_DE || {}, {
   'The fugitive': 'Das Phantom', 'The fugitive’s cunning': 'Wie gerissen ist das Phantom?',
   'Every player is the fugitive once, in seat order. Points: one per round survived, plus 3 for getting away.': 'Jeder ist einmal das Phantom, der Reihe nach. Punkte: einer pro überstandener Runde, 3 extra fürs Entkommen.',
   'Map': 'Gebiet',
+  'Flights: 4 for the fugitive. The hunter pawns start with none – every sighting gives each pawn one, at most 2.': 'Flüge: 4 für das Phantom. Die Jägerfiguren starten ohne Flug – jede Sichtung bringt jeder Figur einen, höchstens 2.',
   'Flights: {a:d} for the fugitive, {b:d} for each hunter pawn. In a continent game only its countries and hub airports count.': 'Flüge: {a} für das Phantom, {b} für jede Jägerfigur. In einem Kontinent zählen nur seine Länder und Drehkreuze.',
   'Clues': 'Hinweise', 'Fugitive picks': 'Phantom wählt', 'Three clue cards each round – the fugitive leaves one.': 'Jede Runde drei Hinweiskarten – das Phantom hinterlässt eine.',
   'Random clue': 'Zufallshinweis', 'The game draws one clue each round.': 'Das Spiel zieht jede Runde einen Hinweis.',
@@ -749,7 +768,11 @@ window.I18N_DE = Object.assign(window.I18N_DE || {}, {
   'Ask the fugitive': 'Frag das Phantom',
   'Caught!': 'Geschnappt!', 'Got away!': 'Entkommen!', 'Where do you hide?': 'Wo versteckst du dich?', 'Not next door to a hunter': 'Nicht direkt neben einem Jäger',
   'You are in {c}': 'Dein Versteck: {c}', 'Where next?': 'Wohin als Nächstes?', 'Which clue do you leave?': 'Welchen Hinweis hinterlässt du?',
-  'Pawn {n} in {c}': 'Figur {n} · {c}', '{n} flights left': 'noch {n} Flüge', '1 flight left': 'noch 1 Flug', 'Fugitive: 1 flight': 'Phantom: 1 Flug', 'Where is the fugitive?': 'Wo ist das Phantom?',
+  'Pawn {n} in {c}': 'Figur {n} · {c}', '{n} flights left': 'noch {n} Flüge', '1 flight left': 'noch 1 Flug', 'No flights left': 'kein Flug mehr', 'Next flight in round {n}': 'nächster Flug: Runde {n}',
+  'Flights, closest to {c} first': 'Flüge – die nächsten an der Sichtung zuerst', 'Flights, farthest from the hunters first': 'Flüge – die fernsten von den Jägern zuerst', 'Land and ferries': 'Land und Fähre', '{n} more…': '{n} weitere …',
+  'No flight from {c}: its nearest airports are next door – {h}.': 'Kein Flug ab hier ({c}): Die nächsten Drehkreuze sind gleich nebenan – {h}.', 'No flight from {c} now: the airports are taken.': 'Gerade kein Flug ab hier ({c}): Die Drehkreuze sind besetzt.',
+  'Every pawn got a flight. Tap where it goes – or stay.': 'Jede Figur hat einen Flug bekommen. Tippe an, wohin sie zieht – oder bleib.', 'Every pawn gets a flight.': 'Jede Figur bekommt einen Flug.',
+  'World': 'Welt', 'Oceania': 'Ozeanien', 'Small map of the whole board – tap to go there': 'Kleine Karte des ganzen Spielfelds – tippe, um dorthin zu springen', 'Fugitive: 1 flight': 'Phantom: 1 Flug', 'Where is the fugitive?': 'Wo ist das Phantom?',
   '1 possible country': '1 mögliches Land', '{n} possible countries': '{n} mögliche Länder',
   'Stay in {c}': 'Bleiben ({c})', '{n} flights…': '{n} Flüge …', 'Night train: move twice ({n} left)': 'Nachtzug: zweimal ziehen (noch {n})',
   'Tap a shaded country on the map – {n} are far enough from the hunters.': 'Tippe ein gefärbtes Land auf der Weltkarte an – {n} sind weit genug von den Jägern entfernt.',
@@ -865,7 +888,7 @@ window.FUGAE_RULES_DE = (sight, seas, hubs) => `<h2>So wird gespielt</h2>
     <li>Die Jäger sehen immer, <b>wie</b> das Phantom gereist ist (Grenze, Fähre oder Flug), aber nie <b>wohin</b>. Stattdessen bekommen sie einen <b>Hinweis</b> auf das Land.</li>
     <li>Zu Beginn der Runden ${sight.join(', ')} wird das Phantom <b>gesehen</b>: Die Jäger erfahren das Land. Danach zieht das Phantom heimlich weiter, noch bevor die Jäger ziehen. In diesen Runden gibt es keinen Hinweis – die Jäger sehen nur, wie das Phantom gereist ist.</li>
     <li>Wer mit einer Figur in das Land des Phantoms zieht, schnappt es. Das Phantom darf kein Land mit einem Jäger betreten – ohne Ausweg sitzt es in der Falle.</li>
-    <li>Flüge sind begrenzt: Das Phantom und jede Figur haben ein paar Tickets. Landgrenzen und Fähren sind frei.</li>
+    <li>Flüge sind begrenzt, Landgrenzen und Fähren sind frei. Auf der Weltkarte hat das Phantom 4 Flüge; die Figuren starten ohne Flug, und jede Sichtung bringt jeder Figur einen (höchstens 2 gleichzeitig). Auf einem Kontinent hat das Phantom 3 Flüge und jede Figur 1.</li>
     <li>Das Phantom hat außerdem zwei <b>Nachtzüge</b>: zweimal ziehen in einer Runde. Die Jäger sehen beide Reisearten und bekommen einen Hinweis auf das Land, in dem das Phantom ankommt.</li>
     <li>Die Jäger gewinnen, wenn sie das Phantom schnappen. Das Phantom gewinnt, wenn es bis zum Ende der letzten Runde frei bleibt.</li></ul>
   <h3>Wer flieht</h3><ul>
@@ -1305,7 +1328,8 @@ const ROUNDS = [10, 15, 20];
 const PAWNS = [2, 3, 4, 5];
 const ASKMAX = 2;                            // each question at most twice per chase
 const DBL0 = 2;                              // night trains: the fugitive moves twice in one round
-const FLY0 = arena => arena === 'world' ? [4, 2] : [3, 1];     // flights: [fugitive, each hunter pawn]
+const FLY0 = arena => arena === 'world' ? [4, 0] : [3, 1];     // flights at the start: [fugitive, each hunter pawn]
+const TIXMAX = 2;                            // on the world map every sighting gives each pawn one flight, at most this many at a time
 const ROUTE_N = [3, 5, 8];
 const routePts = d => d == null ? 0 : [5, 3, 2, 1][d] || 0;   // legs over the best route: 0 → 5, 1 → 3, 2 → 2, 3 → 1
 
@@ -1325,21 +1349,25 @@ const asker = () => { const h = hunters(); return h[(Math.max(1, S.round) - 1) %
 const fugName = () => S.fug < 0 ? T('The fugitive') : S.players[S.fug].name;
 
 /* ---------- the chase ---------- */
+const AMERICAS = g => g.list.filter(k => dist(g, 'USA', k, false) < 99);     // the American mainland and what a ferry reaches from there
 function startChase() {
   const g = G(), r = RN, [ff, hf] = FLY0(S.arena);
   S.fug = S.role === 'cpu' ? -1 : S.role === 'one' ? S.fug0 : S.order[S.ci];
   const hs = hunters();
   // spread the hunters out over the part of the map you can cross without flying
   const pool = g.main.filter(k => legs(g, k, false).length >= 2);
+  // on the world map one pawn starts in the Americas in about every third chase
+  const west = S.arena === 'world' && r() < 1 / 3 ? AMERICAS(g).filter(k => legs(g, k, false).length >= 2) : null;
   let best = null;
   for (let t = 0; t < 60; t++) {
-    const p = [];
+    const p = west ? [pick(west, r)] : [];
     while (p.length < S.npawns) { const k = pick(pool, r); if (!p.includes(k)) p.push(k); }
     let sc = 99; for (let i = 0; i < p.length; i++) for (let j = i + 1; j < p.length; j++) sc = Math.min(sc, dist(g, p[i], p[j], false));
     if (!best || sc > best.sc) best = { p, sc };
   }
+  if (west) shuffleR(best.p, r);
   S.pawns = best.p.map((at, i) => ({ own: hs[i % hs.length], at, fly: hf, st: at }));
-  Object.assign(S, { phase: 'hide', round: 0, turn: 0, fpos: null, ftrail: [], ffly: ff, fly0: [ff, hf], fdbl: DBL0, dbl: 0, clog: [], offer: null, asked: {}, poss: null, seen: null, caught: null, pmoves: [], outcome: null });
+  Object.assign(S, { phase: 'hide', round: 0, turn: 0, fpos: null, ftrail: [], ffly: ff, fly0: [ff, hf], fdbl: DBL0, dbl: 0, clog: [], offer: null, asked: {}, poss: null, seen: null, tix: S.arena === 'world' ? 1 : 0, caught: null, pmoves: [], outcome: null });
   dealPawns();
 }
 // More hunters than pawns: the pawns change hands every round, so everyone hunts. (Until 31 Dec 2026 some hunters had none.)
@@ -1459,6 +1487,7 @@ function endRound() {
   if (SIGHT.includes(S.round)) {                    // the sighting: everyone learns the country, then the fugitive moves on before the hunters do
     S.clog.push({ r: S.round, t: 'e', seen: S.fpos });
     S.poss = [S.fpos]; S.seen = { at: S.fpos, r: S.round };
+    if (S.tix) S.pawns.forEach(p => { p.fly = Math.min(TIXMAX, p.fly + 1); });      // (games saved before the rule keep their two flights)
   }
   if (!fugMoves().length) { S.caught = { r: S.round, by: null, at: S.fpos }; endChase('caught'); }
 }
@@ -1544,8 +1573,12 @@ const noiseOf = lv => (LV[lv] || LV.cpu2).noise;
 // the fugitive picks a hiding place: far from the hunters, with ways out
 function cpuHide() {
   const g = G(), lv = fugLv(), r = RN;
-  const spots = hideSpots();
-  const sc = k => Math.min(5, Math.min(...S.pawns.map(p => dist(g, p.at, k, false)))) + 0.7 * Math.min(5, legs(g, k, false).length) - (g.main.includes(k) ? 0 : 3) + gauss(r) * noiseOf(lv);
+  let spots = hideSpots();
+  if (S.arena === 'world') {                           // about one chase in six starts in the Americas
+    const am = new Set(AMERICAS(g)), west = r() < 1 / 6, part = spots.filter(k => west ? am.has(k) : g.main.includes(k));
+    if (part.length) spots = part;
+  }
+  const sc = k => Math.min(5, Math.min(...S.pawns.map(p => dist(g, p.at, k, false)))) + 0.7 * Math.min(5, legs(g, k, false).length) - (g.main.includes(k) || legs(g, k, false).length ? 0 : 3) + gauss(r) * noiseOf(lv);
   return spots.map(k => [k, sc(k)]).sort((a, b) => b[1] - a[1])[0][0];
 }
 // The fugitive weighs each move by the chance that a hunter steps into that country next: high when a hunter can reach it
@@ -1911,10 +1944,10 @@ function mapCtl(box, o = {}) {
   };
 }
 // the part of the board a continent game uses
-function homeView(arena) {
+function homeView(arena) {       // also used for the continent bar of the world map ('oc' = Oceania)
   if (arena === 'world') return { x: 0, y: 0, w: MAP.W, h: MAP.H };
   const g = graph(arena), xs = [], ys = [];
-  for (const k of g.list) { if (C[k].lo < -150 && arena !== 'am') continue; const [x, y] = proj(...pt(k)); xs.push(x); ys.push(y); }
+  for (const k of g.list) { if (C[k].lo < -150 && arena !== 'am' && arena !== 'oc') continue; const [x, y] = proj(...pt(k)); xs.push(x); ys.push(y); }
   let x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
   const padX = (x1 - x0) * 0.08 + 12, padY = (y1 - y0) * 0.08 + 12;
   x0 -= padX; x1 += padX; y0 -= padY; y1 += padY;
@@ -2039,7 +2072,7 @@ function renderSetup() {
       ${setup.role === 'one' ? `<p class="lbl" style="margin-top:14px">The fugitive</p><div class="chips sm" id="fChips">${Array.from({ length: nP }, (_, i) => `<button class="chip" data-fug="${i}" aria-pressed="${setup.fug0 === i}"><span class="sw sm" style="background:${PC[i % 6].c}"></span><span translate="no">${esc(seatName(i, rem))}</span></button>`).join('')}</div>` : ''}
       ${setup.role === 'cpu' ? `<p class="lbl" style="margin-top:14px">The fugitive’s cunning</p><div class="seg" id="lvSeg">${TYPES.slice(1).map(([k]) => `<button data-lv="${k}" aria-pressed="${setup.fugLv === k}">${LV[k].n}</button>`).join('')}</div>` : ''}
       ${setup.role === 'turns' ? `<p class="hint" style="margin-top:10px">Every player is the fugitive once, in seat order. Points: one per round survived, plus 3 for getting away.</p>` : ''}</section>
-    <section><p class="lbl">Map</p>${arenaChips}<p class="hint">Flights: ${ff} for the fugitive, ${hf} for each hunter pawn. In a continent game only its countries and hub airports count.</p></section>
+    <section><p class="lbl">Map</p>${arenaChips}<p class="hint">${setup.arena === 'world' ? 'Flights: 4 for the fugitive. The hunter pawns start with none – every sighting gives each pawn one, at most 2.' : `Flights: ${ff} for the fugitive, ${hf} for each hunter pawn. In a continent game only its countries and hub airports count.`}</p></section>
     <section><p class="lbl">Clues</p>${cards(CLUES, 'clue')}
       <p class="hint" style="margin-top:10px">At the start of rounds ${SIGHT.filter(r => r <= setup.rounds).join(', ')} the fugitive is seen: the hunters learn the country. Then the fugitive moves on before they do.</p></section>
     <section><div class="row2">
@@ -2111,15 +2144,42 @@ function render() {
   cpuKick();
 }
 // the game screen keeps its board between moves, so pan and zoom stay where they are
+// the continent bar above the world map (as in Ordo Mundi)
+const ZREG = [['world', 'World'], ['eu', 'Europe'], ['af', 'Africa'], ['as', 'Asia'], ['am', 'Americas'], ['oc', 'Oceania']];
+// The small map in the corner: while the board is zoomed in on a pawn (or the fugitive), it shows all pawns, the last sighting
+// and the part of the board you are looking at. Tapping it moves the view there.
+let INS = null;                               // { on, home } – set by every render
+function viewChanged(v) {
+  const bar = $('#gZbar');
+  if (bar) bar.querySelectorAll('.zb').forEach(b => { const z = UI.zv; b.setAttribute('aria-pressed', !!z && z.k === b.dataset.zr && Math.abs(z.w - v.w) < 1 && Math.abs(z.x - v.x) < 1 && Math.abs(z.y - v.y) < 1); });
+  const el = $('#gInset'); if (!el) return;
+  const on = !!INS && INS.on && v.w < INS.home.w * 0.7;
+  el.hidden = !on; if (!on) return;
+  const r = el.querySelector('.iv'); if (r) { r.setAttribute('x', v.x); r.setAttribute('y', v.y); r.setAttribute('width', v.w); r.setAttribute('height', v.h); }
+}
+let LANDD = {};
+function renderInset(a, cover, fugView) {
+  const el = $('#gInset'), home = homeView(S.arena), g = G();
+  INS = { on: S.kind === 'chase' && !!a && !cover && ['move', 'fmove'].includes(a.k), home };
+  if (!INS.on) { el.innerHTML = ''; el.hidden = true; return; }
+  const all = LANDD[S.arena] || (LANDD[S.arena] = g.list.map(k => MAP.c[k].d).join('')), part = L => L.map(k => MAP.c[k].d).join('');
+  const u = home.w / Math.max(90, el.clientWidth || Math.min(210, Math.max(118, $('#gmap').clientWidth * 0.27)));     // board units per pixel
+  const dot = (k, r, cls, st = '') => { const [x, y] = proj(...pt(k)); return `<circle class="${cls}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r * u).toFixed(1)}" style="stroke-width:${(1.4 * u).toFixed(1)};${st}"/>`; };
+  const hl = UI.hl != null && S.clog[UI.hl] && S.clog[UI.hl].clue && !fugView ? S.clog[UI.hl].clue : null;
+  el.innerHTML = `<svg viewBox="${home.x.toFixed(1)} ${home.y.toFixed(1)} ${home.w.toFixed(1)} ${home.h.toFixed(1)}" aria-hidden="true"><path class="il" d="${all}"/>
+    ${S.help === 'full' && S.poss && !fugView ? `<path class="ip" d="${part(S.poss)}"/>` : ''}${hl ? `<path class="ih" d="${part(g.list.filter(k => clueOk(hl, k)))}"/>` : ''}
+    <rect class="iv" rx="${(2 * u).toFixed(1)}" style="stroke-width:${(1.6 * u).toFixed(1)}"/>
+    ${S.seen && !fugView ? dot(S.seen.at, 6.5, 'is') + dot(S.seen.at, 2, 'isd') : ''}${S.pawns.map((p, i) => dot(p.at, a.k === 'move' && a.i === i ? 4.4 : 3.4, 'iw', `fill:${pcol(S.players[p.own]).c}`)).join('')}${fugView && S.fpos ? dot(S.fpos, 4.4, 'iff') : ''}</svg>`;
+}
 function ensureLayout() {
   if (screen === 'game' && UI.gid === S.gid + S.arena + L18.lang && $('#game #gmap')) return;
   UI.gid = S.gid + S.arena + L18.lang; UI.fitKey = null;
   $('#game').innerHTML = `<div class="pbar" id="gPbar"></div>
     <div class="stage fug"><div class="deckcol case" id="gSide"></div>
-      <div class="board"><div class="bhead" id="gHead"></div><div class="cstrip" id="gStrip" hidden></div><div class="mapwrap">${mapHTML('gmap', T('Map of the travel network'), S.arena)}<div class="handover" id="gHand" hidden></div></div>
+      <div class="board"><div class="bhead" id="gHead"></div><div class="cstrip" id="gStrip" hidden></div>${S.arena === 'world' ? `<div class="zbar" id="gZbar">${ZREG.map(([k, n]) => `<button type="button" class="zb" data-zr="${k}" aria-pressed="false">${esc(T(n))}</button>`).join('')}</div>` : ''}<div class="mapwrap">${mapHTML('gmap', T('Map of the travel network'), S.arena)}<button type="button" class="inset" id="gInset" hidden aria-label="${esc(T('Small map of the whole board – tap to go there'))}"></button><div class="handover" id="gHand" hidden></div></div>
         <div class="opts" id="gOpts"></div><p class="mapnote" id="gNote" hidden></p></div></div>
     <div class="ctrl" id="gCtrl"></div>`;
-  UI.ctl = mapCtl($('#gmap'), { vb: UI.vb && UI.vbArena === S.arena ? UI.vb : null, home: homeView(S.arena), onView: v => { if (S) { UI.vb = v; UI.vbArena = S.arena; } }, onTap: (k, cx, cy) => mapTap(k, cx, cy) });
+  UI.ctl = mapCtl($('#gmap'), { vb: UI.vb && UI.vbArena === S.arena ? UI.vb : null, home: homeView(S.arena), onView: v => { if (S) { UI.vb = v; UI.vbArena = S.arena; viewChanged(v); } }, onTap: (k, cx, cy) => mapTap(k, cx, cy) });
   wireGame();
 }
 // who acts on this device now, and what they may pick
@@ -2178,7 +2238,13 @@ function mapTap(k, cx, cy) {
     return;
   }
   if (a.k === 'ask' || a.k === 'fclue') return;
-  const o = options(a).find(l => l.to === k);
+  const L = options(a);
+  if (UI.flights === selKey(a)) {                        // choosing a flight: a tap close to an airport symbol means that airport
+    const m = $('#gmap .lmap').getScreenCTM(); let b = null;
+    for (const l of L) if (l.t === 'f' && NET.hubs[l.to]) { const [x, y] = proj(...hubPt(l.to)), d = Math.hypot(m.a * x + m.e - cx, m.d * y + m.f - cy); if (d < 20 && (!b || d < b.d)) b = { to: l.to, d }; }
+    if (b) k = b.to;
+  }
+  const o = L.find(l => l.to === k);
   if (o) { UI.sel = { key: selKey(a), to: k }; renderGame(); return; }
   showNote(k ? T('You can’t go to {c} from here.', { c: cn(k) }) : T('Tap a highlighted country.'));
 }
@@ -2271,7 +2337,7 @@ function renderChase() {
   if (over) head.innerHTML = `<h3>${esc(S.outcome === 'caught' ? T('Caught!') : T('Got away!'))}</h3><span class="meta">${esc(T('The fugitive’s route'))}</span>`;
   else if (a && !cover && a.k === 'hide') head.innerHTML = `${ic('hide', 22, 2)}<h3>${esc(T('Where do you hide?'))}</h3><span class="meta">${esc(T('Not next door to a hunter'))}</span>`;
   else if (a && !cover && (a.k === 'fmove' || a.k === 'fclue')) head.innerHTML = `${ic('hide', 22, 2)}<h3>${esc(T('You are in {c}', { c: cn(S.fpos) }))}</h3><span class="meta">${esc(a.k === 'fmove' ? T('Where next?') : T('Which clue do you leave?'))}</span>`;
-  else if (a && a.k === 'move') head.innerHTML = `${swHTML(P[a.p])}<h3>${esc(T('Pawn {n} in {c}', { n: a.i + 1, c: cn(S.pawns[a.i].at) }))}</h3><span class="meta">${esc(T(S.pawns[a.i].fly === 1 ? '1 flight left' : '{n} flights left', { n: S.pawns[a.i].fly }))}</span>`;
+  else if (a && a.k === 'move') head.innerHTML = `${swHTML(P[a.p])}<h3>${esc(T('Pawn {n} in {c}', { n: a.i + 1, c: cn(S.pawns[a.i].at) }))}</h3><span class="meta">${esc(S.pawns[a.i].fly ? T(S.pawns[a.i].fly === 1 ? '1 flight left' : '{n} flights left', { n: S.pawns[a.i].fly }) : S.tix && nextSeen ? T('Next flight in round {n}', { n: nextSeen }) : T('No flights left'))}</span>`;
   else head.innerHTML = `<h3>${esc(T('Where is the fugitive?'))}</h3><span class="meta">${S.help === 'full' && S.poss ? esc(possN === 1 ? T('1 possible country') : T('{n} possible countries', { n: possN })) : ''}</span>`;
 
   // board: shapes
@@ -2309,6 +2375,7 @@ function renderChase() {
   const fk = over ? `over:${S.ci}` : a && !cover ? `${a.k}:${S.ci}:${S.round}:${a.i ?? ''}:${S.dbl || 0}` : `w:${S.ci}:${S.round}:${S.phase === 'hunt' ? S.turn : S.phase}`;
   if (UI.fitKey !== fk) {
     UI.fitKey = fk;
+    if (innerWidth <= 600 && a && !cover && ['hide', 'fmove', 'move'].includes(a.k) && scrollY > 0) window.scrollTo(0, 0);    // phones: a new move starts at the board, not down in the last list
     let pts = [];
     if (over) pts = S.ftrail.concat(S.pawns.map(p => p.at)).map(k => proj(...pt(k)));
     else if (a && !cover && a.k !== 'ask' && a.k !== 'fclue') {
@@ -2318,16 +2385,35 @@ function renderChase() {
     }
     requestAnimationFrame(() => { if (!UI.ctl) return; if (pts.length) UI.ctl.fit(pts, 50, S.arena === 'world' ? 1 / 5 : 1 / 3.2); else UI.ctl.home(); });
   }
+  renderInset(a, cover, fugView);
   UI.ctl.draw();
+  if ($('#gZbar')) $('#gZbar').classList.toggle('need', over || !!(a && !cover && (a.k === 'hide' || UI.flights === selKey(a))));
 
   // destinations as buttons too (tiny countries, flights, keyboards)
   const optsEl = $('#gOpts');
   if (a && !cover && opts.length && ['hide', 'fmove', 'move'].includes(a.k) && opts.length <= 60) {
     let sorted = opts.slice().sort((x, y) => RANK[x.t === 'h' ? 'l' : x.t] - RANK[y.t === 'h' ? 'l' : y.t] || byName(x.to, y.to));
-    const fl = sorted.filter(o => o.t === 'f'), fold = fl.length > 6 && UI.flights !== selKey(a) && !fl.some(o => o.to === sel);
-    if (fold) sorted = sorted.filter(o => o.t !== 'f');
+    // Many flights stay folded: first the ones that matter most (hunters: close to the last sighting; the fugitive: far from the pawns), then all
+    const fl = sorted.filter(o => o.t === 'f'), many = fl.length > 6, open = UI.flights === selKey(a), all = UI.flightsAll === selKey(a);
+    let fhead = '', rest = 0;
+    if (many) {
+      const near = k => a.k === 'move' ? (S.seen ? km(pt(S.seen.at), pt(k)) : 0) : -Math.min(...S.pawns.map(p => km(pt(p.at), pt(k))));
+      const F = fl.slice().sort((x, y) => near(x.to) - near(y.to)), show = !open ? F.filter(o => o.to === sel) : all ? F : F.filter((o, i) => i < 8 || o.to === sel);
+      rest = F.length - show.length;
+      if (open && (a.k !== 'move' || S.seen)) fhead = `<span class="fhead">${trIcon('f', 14)}${esc(a.k === 'move' ? T('Flights, closest to {c} first', { c: cn(S.seen.at) }) : T('Flights, farthest from the hunters first'))}</span>`;
+      sorted = (open ? [] : sorted.filter(o => o.t !== 'f')).concat(show);      // open: only the flights, with a way back
+    }
+    // tickets, but no flight: say why
+    const left = a.k === 'move' ? S.pawns[a.i].fly : a.k === 'fmove' ? S.ffly : 0, here = a.k === 'move' ? S.pawns[a.i].at : S.fpos;
+    let nofly = '';
+    if (left > 0 && here && !fl.length) {
+      const hs = NET.hubs[here] ? [] : g.hubOf[here] || [], next = hs.filter(h => { const e = legOf(g, here, h); return e && e.t !== 'f'; });
+      nofly = `<p class="hint nofly">${trIcon('f', 14)}<span>${esc(hs.length && next.length === hs.length ? T('No flight from {c}: its nearest airports are next door – {h}.', { c: cn(here), h: next.map(cn).join(', ') }) : T('No flight from {c} now: the airports are taken.', { c: cn(here) }))}</span></p>`;
+    }
+    const chip = o => `<button class="ochip t-${o.t}" data-to="${o.to}" aria-pressed="${sel === o.to}">${o.t !== 'h' ? trIcon(o.t, 14) : ''}<span translate="no">${esc(optLabel(o))}</span></button>`;
     const dblBtn = a.k === 'fmove' && !S.dbl && S.fdbl > 0 ? `<button class="ochip dbl" data-dbl="1" aria-pressed="${UI.dbl === selKey(a)}">${ic('train', 15, 2)}<span>${esc(T('Night train: move twice ({n} left)', { n: S.fdbl }))}</span></button>` : '';
-    optsEl.innerHTML = `${dblBtn}${a.k === 'move' ? `<button class="ochip stay" data-stay="1">${ic('stay', 15, 2)}<span>${esc(T('Stay in {c}', { c: cn(S.pawns[a.i].at) }))}</span></button>` : ''}${sorted.map(o => `<button class="ochip t-${o.t}" data-to="${o.to}" aria-pressed="${sel === o.to}">${o.t !== 'h' ? trIcon(o.t, 14) : ''}<span translate="no">${esc(optLabel(o))}</span></button>`).join('')}${fold ? `<button class="ochip t-f more" data-flights="1">${trIcon('f', 14)}<span>${esc(T('{n} flights…', { n: fl.length }))}</span></button>` : ''}`;
+    const back = many && open ? `<button class="ochip more" data-flights="back">${ic('back', 15, 2.2)}<span>${esc(T('Land and ferries'))}</span></button>` : '';
+    optsEl.innerHTML = `${dblBtn}${back}${a.k === 'move' && !back ? `<button class="ochip stay" data-stay="1">${ic('stay', 15, 2)}<span>${esc(T('Stay in {c}', { c: cn(S.pawns[a.i].at) }))}</span></button>` : ''}${sorted.filter(o => !many || o.t !== 'f').map(chip).join('')}${many ? fhead + (open ? '<span class="fbr"></span>' : '') + sorted.filter(o => o.t === 'f').map(chip).join('') : ''}${rest ? `<button class="ochip t-f more" data-flights="${open ? 'all' : '1'}">${trIcon('f', 14)}<span>${esc(open ? T('{n} more…', { n: rest }) : T('{n} flights…', { n: fl.length }))}</span></button>` : ''}${nofly}`;
     optsEl.hidden = false;
   } else if (a && !cover && a.k === 'hide') { optsEl.innerHTML = `<p class="hint">${esc(T('Tap a shaded country on the map – {n} are far enough from the hunters.', { n: opts.length }))}</p>`; optsEl.hidden = false; }
   else { optsEl.innerHTML = ''; optsEl.hidden = true; }
@@ -2353,14 +2439,14 @@ function renderChase() {
   else if (a && a.k === 'fmove') { const o = opts.find(x => x.to === sel); who = `${ic(S.dbl ? 'train' : 'hide', 30, 1.8)}<span>${esc(S.dbl ? T('{n}, night train – one more move', { n: P[a.p].name }) : T('{n}, where do you go?', { n: P[a.p].name }))}<small>${esc(o ? T(SIGHT.includes(S.round + 1) && S.round < S.rounds && !(UI.dbl === selKey(a)) ? '{c} by {t} – the hunters see you there at the start of round {n}, then you move on.' : '{c} by {t} – the hunters see how you travel, not where.', { c: cn(sel), t: T(TRN[o.t]), n: S.round + 1 }) : UI.dbl === selKey(a) ? T('Night train: after this move you move once more.') : justSeen() && !S.dbl ? T('The hunters have just seen you here. Move on – they don’t get a clue this round.') : T('Tap a highlighted country. Countries with a hunter are closed.'))}</small></span>`; btns = `<button class="btn" id="cFmove" ${o ? '' : 'disabled'}>${esc(o && o.t === 'f' ? T('Fly there') : T('Go there'))}</button>`; }
   else if (a && a.k === 'fclue') who = `${ic('hide', 30, 1.8)}<span>${esc(T('{n}, leave one clue', { n: P[a.p].name }))}<small>${esc(T('Pick the clue that gives away the least.'))}</small></span>`;
   else if (a && a.k === 'ask') who = `${swp(P[a.p])}<span>${esc(T('{n}, what do you ask?', { n: P[a.p].name }))}<small>${esc(T('The fugitive has to answer truthfully.'))}</small></span>`;
-  else if (a && a.k === 'move') { const o = opts.find(x => x.to === sel); who = `${swp(P[a.p])}<span>${esc(T('{n}, move pawn {i}', { n: P[a.p].name, i: a.i + 1 }))}<small>${esc(o ? T('To {c} by {t}.', { c: cn(sel), t: T(TRN[o.t]) }) : T('Tap where it goes – or stay.'))}</small></span>`; btns = `<button class="btn ghost" id="cStay">${esc(T('Stay'))}</button><button class="btn" id="cMove" ${o ? '' : 'disabled'}>${esc(T('Move pawn'))}</button>`; }
+  else if (a && a.k === 'move') { const o = opts.find(x => x.to === sel); who = `${swp(P[a.p])}<span>${esc(T('{n}, move pawn {i}', { n: P[a.p].name, i: a.i + 1 }))}<small>${esc(o ? T('To {c} by {t}.', { c: cn(sel), t: T(TRN[o.t]) })   : justSeen() && S.tix ? T('Every pawn got a flight. Tap where it goes – or stay.') : T('Tap where it goes – or stay.'))}</small></span>`; btns = `<button class="btn ghost" id="cStay">${esc(T('Stay'))}</button><button class="btn" id="cMove" ${o ? '' : 'disabled'}>${esc(T('Move pawn'))}</button>`; }
   else {
     let w = '';
     if (S.phase === 'fmove' && justSeen()) w = T('Seen in {c}! {f} moves on', { c: cn(S.seen.at), f: fugName() });
     else if (['hide', 'fmove', 'fclue'].includes(S.phase)) w = fugIsCpu() ? T('The fugitive is on the move') : T('{n} is on the move', { n: fugName() });
     else if (S.phase === 'ask') w = T('{n} is choosing a question', { n: P[asker()].name });
     else if (S.phase === 'hunt') w = T('{n} moves pawn {i}', { n: P[S.pawns[S.turn].own].name, i: S.turn + 1 });
-    who = `<span>${esc(w)}${think}<small>${esc(ONLINE ? T('Everyone sees the hunters move.') : T('Watch the board.'))}</small></span>`;
+    who = `<span>${esc(w)}${think}<small>${esc(S.phase === 'fmove' && justSeen() && S.tix ? T('Every pawn gets a flight.') : ONLINE ? T('Everyone sees the hunters move.') : T('Watch the board.'))}</small></span>`;
   }
   $('#gCtrl').innerHTML = `<div class="who">${who}</div><div class="btns">${btns}</div>`;
   if (over && UI.overAnn !== S.ci) { UI.overAnn = S.ci; announce(); }
@@ -2418,7 +2504,9 @@ function renderRoute() {
     const pts = ks.filter(k => card.o || legOf(g, card.a, k) || true).map(k => proj(...pt(k)));
     requestAnimationFrame(() => UI.ctl && UI.ctl.fit(card.o ? pts : [proj(...pt(card.a)), proj(...pt(card.b))], 50, S.arena === 'world' ? 1 / 4 : 1 / 3));
   }
+  INS = null;
   UI.ctl.draw();
+  if ($('#gZbar')) $('#gZbar').classList.add('need');
   const optsEl = $('#gOpts');
   if (r && opts.length) {
     const key = `r:${S.ci}:${r.length}`;
@@ -2461,7 +2549,16 @@ function wireGame() {
     if (d.to && a) { UI.sel = { key: selKey(a), to: d.to }; renderGame(); return; }
     if (d.add && a && a.k === 'route') { routeDraft(a.p).push(d.add); renderGame(); return; }
     if (d.stay && a && a.k === 'move') { UI.sel = null; act({ t: 'move', i: a.i, to: null }); return; }
-    if (d.flights && a) { UI.flights = selKey(a); renderGame(); return; }
+    if (d.flights && a) {
+      const k = selKey(a);
+      if (d.flights === 'back') { UI.flights = UI.flightsAll = UI.sel = null; UI.fitKey = null; renderGame(); return; }
+      UI.flights = k; if (d.flights === 'all') UI.flightsAll = k;
+      renderGame();
+      if (d.flights !== 'all') { UI.ctl.home(); if (innerWidth <= 600) window.scrollTo(0, 0); }      // the whole world, with the airports to tap
+      return;
+    }
+    if (d.zr) { UI.ctl.set(homeView(d.zr)); UI.zv = Object.assign({ k: d.zr }, UI.ctl.vb); viewChanged(UI.ctl.vb); return; }
+    if (b.id === 'gInset') { const q = b.firstElementChild.getBoundingClientRect(), h = INS.home, v = UI.ctl.vb, kx = h.w / q.width; UI.ctl.set({ x: h.x + (e.clientX - q.left) * kx - v.w / 2, y: h.y + (e.clientY - q.top) * h.h / q.height - v.h / 2, w: v.w, h: v.h }); return; }
     if (d.rflights) { UI.flights = d.rflights; renderGame(); return; }
     if (d.dbl && a && a.k === 'fmove') { UI.dbl = UI.dbl === selKey(a) ? null : selKey(a); renderGame(); return; }
     if (d.clue !== undefined && a && a.k === 'fclue') { act({ t: 'clue', i: +d.clue }); return; }
@@ -2574,7 +2671,7 @@ function openRules() {
       <li>The hunters always see <b>how</b> the fugitive travelled (border, ferry or flight), never <b>where</b>. Instead they get a <b>clue</b> about the country.</li>
       <li>At the start of rounds ${SIGHT.join(', ')} the fugitive is <b>seen</b>: the hunters learn the country. Then the fugitive moves on in secret, before the hunters move. There is no clue in these rounds – the hunters only see how the fugitive travelled.</li>
       <li>A hunter who moves into the fugitive’s country makes the catch. The fugitive may not enter a country with a hunter in it – with no way out, the fugitive is cornered.</li>
-      <li>Flights are limited: the fugitive and every pawn have a few tickets. Land borders and ferries are free.</li>
+      <li>Flights are limited, land borders and ferries are free. On the world map the fugitive has 4 flights; the pawns start with none, and every sighting gives each pawn one (at most ${TIXMAX} at a time). On a continent the fugitive has 3 flights and each pawn 1.</li>
       <li>The fugitive also has two <b>night trains</b>: move twice in one round. The hunters see both ways of travelling and get one clue for where the fugitive ends up.</li>
       <li>The hunters win with a catch. The fugitive wins by staying free until the last round is over.</li></ul>
     <h3>Who flees</h3><ul>
