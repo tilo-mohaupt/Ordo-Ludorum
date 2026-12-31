@@ -12,7 +12,7 @@ Everything each game needs is inside its index.html. Once the site has been open
 all five games also work offline.
 
 ON AN IPAD – install it as a home-screen app
-  1. Open https://tilo-mohaupt.github.io/ordo-ludorum/ in Safari.
+  1. Open https://tilo-mohaupt.github.io/Ordo-Ludorum/ in Safari.
   2. Tap Share → "Add to Home Screen" → Add.
   3. Open Ordo Ludorum from the home screen once while online.
   From then on all five games start without internet.
