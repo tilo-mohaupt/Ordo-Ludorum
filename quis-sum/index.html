@@ -404,7 +404,42 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .pbar:has(>.pchip:nth-child(4)) .coin+.coin{display:none}.pbar:has(>.pchip:nth-child(4)) .coins .cn{display:inline}}
 @media(min-width:1101px){.pbar:has(>.pchip:nth-child(5))>.pchip:not(.km){flex:1 1 150px;flex-wrap:wrap;align-content:center;gap:0 8px;padding:4px 10px 5px;min-height:52px}.pbar:has(>.pchip:nth-child(5))>.pchip:not(.km) .sw{width:12px;height:12px;border-radius:50%}.pbar:has(>.pchip:nth-child(5))>.pchip:not(.km) .nm{flex:1 1 calc(100% - 20px);line-height:1.3}.pbar:has(>.pchip:nth-child(5))>.pchip:not(.km) .nm small:not(.rl){display:none}.pbar:has(>.pchip:nth-child(5))>.pchip:not(.km) .cnt{font-size:18px;line-height:1.3;margin-right:auto}
 .pbar:has(>.pchip:nth-child(5)) .coin+.coin{display:none}.pbar:has(>.pchip:nth-child(5)) .coins .cn{display:inline}}
-@media(max-height:500px) and (min-width:601px) and (max-width:1000px){.pbar .coin+.coin{display:none}.pbar .coins .cn{display:inline}.pbar:has(>.pchip:nth-child(4))>.pchip:not(.km){min-height:42px;padding:2px 9px 3px}}
+@media(max-height:500px) and (min-width:601px) and (max-width:1000px){.stage.tmp .tl:not(:has(>.tc~.tc~.tc~.tc)){--cw:104px}.stage.tmp .tl:not(:has(>.tc~.tc~.tc~.tc)) .tt span{-webkit-line-clamp:6}.pbar .coin+.coin{display:none}.pbar .coins .cn{display:inline}.pbar:has(>.pchip:nth-child(4))>.pchip:not(.km){min-height:42px;padding:2px 9px 3px}}
+@media(max-width:389px){.pbar:has(>.pchip:nth-child(3))>.pchip{padding-left:6px;padding-right:5px;column-gap:4px}.pbar:has(>.pchip:nth-child(3))>.pchip .sw:not(.fsw){width:8px;height:8px}.pbar:has(>.pchip:nth-child(3))>.pchip .nm{font-size:12.5px;letter-spacing:-.01em;flex-basis:calc(100% - 12px)}.pbar .pchip .st{font-size:11.5px;padding:1px 4px}.pbar .coins .cn{font-size:12.5px}.pbar .coin{width:11px;height:11px}}
+/* Ordo Temporum on phones (the user's choice of 1 Jan 2027): the timeline is a list from old to new. The same elements as on the iPad, laid out as rows:
+   category on the left, year, title in large type; the gaps between them are as wide as the screen. The drawn card lies flat and stays in view. */
+.wk{display:none}
+@media(max-width:600px){
+.tl,.peek{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:0;--cw:78px}.peek{gap:5px}
+.tl .tc,.peek .tc{width:100%;height:auto;min-height:44px;perspective:none;text-align:left}
+.tl .tc .cin,.peek .tc .cin{position:static;transform:none!important}
+.tl .tc .face,.peek .tc .face{position:relative;inset:auto;transform:none;backface-visibility:visible;-webkit-backface-visibility:visible;flex-direction:row;align-items:center;min-height:44px;border-radius:min(10px,var(--rs));box-shadow:0 1px 3px rgba(0,0,0,.16)}
+.tl .tc:not(.flip) .bk,.peek .tc:not(.flip) .bk,.tl .tc.flip .fr,.peek .tc.flip .fr{display:none}
+.tl .tc .band,.peek .tc .band{width:28px;height:auto;min-height:0;align-self:stretch}
+.tl .tc .yr,.peek .tc .yr{width:82px;margin:0;font-size:18.5px;text-align:right;flex:none;line-height:1.05}.tl .tc .yr .ca,.peek .tc .yr .ca{font-size:10.5px;margin:0 0 1px}.tl .tc .yr small,.peek .tc .yr small{font-size:10.5px}.tl .tc .yr small.bc,.peek .tc .yr small.bc{font-size:9.5px;margin-left:2px}
+.tl .tc .q{width:82px;margin:0;font-size:24px;text-align:right;opacity:1;color:var(--pc,var(--cardInk));padding-right:16px}
+.tl .tc .tt,.tl .tc.lw .tt,.peek .tc .tt,.peek .tc.lw .tt{font-size:15.5px;line-height:1.16;padding:5px 10px 6px 12px;justify-content:flex-start;text-align:left;overflow:visible}.tl .tc .tt span,.peek .tc .tt span{display:block;-webkit-line-clamp:none;overflow:visible}
+.tl .gp{width:100%;height:5px}.tl.wide .gp{width:100%;height:12px}.tl .gp.sp{width:100%!important;height:5px}
+.tl.pick .gp{width:100%;height:42px;margin:-10px 0;z-index:2}.tl.pick .gp.sp{height:5px;margin:0}
+.tl.pick .gp::before{left:8px;right:8px;top:50%;bottom:auto;border-left:0;border-top:2px dashed var(--slot);transform:translateY(-50%)}
+.tl.pick .gp::after{width:26px;height:26px;margin:-13px 0 0 -13px;font:800 17px/22px Inter}
+.tl.pick .gp:first-child{margin-top:-6px}.tl.pick .gp:last-child{margin-bottom:-8px}
+.gp.right::before{left:0;right:0;top:50%;bottom:auto;width:auto;height:6px;margin:-3px 0 0}.gp .chm{flex-direction:row}.gp .chm i{width:20px;height:20px}
+.tl.wide .gp:has(.chm){height:24px}.tl.wide .gp.right{height:16px}
+.tl .tc.pend{transform:none;margin:3px 0}.tl .tc.pend .face{box-shadow:0 0 0 3px var(--pc,var(--focus)),0 10px 22px rgba(0,0,0,.28)}.tl .tc.ok .face{box-shadow:0 0 0 3px var(--ok),0 8px 18px rgba(0,0,0,.2)}.tl .tc.bad .face{box-shadow:0 0 0 3px var(--bad),0 8px 18px rgba(0,0,0,.2)}.tl .tc.revealme{margin:10px 0 6px}
+.tl .tc.revealme.flip .bk{animation:rowflip .45s ease-out}.tc .stamp{left:auto;right:12px;bottom:auto;top:-16px;transform:none;font-size:12.5px;line-height:1.25;padding:2px 9px}.tl .tc.revealme{margin-top:8px}
+.stage.tmp{gap:10px}.stage.tmp .deckcol{position:sticky;top:env(safe-area-inset-top);z-index:7;flex-direction:column;align-items:stretch;gap:7px;background:var(--bg);margin:-4px -4px 0;padding:4px 4px 8px}
+.stage.tmp .mc{width:100%;height:auto;min-height:62px;perspective:none}.stage.tmp .mc .cin{position:static;transform:none!important}
+.stage.tmp .mc .face{position:relative;inset:auto;transform:none;backface-visibility:visible;-webkit-backface-visibility:visible;flex-direction:row;align-items:center;min-height:62px;border-radius:var(--rs)}
+.stage.tmp .mc:not(.flip) .bk,.stage.tmp .mc.flip .fr,.stage.tmp .mc .q{display:none}.stage.tmp .mc .band{width:44px;height:auto;min-height:0;align-self:stretch}
+.stage.tmp .mc .tt,.stage.tmp .mc .bk .tt{font-size:19px;line-height:1.15;padding:9px 14px;justify-content:flex-start;text-align:left;flex:1;text-wrap:balance}.stage.tmp .mc .bk .tt{font-size:17px;padding-left:12px}
+.stage.tmp .mc .yr{font-size:27px;margin:0;padding-left:12px;flex:none;line-height:1}.stage.tmp .mc .yr .ca{font-size:11.5px;margin:0 0 2px}.stage.tmp .mc.flip .bk{animation:rowflip .45s ease-out}
+.stage.tmp .dside{max-width:none;gap:6px}.stage.tmp .dside .left{display:none}.stage.tmp .dside:not(:has(.acts,.hint)){display:none}
+.stage.tmp .acts{flex-direction:row;max-width:none;gap:6px}.stage.tmp .acts .btn,.stage.tmp .acts .guess{flex:1 1 auto;width:auto;min-height:42px;padding:0 10px;font-size:14px;gap:8px;justify-content:space-between;white-space:nowrap}.stage.tmp .acts .guess b{font-size:18px}.stage.tmp .wl{display:none}.stage.tmp .wk{display:inline}
+.stage.tmp .board{padding:10px 10px 14px;min-height:0}.stage.tmp .bhead{margin-bottom:8px}.stage.tmp .bhead h3{font-size:19px}.stage.tmp .bhead .sw{width:20px;height:20px}}
+@keyframes rowflip{from{transform:perspective(600px) rotateX(70deg);opacity:0}}
+.toright{display:none}
+@media(max-width:600px){.toright{display:inline-flex;align-items:center;gap:6px;position:absolute;right:12px;bottom:calc(100% + 10px);min-height:44px;padding:0 16px 0 12px;border-radius:22px;border:0;background:var(--ok);color:var(--okInk);font-weight:800;font-size:14.5px;box-shadow:0 6px 18px rgba(0,0,0,.35)}.toright svg{transform:rotate(-90deg)}.toright.up svg{transform:rotate(90deg)}}
 
 /* Quis Sum? – on top of the shared game.css (Ordo Temporum's styles).
    VOICE: game night at the kitchen table – a "Who am I?" card read out clue by clue, answers locked in face down.
@@ -560,6 +595,8 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 @media(max-width:600px){.sheet.asheet.typing .ql.mini,.sheet.asheet.typing>.hint{display:none}.sheet.asheet.picked .sg:not([aria-selected=true]){display:none}}
 @media(max-height:500px) and (max-width:1000px){.sheet.asheet .ql.mini,.sheet.asheet .hint{display:none}.sheet.asheet .kpbtns.stick{margin-top:6px;padding-top:6px}.sheet.asheet .kpbtns.stick .btn{min-height:44px}}
 .sheet.asheet .ansbox{clear:both}@media(max-width:600px){.sheet.asheet.typing .ansbox{padding-top:8px}}
+/* phones: the room of the old top bar goes to the clues */
+@media(max-width:600px) and (min-height:741px){#game .ql .qt:not(.qo){font-size:16px;line-height:1.32}#game .ql li{min-height:44px}#game .qnm{font-size:24px}}
 </style>
 <script>// Quis Sum? – German texts. Keys are the English texts exactly as the game draws them (see lang.js for {placeholders}).
 // Keys passed through the game's T() use plain {x} placeholders. The rules are one block: window.QUIS_RULES_DE.
@@ -742,7 +779,7 @@ window.QUIS_RULES_DE = `<h2>So wird gespielt</h2>
   let LANG = pick();
   // texts of the switches further down, which every page shows
   const SHARED_DE = {
-    'Text and sound': 'Schrift und Ton', 'Table mode': 'Tischmodus', 'Soft sounds': 'Leise Töne',
+    'All games': 'Alle Spiele', 'Style': 'Stil', 'Rules': 'Regeln', 'Language': 'Sprache', 'Text and sound': 'Schrift und Ton', 'Table mode': 'Tischmodus', 'Soft sounds': 'Leise Töne',
     'Bigger text and buttons – for an iPad lying on the table.': 'Größere Schrift und Knöpfe – für ein iPad, das auf dem Tisch liegt.',
     'When cards are turned, for right and wrong answers and for a win.': 'Beim Aufdecken von Karten, bei richtigen und falschen Antworten und beim Sieg.',
   };
@@ -912,6 +949,39 @@ window.QUIS_RULES_DE = `<h2>So wird gespielt</h2>
   };
   addEventListener('pointerup', () => setTimeout(keep, 80));
   document.addEventListener('visibilitychange', keep);
+})();
+
+/* ---- phones: one menu button instead of the bar at the top while a game is on ----
+   The bar is hidden while #game is open (upright up to 600 px, or held sideways); the button sits beside the players (Ordo Mundi: on the category card)
+   and opens the game's own menu, which gets the rules, the style, the language and the way to the other games as well. On an iPad and a PC nothing changes. */
+(() => {
+  const PHONE = '(max-width:600px),(max-height:500px) and (max-width:1000px)', q = s => document.querySelector(s), phone = () => matchMedia(PHONE).matches;
+  const ico = d => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const st = document.createElement('style');
+  st.textContent = `.mbtn{display:none}
+@media ${PHONE}{body:has(#game:not([hidden]))>header{display:none}body{position:relative}
+body:has(#game:not([hidden]))>.mbtn{display:flex;align-items:center;justify-content:center;position:absolute;z-index:8;top:calc(10px + env(safe-area-inset-top));right:max(3vw,12px,env(safe-area-inset-right));width:46px;height:50px;border-radius:var(--rb);border:1.5px solid var(--line);background:var(--panel);color:var(--ink);padding:0;cursor:pointer}
+body #game{padding-top:calc(10px + env(safe-area-inset-top))}body #game .pbar{padding-right:52px}}
+@media (max-height:500px) and (min-width:601px) and (max-width:1000px){body #game{padding-top:calc(8px + env(safe-area-inset-top))}body:has(#game:not([hidden]))>.mbtn{top:calc(8px + env(safe-area-inset-top));height:36px}}
+.mm2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mm2 .btn,.sheet:has(.mm2) a.btn{display:flex;align-items:center;justify-content:center;padding:0 10px;gap:9px}.mm2 .btn svg{flex:none}.mm2 .langsw{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px;border:0;padding:0}
+.mm2 .lang-b{width:auto;height:48px;gap:9px;border:1.5px solid var(--line);border-radius:var(--rb);opacity:1;color:inherit;font-weight:700;font-size:15px}.mm2 .lang-b::after{content:attr(title)}.mm2 .lang-b[aria-pressed=true]{background:transparent;border-color:var(--chipOn);box-shadow:inset 0 0 0 1.5px var(--chipOn)}
+@media(max-height:500px) and (min-width:601px) and (max-width:1000px){.sheet:has(.mm2){max-width:640px!important;padding:14px 18px}.sheet:has(.mm2) h2{font-size:22px;margin-bottom:4px}.sheet:has(.mm2)>div{display:grid!important;grid-template-columns:1fr 1fr}.sheet:has(.mm2) .mm2,.sheet:has(.mm2) #mResume,.sheet:has(.mm2) #mEnd{grid-column:1/-1}.sheet .mm2{grid-template-columns:1fr 1fr 2fr}.sheet .mm2 .langsw{grid-column:auto}}`;
+  document.head.appendChild(st);
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'mbtn'; b.id = 'mBtn'; b.setAttribute('aria-label', 'Menu'); b.innerHTML = ico('<path d="M4 7h16M4 12h16M4 17h16"/>');
+  b.onclick = () => { const m = q('#hMenu') || q('#bMenu'); if (m) m.click(); };
+  document.addEventListener('DOMContentLoaded', () => { if (q('#game')) (q('body>header') || document.body).after(b); });
+  // when a game was last played on this device, for the order of that list
+  window.playedNow = k => { try { const o = JSON.parse(localStorage.getItem('glob-last')) || {}; o[k] = Date.now(); localStorage.setItem('glob-last', JSON.stringify(o)); } catch (e) {} };
+  // the list on the start screen links to “#continue”: carry on with the saved game right away
+  if (location.hash === '#continue') {
+    history.replaceState(null, '', location.pathname + location.search); let n = 0;
+    const go = () => { const r = q('#iResume') || q('#resumeBtn'); if (r && r.getClientRects().length) r.click(); else if (n++ < 60) setTimeout(go, 50); };
+    addEventListener('load', go);
+  }
+  // for the games' menus: what the bar offers otherwise (only on phones)
+  window.menuMore = () => !phone() ? '' : `<div class="mm2"><button type="button" class="btn ghost" data-mm="Rules">${ico('<circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1.1.9-1.1 1.8"/><path d="M12 16.9v.1"/>')}<span>Rules</span></button><button type="button" class="btn ghost" data-mm="Style">${ico('<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.6 0-1.1-1-1.5-1-2.5 0-1 .8-1.7 1.8-1.7h2.6A3.9 3.9 0 0 0 21 11.3C21 6.6 17 3 12 3z"/><path d="M7.6 11.2v.1M10.2 7.2v.1M14.6 7.4v.1"/>')}<span>Style</span></button>${window.I18N.flagsHTML()}</div>`;
+  window.menuGames = () => { const g = q('#hGames') || q('#bGames'); return phone() && g && !g.hidden ? `<a class="btn ghost" href="${g.getAttribute('href')}" style="text-decoration:none">All games</a>` : ''; };
+  document.addEventListener('click', e => { const m = e.target.closest && e.target.closest('[data-mm]'); if (!m) return; const h = q('#h' + m.dataset.mm) || q('#b' + m.dataset.mm), x = q('#mResume'); if (x) x.click(); if (h) h.click(); });
 })();
 
 /* ---- table mode (bigger text and buttons) and soft sounds: two switches in the Style sheet, kept per device ---- */
@@ -1338,7 +1408,7 @@ function finishGame() {
   if (S.players[0].pts > (best[k] || 0)) { best[k] = S.players[0].pts; store.set('quis-best', best); }
 }
 function commit() {
-  if (isHost()) store.set('quis-save', S);
+  if (isHost()) { store.set('quis-save', S); if (window.playedNow) playedNow('quis'); }
   pushState();
   render();
 }
@@ -1882,12 +1952,13 @@ function openCard(id, back) {
   openSheet(`<button class="btn ghost x">${back ? 'Back' : 'Close'}</button><div class="cardbig">${qcHTML(id, { rv: true, lvl: CLUES })}</div>`, { narrow: true, cls: 'wide', onClose: back ? () => setTimeout(back, 0) : null });
 }
 function openMenu() {
+  sheetRender = openMenu;
   const conf = UI.confirm === 'end';
   openSheet(`<button class="btn ghost x">Close</button><h2>Menu</h2>
     <p class="hint">${ONLINE ? (ONLINE.host ? `You're hosting room ${esc(ONLINE.code)}.` : `You're in room ${esc(ONLINE.code)}.`) : 'The game is saved on this device after every move.'}</p>
     <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">
-      <button class="btn" id="mResume">Back to the game</button>
-      ${!ONLINE ? '<button class="btn ghost" id="mHome">Start screen (keeps the saved game)</button>' : ''}
+      <button class="btn" id="mResume">Back to the game</button>${menuMore()}
+      ${!ONLINE ? '<button class="btn ghost" id="mHome">Start screen (keeps the saved game)</button>' : ''}${menuGames()}
       <button class="btn ${conf ? 'confirm' : 'ghost'}" id="mEnd">${conf ? 'Tap again to confirm' : ONLINE ? (ONLINE.host ? 'End the online game' : 'Leave the game') : 'End this game'}</button>
     </div>`, { narrow: true, onClose: () => { UI.confirm = null; } });
   $('#mResume').onclick = closeSheet;

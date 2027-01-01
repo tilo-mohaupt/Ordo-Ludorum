@@ -403,11 +403,48 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .pbar:has(>.pchip:nth-child(4)) .coin+.coin{display:none}.pbar:has(>.pchip:nth-child(4)) .coins .cn{display:inline}}
 @media(min-width:1101px){.pbar:has(>.pchip:nth-child(5))>.pchip:not(.km){flex:1 1 150px;flex-wrap:wrap;align-content:center;gap:0 8px;padding:4px 10px 5px;min-height:52px}.pbar:has(>.pchip:nth-child(5))>.pchip:not(.km) .sw{width:12px;height:12px;border-radius:50%}.pbar:has(>.pchip:nth-child(5))>.pchip:not(.km) .nm{flex:1 1 calc(100% - 20px);line-height:1.3}.pbar:has(>.pchip:nth-child(5))>.pchip:not(.km) .nm small:not(.rl){display:none}.pbar:has(>.pchip:nth-child(5))>.pchip:not(.km) .cnt{font-size:18px;line-height:1.3;margin-right:auto}
 .pbar:has(>.pchip:nth-child(5)) .coin+.coin{display:none}.pbar:has(>.pchip:nth-child(5)) .coins .cn{display:inline}}
-@media(max-height:500px) and (min-width:601px) and (max-width:1000px){.pbar .coin+.coin{display:none}.pbar .coins .cn{display:inline}.pbar:has(>.pchip:nth-child(4))>.pchip:not(.km){min-height:42px;padding:2px 9px 3px}}
+@media(max-height:500px) and (min-width:601px) and (max-width:1000px){.stage.tmp .tl:not(:has(>.tc~.tc~.tc~.tc)){--cw:104px}.stage.tmp .tl:not(:has(>.tc~.tc~.tc~.tc)) .tt span{-webkit-line-clamp:6}.pbar .coin+.coin{display:none}.pbar .coins .cn{display:inline}.pbar:has(>.pchip:nth-child(4))>.pchip:not(.km){min-height:42px;padding:2px 9px 3px}}
+@media(max-width:389px){.pbar:has(>.pchip:nth-child(3))>.pchip{padding-left:6px;padding-right:5px;column-gap:4px}.pbar:has(>.pchip:nth-child(3))>.pchip .sw:not(.fsw){width:8px;height:8px}.pbar:has(>.pchip:nth-child(3))>.pchip .nm{font-size:12.5px;letter-spacing:-.01em;flex-basis:calc(100% - 12px)}.pbar .pchip .st{font-size:11.5px;padding:1px 4px}.pbar .coins .cn{font-size:12.5px}.pbar .coin{width:11px;height:11px}}
+/* Ordo Temporum on phones (the user's choice of 1 Jan 2027): the timeline is a list from old to new. The same elements as on the iPad, laid out as rows:
+   category on the left, year, title in large type; the gaps between them are as wide as the screen. The drawn card lies flat and stays in view. */
+.wk{display:none}
+@media(max-width:600px){
+.tl,.peek{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:0;--cw:78px}.peek{gap:5px}
+.tl .tc,.peek .tc{width:100%;height:auto;min-height:44px;perspective:none;text-align:left}
+.tl .tc .cin,.peek .tc .cin{position:static;transform:none!important}
+.tl .tc .face,.peek .tc .face{position:relative;inset:auto;transform:none;backface-visibility:visible;-webkit-backface-visibility:visible;flex-direction:row;align-items:center;min-height:44px;border-radius:min(10px,var(--rs));box-shadow:0 1px 3px rgba(0,0,0,.16)}
+.tl .tc:not(.flip) .bk,.peek .tc:not(.flip) .bk,.tl .tc.flip .fr,.peek .tc.flip .fr{display:none}
+.tl .tc .band,.peek .tc .band{width:28px;height:auto;min-height:0;align-self:stretch}
+.tl .tc .yr,.peek .tc .yr{width:82px;margin:0;font-size:18.5px;text-align:right;flex:none;line-height:1.05}.tl .tc .yr .ca,.peek .tc .yr .ca{font-size:10.5px;margin:0 0 1px}.tl .tc .yr small,.peek .tc .yr small{font-size:10.5px}.tl .tc .yr small.bc,.peek .tc .yr small.bc{font-size:9.5px;margin-left:2px}
+.tl .tc .q{width:82px;margin:0;font-size:24px;text-align:right;opacity:1;color:var(--pc,var(--cardInk));padding-right:16px}
+.tl .tc .tt,.tl .tc.lw .tt,.peek .tc .tt,.peek .tc.lw .tt{font-size:15.5px;line-height:1.16;padding:5px 10px 6px 12px;justify-content:flex-start;text-align:left;overflow:visible}.tl .tc .tt span,.peek .tc .tt span{display:block;-webkit-line-clamp:none;overflow:visible}
+.tl .gp{width:100%;height:5px}.tl.wide .gp{width:100%;height:12px}.tl .gp.sp{width:100%!important;height:5px}
+.tl.pick .gp{width:100%;height:42px;margin:-10px 0;z-index:2}.tl.pick .gp.sp{height:5px;margin:0}
+.tl.pick .gp::before{left:8px;right:8px;top:50%;bottom:auto;border-left:0;border-top:2px dashed var(--slot);transform:translateY(-50%)}
+.tl.pick .gp::after{width:26px;height:26px;margin:-13px 0 0 -13px;font:800 17px/22px Inter}
+.tl.pick .gp:first-child{margin-top:-6px}.tl.pick .gp:last-child{margin-bottom:-8px}
+.gp.right::before{left:0;right:0;top:50%;bottom:auto;width:auto;height:6px;margin:-3px 0 0}.gp .chm{flex-direction:row}.gp .chm i{width:20px;height:20px}
+.tl.wide .gp:has(.chm){height:24px}.tl.wide .gp.right{height:16px}
+.tl .tc.pend{transform:none;margin:3px 0}.tl .tc.pend .face{box-shadow:0 0 0 3px var(--pc,var(--focus)),0 10px 22px rgba(0,0,0,.28)}.tl .tc.ok .face{box-shadow:0 0 0 3px var(--ok),0 8px 18px rgba(0,0,0,.2)}.tl .tc.bad .face{box-shadow:0 0 0 3px var(--bad),0 8px 18px rgba(0,0,0,.2)}.tl .tc.revealme{margin:10px 0 6px}
+.tl .tc.revealme.flip .bk{animation:rowflip .45s ease-out}.tc .stamp{left:auto;right:12px;bottom:auto;top:-16px;transform:none;font-size:12.5px;line-height:1.25;padding:2px 9px}.tl .tc.revealme{margin-top:8px}
+.stage.tmp{gap:10px}.stage.tmp .deckcol{position:sticky;top:env(safe-area-inset-top);z-index:7;flex-direction:column;align-items:stretch;gap:7px;background:var(--bg);margin:-4px -4px 0;padding:4px 4px 8px}
+.stage.tmp .mc{width:100%;height:auto;min-height:62px;perspective:none}.stage.tmp .mc .cin{position:static;transform:none!important}
+.stage.tmp .mc .face{position:relative;inset:auto;transform:none;backface-visibility:visible;-webkit-backface-visibility:visible;flex-direction:row;align-items:center;min-height:62px;border-radius:var(--rs)}
+.stage.tmp .mc:not(.flip) .bk,.stage.tmp .mc.flip .fr,.stage.tmp .mc .q{display:none}.stage.tmp .mc .band{width:44px;height:auto;min-height:0;align-self:stretch}
+.stage.tmp .mc .tt,.stage.tmp .mc .bk .tt{font-size:19px;line-height:1.15;padding:9px 14px;justify-content:flex-start;text-align:left;flex:1;text-wrap:balance}.stage.tmp .mc .bk .tt{font-size:17px;padding-left:12px}
+.stage.tmp .mc .yr{font-size:27px;margin:0;padding-left:12px;flex:none;line-height:1}.stage.tmp .mc .yr .ca{font-size:11.5px;margin:0 0 2px}.stage.tmp .mc.flip .bk{animation:rowflip .45s ease-out}
+.stage.tmp .dside{max-width:none;gap:6px}.stage.tmp .dside .left{display:none}.stage.tmp .dside:not(:has(.acts,.hint)){display:none}
+.stage.tmp .acts{flex-direction:row;max-width:none;gap:6px}.stage.tmp .acts .btn,.stage.tmp .acts .guess{flex:1 1 auto;width:auto;min-height:42px;padding:0 10px;font-size:14px;gap:8px;justify-content:space-between;white-space:nowrap}.stage.tmp .acts .guess b{font-size:18px}.stage.tmp .wl{display:none}.stage.tmp .wk{display:inline}
+.stage.tmp .board{padding:10px 10px 14px;min-height:0}.stage.tmp .bhead{margin-bottom:8px}.stage.tmp .bhead h3{font-size:19px}.stage.tmp .bhead .sw{width:20px;height:20px}}
+@keyframes rowflip{from{transform:perspective(600px) rotateX(70deg);opacity:0}}
+.toright{display:none}
+@media(max-width:600px){.toright{display:inline-flex;align-items:center;gap:6px;position:absolute;right:12px;bottom:calc(100% + 10px);min-height:44px;padding:0 16px 0 12px;border-radius:22px;border:0;background:var(--ok);color:var(--okInk);font-weight:800;font-size:14.5px;box-shadow:0 6px 18px rgba(0,0,0,.35)}.toright svg{transform:rotate(-90deg)}.toright.up svg{transform:rotate(90deg)}}
 </style>
 <script>// Ordo Ludorum start screen – German texts (keys are the English texts on the page).
 window.I18N_DE = Object.assign(window.I18N_DE || {}, {
   'Style': 'Stil', 'Close': 'Schließen', 'Pick a game': 'Wähle ein Spiel',
+  'Rank the countries': 'Bring Länder in die Rangfolge', 'Put history in order': 'Bring die Geschichte in Ordnung', 'Where and when was it?': 'Wo und wann war das?', 'Catch the fugitive': 'Schnapp das Phantom',
+  'Six clues to one name': 'Sechs Hinweise, ein Name', 'Pin famous places': 'Finde berühmte Orte', 'Read the old borders': 'Lies die alten Grenzen', 'Continue': 'Weiterspielen', 'Continue · round {r:d}': 'Weiterspielen · Runde {r}',
   'Two quiz games for the table – one about the world, one about history. Play together on one device, against the computer or online with friends.':
     'Zwei Quizspiele für den Tisch – eines über die Welt, eines über die Geschichte. Spielt zusammen an einem Gerät, gegen den Computer oder online mit Freunden.',
   '“The order of the world”': '„Die Ordnung der Welt“', '“The order of the times”': '„Die Ordnung der Zeiten“',
@@ -495,7 +532,7 @@ window.I18N_DE = Object.assign(window.I18N_DE || {}, {
   let LANG = pick();
   // texts of the switches further down, which every page shows
   const SHARED_DE = {
-    'Text and sound': 'Schrift und Ton', 'Table mode': 'Tischmodus', 'Soft sounds': 'Leise Töne',
+    'All games': 'Alle Spiele', 'Style': 'Stil', 'Rules': 'Regeln', 'Language': 'Sprache', 'Text and sound': 'Schrift und Ton', 'Table mode': 'Tischmodus', 'Soft sounds': 'Leise Töne',
     'Bigger text and buttons – for an iPad lying on the table.': 'Größere Schrift und Knöpfe – für ein iPad, das auf dem Tisch liegt.',
     'When cards are turned, for right and wrong answers and for a win.': 'Beim Aufdecken von Karten, bei richtigen und falschen Antworten und beim Sieg.',
   };
@@ -665,6 +702,39 @@ window.I18N_DE = Object.assign(window.I18N_DE || {}, {
   };
   addEventListener('pointerup', () => setTimeout(keep, 80));
   document.addEventListener('visibilitychange', keep);
+})();
+
+/* ---- phones: one menu button instead of the bar at the top while a game is on ----
+   The bar is hidden while #game is open (upright up to 600 px, or held sideways); the button sits beside the players (Ordo Mundi: on the category card)
+   and opens the game's own menu, which gets the rules, the style, the language and the way to the other games as well. On an iPad and a PC nothing changes. */
+(() => {
+  const PHONE = '(max-width:600px),(max-height:500px) and (max-width:1000px)', q = s => document.querySelector(s), phone = () => matchMedia(PHONE).matches;
+  const ico = d => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const st = document.createElement('style');
+  st.textContent = `.mbtn{display:none}
+@media ${PHONE}{body:has(#game:not([hidden]))>header{display:none}body{position:relative}
+body:has(#game:not([hidden]))>.mbtn{display:flex;align-items:center;justify-content:center;position:absolute;z-index:8;top:calc(10px + env(safe-area-inset-top));right:max(3vw,12px,env(safe-area-inset-right));width:46px;height:50px;border-radius:var(--rb);border:1.5px solid var(--line);background:var(--panel);color:var(--ink);padding:0;cursor:pointer}
+body #game{padding-top:calc(10px + env(safe-area-inset-top))}body #game .pbar{padding-right:52px}}
+@media (max-height:500px) and (min-width:601px) and (max-width:1000px){body #game{padding-top:calc(8px + env(safe-area-inset-top))}body:has(#game:not([hidden]))>.mbtn{top:calc(8px + env(safe-area-inset-top));height:36px}}
+.mm2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mm2 .btn,.sheet:has(.mm2) a.btn{display:flex;align-items:center;justify-content:center;padding:0 10px;gap:9px}.mm2 .btn svg{flex:none}.mm2 .langsw{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px;border:0;padding:0}
+.mm2 .lang-b{width:auto;height:48px;gap:9px;border:1.5px solid var(--line);border-radius:var(--rb);opacity:1;color:inherit;font-weight:700;font-size:15px}.mm2 .lang-b::after{content:attr(title)}.mm2 .lang-b[aria-pressed=true]{background:transparent;border-color:var(--chipOn);box-shadow:inset 0 0 0 1.5px var(--chipOn)}
+@media(max-height:500px) and (min-width:601px) and (max-width:1000px){.sheet:has(.mm2){max-width:640px!important;padding:14px 18px}.sheet:has(.mm2) h2{font-size:22px;margin-bottom:4px}.sheet:has(.mm2)>div{display:grid!important;grid-template-columns:1fr 1fr}.sheet:has(.mm2) .mm2,.sheet:has(.mm2) #mResume,.sheet:has(.mm2) #mEnd{grid-column:1/-1}.sheet .mm2{grid-template-columns:1fr 1fr 2fr}.sheet .mm2 .langsw{grid-column:auto}}`;
+  document.head.appendChild(st);
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'mbtn'; b.id = 'mBtn'; b.setAttribute('aria-label', 'Menu'); b.innerHTML = ico('<path d="M4 7h16M4 12h16M4 17h16"/>');
+  b.onclick = () => { const m = q('#hMenu') || q('#bMenu'); if (m) m.click(); };
+  document.addEventListener('DOMContentLoaded', () => { if (q('#game')) (q('body>header') || document.body).after(b); });
+  // when a game was last played on this device, for the order of that list
+  window.playedNow = k => { try { const o = JSON.parse(localStorage.getItem('glob-last')) || {}; o[k] = Date.now(); localStorage.setItem('glob-last', JSON.stringify(o)); } catch (e) {} };
+  // the list on the start screen links to “#continue”: carry on with the saved game right away
+  if (location.hash === '#continue') {
+    history.replaceState(null, '', location.pathname + location.search); let n = 0;
+    const go = () => { const r = q('#iResume') || q('#resumeBtn'); if (r && r.getClientRects().length) r.click(); else if (n++ < 60) setTimeout(go, 50); };
+    addEventListener('load', go);
+  }
+  // for the games' menus: what the bar offers otherwise (only on phones)
+  window.menuMore = () => !phone() ? '' : `<div class="mm2"><button type="button" class="btn ghost" data-mm="Rules">${ico('<circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1.1.9-1.1 1.8"/><path d="M12 16.9v.1"/>')}<span>Rules</span></button><button type="button" class="btn ghost" data-mm="Style">${ico('<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.6 0-1.1-1-1.5-1-2.5 0-1 .8-1.7 1.8-1.7h2.6A3.9 3.9 0 0 0 21 11.3C21 6.6 17 3 12 3z"/><path d="M7.6 11.2v.1M10.2 7.2v.1M14.6 7.4v.1"/>')}<span>Style</span></button>${window.I18N.flagsHTML()}</div>`;
+  window.menuGames = () => { const g = q('#hGames') || q('#bGames'); return phone() && g && !g.hidden ? `<a class="btn ghost" href="${g.getAttribute('href')}" style="text-decoration:none">All games</a>` : ''; };
+  document.addEventListener('click', e => { const m = e.target.closest && e.target.closest('[data-mm]'); if (!m) return; const h = q('#h' + m.dataset.mm) || q('#b' + m.dataset.mm), x = q('#mResume'); if (x) x.click(); if (h) h.click(); });
 })();
 
 /* ---- table mode (bigger text and buttons) and soft sounds: two switches in the Style sheet, kept per device ---- */
@@ -916,6 +986,14 @@ window.I18N_DE = Object.assign(window.I18N_DE || {}, {
   .lm{width:min(290px,88%);top:calc(50% - 120px)}.yc.lc{bottom:auto;top:calc(50% + 2px);right:10px}.pcd{bottom:auto;top:calc(50% - 22px);right:10px}
   .fm{width:min(300px,90%);top:calc(50% - 110px)}.fin-a{width:min(290px,86%);top:calc(50% - 124px);transform:translateX(-52%) rotate(-3deg)}.ypl{left:auto;right:14px;bottom:auto;top:calc(50% + 22px)}.cc{bottom:auto;top:calc(50% + 40px);right:8px}}
 @media(max-width:420px){.fin-a{width:250px}.ypl{left:calc(50% + 44px)}.qcm{width:210px;margin-left:-125px}.qcm.back{margin-left:-80px}.qtoks{right:calc(50% - 140px)}.fm{width:260px}.cc{right:calc(50% - 140px)}.cc b{font-size:15px}.lm{width:250px}.yc.lc{right:calc(50% - 140px)}.pcd{right:calc(50% - 142px);width:132px}.pcd svg{height:74px}.yc{width:80px;height:108px}.yc .yr{font-size:19px}.yc .tt{font-size:10.5px}.tl3{gap:8px}.yc.up{left:calc(50% + 6px)}.fc{width:108px;height:146px;margin:-70px 0 0 -54px}.fc b{font-size:14px}.tok{width:32px;height:32px;font-size:18px}}
+.one{display:none}
+@media(max-width:640px),(max-height:500px) and (max-width:1000px){main.shelf{padding:14px max(12px,env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));max-width:none;margin:0;width:100%}.shelf h2{font-size:26px;margin:0 4px 10px}.shelf .lead{display:none}
+.games{--rh:clamp(62px,calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 142px)/7 - 8px),96px);display:flex;flex-direction:column;gap:8px;margin:0}
+.gt,.gt.wide{order:var(--o,0);flex-direction:row;height:var(--rh);min-height:0;border-radius:var(--r)}.gt .art,.gt.wide .art{width:112px;height:var(--rh);min-height:0;border-bottom:0;border-right:1px solid var(--line);flex:none}.gt .art>*{zoom:.42}
+.gt .body,.gt.wide .body{padding:0 12px 0 14px;display:flex;flex-direction:column;justify-content:center;gap:1px;flex:1;min-width:0}.gt h3{font-size:19px;margin:0;line-height:1.15}.gt .mean,.gt .body>p:not(.one),.gt .facts,.gt .go{display:none}
+.gt .one{display:block;margin:0;font-size:14px;line-height:1.3;color:var(--muted)}.gt.run .one:not(.on){display:none}.gt .one.on{color:var(--accent);font-weight:700}.gt.run{border-color:var(--btn);box-shadow:inset 0 0 0 1.5px var(--btn),var(--shadow)}
+.shelf .note{margin:16px 4px 0;font-size:13px}}
+@media(max-height:500px) and (min-width:601px) and (max-width:1000px){.games{display:grid;grid-template-columns:1fr 1fr;--rh:60px}.shelf h2{font-size:22px;margin-bottom:6px}main.shelf{padding-top:8px}}
 </style>
 </head>
 <body>
@@ -935,7 +1013,7 @@ window.I18N_DE = Object.assign(window.I18N_DE || {}, {
         <div class="fc" style="transform:rotate(14deg) translate(14px,4px)"><span class="flag f-de"></span><b>Germany</b><span class="tok" style="background:#d9a841;color:#2e2208">1</span></div>
       </div>
       <div class="body">
-        <h3>Ordo Mundi</h3>
+        <h3>Ordo Mundi</h3><p class="one">Rank the countries</p>
         <p class="mean">“The order of the world”</p>
         <p>Rank the countries on the table: which has the most tourists, the highest mountain, the warmest weather? The closer you tip, the further you move – and hurdles test maps, flags and capitals.</p>
         <ul class="facts"><li><b>197</b>countries</li><li><b>48</b>categories</li><li><b>12</b>hurdle types</li></ul>
@@ -953,7 +1031,7 @@ window.I18N_DE = Object.assign(window.I18N_DE || {}, {
         </div>
       </div>
       <div class="body">
-        <h3>Ordo Temporum</h3>
+        <h3>Ordo Temporum</h3><p class="one">Put history in order</p>
         <p class="mean">“The order of the times”</p>
         <p>Draw an event and slide it into your timeline – before or after the Moon landing? Place it right and keep the card. Tokens let you skip, buy, or steal a card when a rival gets it wrong.</p>
         <ul class="facts"><li><b>1,001</b>events</li><li><b>6</b>categories</li><li><b>3</b>game modes</li></ul>
@@ -970,7 +1048,7 @@ window.I18N_DE = Object.assign(window.I18N_DE || {}, {
         <div class="yc lc" style="--k:var(--k-tech)"><span class="band"></span><span class="tt">Gutenberg prints his Bible</span><span class="ww"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s-6.5-6.2-6.5-11.3a6.5 6.5 0 0 1 13 0c0 5.1-6.5 11.3-6.5 11.3z"/><circle cx="12" cy="10.2" r="2.3"/></svg><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span></div>
       </div>
       <div class="body">
-        <h3>Ordo Locorum</h3>
+        <h3>Ordo Locorum</h3><p class="one">Where and when was it?</p>
         <p class="mean">“The order of places”</p>
         <p>Where and when did it happen? Drop a pin on the world map and name the year – the closer you get, the more points you score. Everyone guesses in secret, then all the pins are revealed.</p>
         <ul class="facts"><li><b>883</b>events</li><li><b>1</b>world map</li><li><b>3</b>game modes</li></ul>
@@ -983,7 +1061,7 @@ window.I18N_DE = Object.assign(window.I18N_DE || {}, {
         <div class="cc"><span class="ci"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg></span><span><small>Currency</small><b>Hungarian Forint</b></span></div>
       </div>
       <div class="body">
-        <h3>Ordo Fugae</h3>
+        <h3>Ordo Fugae</h3><p class="one">Catch the fugitive</p>
         <p class="mean">“The order of the escape”</p>
         <p>A fugitive slips across borders, ferries and flights in secret – the hunters only get clues like “paid in forint” or “heard Portuguese”. Close in before the last round. Or race each other: Portugal to Mongolia, fewest borders wins.</p>
         <ul class="facts"><li><b>197</b>countries</li><li><b>41</b>ferries</li><li><b>33</b>hub airports</li></ul>
@@ -998,7 +1076,7 @@ window.I18N_DE = Object.assign(window.I18N_DE || {}, {
         <div class="qtoks"><span class="qtok" style="background:#2f6690">+5</span><span class="qtok" style="background:#b0533a">+4</span><span class="qtok up" style="background:#d9a841;color:#2e2208"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7.5"/></svg></span></div>
       </div>
       <div class="body">
-        <h3>Quis Sum?</h3>
+        <h3>Quis Sum?</h3><p class="one">Six clues to one name</p>
         <p class="mean">“Who am I?”</p>
         <p>Six clues lead from vague to obvious – from Cleopatra to Taylor Swift. Answer early or wait one clue more: name them sooner, score more.</p>
         <ul class="facts"><li><b>315</b>people</li><li><b>49</b>empires</li><li><b>3</b>ways to answer</li></ul>
@@ -1015,7 +1093,7 @@ window.I18N_DE = Object.assign(window.I18N_DE || {}, {
         <div class="pcd" style="--k:var(--k-world)"><span class="band"></span><svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice"><path fill="#f3d9a6" d="M0 0h300v200H0z"/><path fill="#f8e7c4" d="M0 0h300v70H0z"/><circle cx="236" cy="48" r="19" fill="#fff6dd"/><path fill="#d8a45c" d="M176 150l52-68 54 68z"/><path fill="#b57f3d" d="M228 82l54 68h-38z"/><path fill="#dfae67" d="M46 156 122 48l80 108z"/><path fill="#b98443" d="M122 48l80 108h-56z"/><path fill="#e7c07f" d="M0 152q70-10 150 2t150-4v50H0z"/><path fill="#d6a861" d="M0 176q90-14 170 0t130-6v30H0z"/></svg><small>Where is …</small><b>Pyramids of Giza?</b></div>
       </div>
       <div class="body">
-        <h3>Ubi Est?</h3>
+        <h3>Ubi Est?</h3><p class="one">Pin famous places</p>
         <p class="mean">“Where is it?”</p>
         <p>A picture, a name or a riddle – where on earth is it? Pin the place on the world map. Every kilometre you’re off counts, and over the limit you’re out. The last one in wins.</p>
         <ul class="facts"><li><b>888</b>places</li><li><b>15</b>categories</li><li><b>330</b>riddles</li></ul>
@@ -1028,7 +1106,7 @@ window.I18N_DE = Object.assign(window.I18N_DE || {}, {
         <div class="ypl" translate="no"><span>1795</span><span class="q">?</span><span>1871</span></div>
       </div>
       <div class="body">
-        <h3>Ordo Finium</h3>
+        <h3>Ordo Finium</h3><p class="one">Read the old borders</p>
         <p class="mean">“The order of borders”</p>
         <p>A map without names – which year is it? Read it from the borders: Poland is missing, Norway belongs to Sweden. Name an empire by its shape, or put four maps in order. Then watch the borders move.</p>
         <ul class="facts"><li><b>100</b>maps</li><li><b>49</b>empires</li><li><b>3</b>game modes</li></ul>
@@ -1065,6 +1143,16 @@ if (of && of.phase !== 'end' && !of.online) $('#sFugae').innerHTML = `<b>●</b>
 if (oq && oq.phase !== 'end' && !oq.online && (oq.mode === 'clue' || oq.mode === 'solo')) $('#sQuis').innerHTML = `<b>●</b> ${oq.mode === 'solo' ? 'Practice' : 'Game'} in progress`;
 if (ou && ou.phase !== 'end' && !ou.online) $('#sUbi').innerHTML = `<b>●</b> ${ou.mode === 'solo' ? 'Practice' : 'Game'} in progress`;
 if (oi && oi.phase !== 'end' && !oi.online) $('#sFinium').innerHTML = `<b>●</b> ${oi.solo ? 'Practice' : 'Game'} in progress`;
+// phones: a game in progress goes to the top of the list, the latest one first, and a tap carries on right away
+{
+  const RUN = [['#gMundi', '#sMundi', om, 'mundi'], ['#gTemporum', '#sTemporum', ot, 'temp'], ['#gLocorum', '#sLocorum', ol, 'loc'], ['#gFugae', '#sFugae', of, 'fug'], ['#gQuis', '#sQuis', oq, 'quis'], ['#gUbi', '#sUbi', ou, 'ubi'], ['#gFinium', '#sFinium', oi, 'fin']].filter(([, s]) => $(s).textContent);
+  const last = get('glob-last') || {}, when = r => last[r[3]] || (r[2] && r[2].started) || 0;
+  RUN.sort((a, b) => when(b) - when(a)).forEach(([g, , s], i) => {
+    const e = $(g); e.classList.add('run'); e.style.setProperty('--o', i - 10);
+    const one = e.querySelector('.one'); one.insertAdjacentHTML('afterend', `<p class="one on">Continue${s.round && s.mode !== 'solo' && !s.solo ? ` · round ${s.round}` : ''}</p>`);
+    e.addEventListener('click', ev => { if (matchMedia('(max-width:640px),(max-height:500px) and (max-width:1000px)').matches && !ev.metaKey && !ev.ctrlKey) { ev.preventDefault(); location.href = e.getAttribute('href') + '#continue'; } });
+  });
+}
 const close = () => { $('#ov').hidden = true; };
 const L18 = window.I18N;
 if (L18) {

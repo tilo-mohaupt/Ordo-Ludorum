@@ -675,7 +675,7 @@ window.DE_MUNDI = (() => {
   let LANG = pick();
   // texts of the switches further down, which every page shows
   const SHARED_DE = {
-    'Text and sound': 'Schrift und Ton', 'Table mode': 'Tischmodus', 'Soft sounds': 'Leise Töne',
+    'All games': 'Alle Spiele', 'Style': 'Stil', 'Rules': 'Regeln', 'Language': 'Sprache', 'Text and sound': 'Schrift und Ton', 'Table mode': 'Tischmodus', 'Soft sounds': 'Leise Töne',
     'Bigger text and buttons – for an iPad lying on the table.': 'Größere Schrift und Knöpfe – für ein iPad, das auf dem Tisch liegt.',
     'When cards are turned, for right and wrong answers and for a win.': 'Beim Aufdecken von Karten, bei richtigen und falschen Antworten und beim Sieg.',
   };
@@ -845,6 +845,39 @@ window.DE_MUNDI = (() => {
   };
   addEventListener('pointerup', () => setTimeout(keep, 80));
   document.addEventListener('visibilitychange', keep);
+})();
+
+/* ---- phones: one menu button instead of the bar at the top while a game is on ----
+   The bar is hidden while #game is open (upright up to 600 px, or held sideways); the button sits beside the players (Ordo Mundi: on the category card)
+   and opens the game's own menu, which gets the rules, the style, the language and the way to the other games as well. On an iPad and a PC nothing changes. */
+(() => {
+  const PHONE = '(max-width:600px),(max-height:500px) and (max-width:1000px)', q = s => document.querySelector(s), phone = () => matchMedia(PHONE).matches;
+  const ico = d => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const st = document.createElement('style');
+  st.textContent = `.mbtn{display:none}
+@media ${PHONE}{body:has(#game:not([hidden]))>header{display:none}body{position:relative}
+body:has(#game:not([hidden]))>.mbtn{display:flex;align-items:center;justify-content:center;position:absolute;z-index:8;top:calc(10px + env(safe-area-inset-top));right:max(3vw,12px,env(safe-area-inset-right));width:46px;height:50px;border-radius:var(--rb);border:1.5px solid var(--line);background:var(--panel);color:var(--ink);padding:0;cursor:pointer}
+body #game{padding-top:calc(10px + env(safe-area-inset-top))}body #game .pbar{padding-right:52px}}
+@media (max-height:500px) and (min-width:601px) and (max-width:1000px){body #game{padding-top:calc(8px + env(safe-area-inset-top))}body:has(#game:not([hidden]))>.mbtn{top:calc(8px + env(safe-area-inset-top));height:36px}}
+.mm2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mm2 .btn,.sheet:has(.mm2) a.btn{display:flex;align-items:center;justify-content:center;padding:0 10px;gap:9px}.mm2 .btn svg{flex:none}.mm2 .langsw{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px;border:0;padding:0}
+.mm2 .lang-b{width:auto;height:48px;gap:9px;border:1.5px solid var(--line);border-radius:var(--rb);opacity:1;color:inherit;font-weight:700;font-size:15px}.mm2 .lang-b::after{content:attr(title)}.mm2 .lang-b[aria-pressed=true]{background:transparent;border-color:var(--chipOn);box-shadow:inset 0 0 0 1.5px var(--chipOn)}
+@media(max-height:500px) and (min-width:601px) and (max-width:1000px){.sheet:has(.mm2){max-width:640px!important;padding:14px 18px}.sheet:has(.mm2) h2{font-size:22px;margin-bottom:4px}.sheet:has(.mm2)>div{display:grid!important;grid-template-columns:1fr 1fr}.sheet:has(.mm2) .mm2,.sheet:has(.mm2) #mResume,.sheet:has(.mm2) #mEnd{grid-column:1/-1}.sheet .mm2{grid-template-columns:1fr 1fr 2fr}.sheet .mm2 .langsw{grid-column:auto}}`;
+  document.head.appendChild(st);
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'mbtn'; b.id = 'mBtn'; b.setAttribute('aria-label', 'Menu'); b.innerHTML = ico('<path d="M4 7h16M4 12h16M4 17h16"/>');
+  b.onclick = () => { const m = q('#hMenu') || q('#bMenu'); if (m) m.click(); };
+  document.addEventListener('DOMContentLoaded', () => { if (q('#game')) (q('body>header') || document.body).after(b); });
+  // when a game was last played on this device, for the order of that list
+  window.playedNow = k => { try { const o = JSON.parse(localStorage.getItem('glob-last')) || {}; o[k] = Date.now(); localStorage.setItem('glob-last', JSON.stringify(o)); } catch (e) {} };
+  // the list on the start screen links to “#continue”: carry on with the saved game right away
+  if (location.hash === '#continue') {
+    history.replaceState(null, '', location.pathname + location.search); let n = 0;
+    const go = () => { const r = q('#iResume') || q('#resumeBtn'); if (r && r.getClientRects().length) r.click(); else if (n++ < 60) setTimeout(go, 50); };
+    addEventListener('load', go);
+  }
+  // for the games' menus: what the bar offers otherwise (only on phones)
+  window.menuMore = () => !phone() ? '' : `<div class="mm2"><button type="button" class="btn ghost" data-mm="Rules">${ico('<circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1.1.9-1.1 1.8"/><path d="M12 16.9v.1"/>')}<span>Rules</span></button><button type="button" class="btn ghost" data-mm="Style">${ico('<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.6 0-1.1-1-1.5-1-2.5 0-1 .8-1.7 1.8-1.7h2.6A3.9 3.9 0 0 0 21 11.3C21 6.6 17 3 12 3z"/><path d="M7.6 11.2v.1M10.2 7.2v.1M14.6 7.4v.1"/>')}<span>Style</span></button>${window.I18N.flagsHTML()}</div>`;
+  window.menuGames = () => { const g = q('#hGames') || q('#bGames'); return phone() && g && !g.hidden ? `<a class="btn ghost" href="${g.getAttribute('href')}" style="text-decoration:none">All games</a>` : ''; };
+  document.addEventListener('click', e => { const m = e.target.closest && e.target.closest('[data-mm]'); if (!m) return; const h = q('#h' + m.dataset.mm) || q('#b' + m.dataset.mm), x = q('#mResume'); if (x) x.click(); if (h) h.click(); });
 })();
 
 /* ---- table mode (bigger text and buttons) and soft sounds: two switches in the Style sheet, kept per device ---- */
@@ -1265,6 +1298,9 @@ main:has(#setup:not([hidden])){padding-bottom:0}
 .cards[style*="--mc: 2"] .bk .bf,.cards[style*="--mc:2"] .bk .bf{grid-area:2/1/4/2;width:76%;margin:0 0 6px;align-self:center;justify-self:center}
 .cards[style*="--mc: 2"] .bk .bv,.cards[style*="--mc:2"] .bk .bv{grid-area:2/2;align-self:end;justify-self:start;margin:0 6px 0 0;text-align:left;font-size:16px}.cards[style*="--mc: 2"] .bk .bn,.cards[style*="--mc:2"] .bk .bn{grid-area:3/2;align-self:start;justify-self:start;margin:0;padding:0 8px 0 0;text-align:left;font-size:14px}
 .ctrl{padding-bottom:max(12px,calc(5px + env(safe-area-inset-bottom)))}.lower{margin-top:18px}#hgo{width:100%;min-height:50px}}
+/* phones: no bar at the top during a game (see lang.js); the menu button sits on the category card, which also says the round */
+.rnd{display:none}
+@media (max-width:620px),(max-height:500px) and (max-width:1000px){.catcard .rnd{display:inline;float:right;color:var(--cardMuted);font-weight:600}.catcard h3{padding-right:52px}.catcard p:not(.rule){padding-right:52px}body:has(#game:not([hidden]))>.mbtn{border:0;background:transparent;color:var(--cardInk);height:44px;width:44px;top:calc(13px + env(safe-area-inset-top));right:calc(4px + max(3vw,12px,env(safe-area-inset-right)))}}
 </style>
 <section id="game" hidden>
   <div class="play">
@@ -2027,7 +2063,7 @@ function startRound() {
   S.turn = 0; S.hist = []; S.sel = null; S.phase = 'tip'; S.gain = [];
   save();
 }
-const save = () => { if (ONLINE && !ONLINE.host) return; store.set('glob-game4', S); if (ONLINE) pushState(); };
+const save = () => { if (ONLINE && !ONLINE.host) return; store.set('glob-game4', S); if (window.playedNow) playedNow('mundi'); if (ONLINE) pushState(); };
 /* ---------- CPU players ---------- */
 // Four levels since 31 Dec 2026: "tough" is new and shown as "hard"; what used to be called hard keeps its key (saved games, history) and its strength and is shown as "expert".
 // CPU_SIGMA: how blurred the CPU sees a country's standing when it tips; CPU_HIT: how often it clears a hurdle.
@@ -2112,7 +2148,7 @@ function showGame() {
 }
 function catHTML(k) {
   const c = CAT[k];
-  return `<div class="ch" style="background:${catCol(k)}">${ic(k, 46, 1.6)}</div><div><h3>${esc(c.name)}</h3><p>${esc(c.desc)}</p><p class="rule">${esc(c.rule || '1 = highest value')}</p></div>`;
+  return `<div class="ch" style="background:${catCol(k)}">${ic(k, 46, 1.6)}</div><div><h3>${esc(c.name)}</h3><p>${esc(c.desc)}</p><p class="rule">${esc(c.rule || '1 = highest value')}<span class="rnd">${S ? `Round ${S.round}${S.mode !== 'race' && S.rounds ? ' of ' + S.rounds : ''}` : ''}</span></p></div>`;
 }
 function backHTML(c, k) {
   return `<div class="bh" style="background:${catCol(k)}">${ic(k, 30, 1.8)}</div>${flg(c, 'bf')}<div class="bv">${esc(c.show[k])}</div><div class="bn">${esc(c.name)}</div><div class="bm">${k === 'highest_point' ? esc(c.peak) + '<br>' : k === 'tallest' && c.tb ? esc(c.tb) + '<br>' : ''}★ ${esc(c.capital)}</div>`;
@@ -3565,8 +3601,8 @@ function openMenu() {
   openSheet(`<button class="btn ghost x">Close</button><h2>Menu</h2>
     <p class="hint">${ONLINE ? (host ? `You're hosting room ${esc(ONLINE.code)}.` : `You're in room ${esc(ONLINE.code)}.`) : 'The game is saved on this device after every move.'}</p>
     <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">
-      <button class="btn" id="mResume">Back to the game</button>
-      ${ONLINE ? (host ? '<button class="btn ghost" id="mAgain">New game in this room</button>' : '') : '<button class="btn ghost" id="mHome">Start screen (keeps the saved game)</button>'}
+      <button class="btn" id="mResume">Back to the game</button>${menuMore()}
+      ${ONLINE ? (host ? '<button class="btn ghost" id="mAgain">New game in this room</button>' : '') : '<button class="btn ghost" id="mHome">Start screen (keeps the saved game)</button>'}${menuGames()}
       <button class="btn ${menuSure ? 'confirm' : 'ghost'}" id="mEnd">${menuSure ? 'Tap again to confirm' : ONLINE ? (host ? 'End the online game' : 'Leave the game') : 'End this game'}</button>
     </div>`, 'narrow');
 }
