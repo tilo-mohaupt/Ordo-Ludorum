@@ -63,12 +63,14 @@ header .hb .ico{display:none}
 @media(max-width:480px){header h1 .htx{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}header{gap:6px;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}header h1{font-size:19px;gap:7px}header .hb{min-width:40px;padding:0 8px}}
 @media(max-width:374px){header{gap:4px}header .hb{min-width:36px;padding:0 6px}}
 main{padding-bottom:env(safe-area-inset-bottom)}
+/* screens with a bar at the bottom: the bar itself keeps the iPhone's rounded corners and home bar free, so it must not move up at the end of the page */
+main:has(#game:not([hidden])),main:has(#setup:not([hidden])){padding-bottom:0}#setup{padding-bottom:0}
 /* the bottom bar stays at the bottom of the window, so the main button is in the same place in every turn */
 body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}main{flex:1 0 auto;display:flex;flex-direction:column}main>*{width:100%}
 #game:not([hidden]){flex:1 0 auto;display:flex;flex-direction:column}#game>*{flex:none}#game>.ctrl{margin-top:auto}#game>.stage{margin-bottom:18px}
 
 /* intro */
-.wrap{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+.wrap{padding:clamp(24px,4vw,56px) max(5vw,16px,env(safe-area-inset-right)) clamp(24px,4vw,56px) max(5vw,16px,env(safe-area-inset-left));max-width:1240px;margin:0 auto}
 .intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;min-height:min(72vh,620px)}
 .wrap h2.hero{font-size:clamp(34px,5vw,52px);color:var(--title)}
 .lead{font-size:17px;color:var(--muted);max-width:56ch;margin:14px 0 22px}
@@ -178,7 +180,7 @@ button.tc{cursor:pointer}
 .mc.empty .face{background:transparent;border:2px dashed var(--line);box-shadow:none}
 
 /* game */
-#game{max-width:1280px;margin:0 auto;padding:16px max(3vw,12px) 0}
+#game{max-width:1280px;margin:0 auto;padding:16px max(3vw,12px,env(safe-area-inset-right)) 0 max(3vw,12px,env(safe-area-inset-left))}
 .pbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 .pchip{display:flex;align-items:center;gap:9px;min-height:52px;padding:6px 12px 6px 8px;border-radius:var(--rb);border:1.5px solid var(--line);background:var(--panel);text-align:left;flex:1 1 150px;max-width:260px}
 .pchip .sw{width:30px;height:30px}
@@ -224,7 +226,7 @@ button.tc{cursor:pointer}
 .gp .chm i{width:22px;height:22px;border-radius:50%;box-shadow:0 0 0 2px var(--panel),0 2px 5px rgba(0,0,0,.3);display:block;animation:coin .4s ease-out}
 .gp.right::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:6px;margin-left:-3px;border-radius:3px;background:var(--ok);border:0;opacity:.9}
 .tl .empty{color:var(--muted);font-size:15px;padding:20px 8px}
-.ctrl{position:sticky;bottom:0;z-index:6;margin:18px calc(-1*max(3vw,12px)) 0;padding:12px max(3vw,12px) calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-height:76px}
+.ctrl{position:sticky;bottom:0;z-index:6;margin:18px calc(-1*max(3vw,12px,env(safe-area-inset-right))) 0 calc(-1*max(3vw,12px,env(safe-area-inset-left)));padding:12px max(3vw,12px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(3vw,12px,env(safe-area-inset-left));background:var(--bg);border-top:1px solid var(--line);display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-height:76px}
 .who{display:flex;align-items:center;gap:12px;font-weight:600;flex:1 1 300px;line-height:1.3}
 .who .sw{width:36px;height:36px}
 .who small{display:block;font-weight:500;color:var(--muted);font-size:14px}
@@ -259,7 +261,7 @@ button.tc{cursor:pointer}
 .endbtns{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
 
 /* sheets – no browser pop-ups anywhere */
-.ov{position:fixed;inset:0;background:rgba(8,18,28,.62);display:flex;align-items:center;justify-content:center;padding:14px;padding-top:max(14px,env(safe-area-inset-top));padding-bottom:max(14px,env(safe-area-inset-bottom));z-index:50}
+.ov{position:fixed;inset:0;background:rgba(8,18,28,.62);display:flex;align-items:center;justify-content:center;padding:14px max(14px,env(safe-area-inset-right)) 14px max(14px,env(safe-area-inset-left));padding-top:max(14px,env(safe-area-inset-top));padding-bottom:max(14px,env(safe-area-inset-bottom));z-index:50}
 .sheet{background:var(--panel);color:var(--ink);border-radius:var(--r);max-width:860px;width:100%;max-height:calc(100dvh - 28px);overflow:auto;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 .sheet.narrow{max-width:420px}
 .sheet h2{font-size:28px;margin-bottom:10px}
@@ -747,7 +749,7 @@ window.I18N_DE = Object.assign(window.I18N_DE || {}, {
 :root{--k-world:#b0533a;--k-europe:#2f6690;--k-science:#3d7a56;--k-tech:#6b5b95;--ki:#fff;--sea:#d3e2e1;--land:#f8efdf;--landLine:#c8ad85;--rim:#9fb9bb;--target:#b5502f}
 :root[data-pal=night]{--k-world:#ec8a6e;--k-europe:#5f93d6;--k-science:#6cc6b8;--k-tech:#a689d6;--ki:#0b1626;--sea:#0f2236;--land:#233650;--landLine:#3c557a;--rim:#2c4466;--target:#f472b6}
 :root[data-pal=swiss]{--k-world:#e3262f;--k-europe:#1b4fd1;--k-science:#2e8a83;--k-tech:#0f1a3a;--ki:#fff;--sea:#e3eafc;--land:#fff;--landLine:#b9c3dd;--rim:#a9b8e6;--target:#e3262f}
-.shelf{max-width:1180px;margin:0 auto;padding:clamp(24px,4vw,52px) max(5vw,16px) 40px}
+.shelf{max-width:1180px;margin:0 auto;padding:clamp(24px,4vw,52px) max(5vw,16px,env(safe-area-inset-right)) 40px max(5vw,16px,env(safe-area-inset-left))}
 .shelf h2{font-size:clamp(34px,5vw,52px);color:var(--title)}
 .shelf .lead{margin:12px 0 0}
 .games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:28px}
