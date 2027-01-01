@@ -1644,6 +1644,8 @@ const STORY = {
   async get(u) { const r = await fetch(u, { headers: { 'Api-User-Agent': this.app }, credentials: 'omit' }); if (!r.ok) throw new Error(r.status); return r.json(); },
   async query(l, o) { const j = await this.get(`https://${l}.wikipedia.org/w/api.php?` + new URLSearchParams({ action: 'query', format: 'json', formatversion: 2, origin: '*', ...o })); return j.query || {}; },
   plain: h => (new DOMParser().parseFromString(String(h || ''), 'text/html').body.textContent || '').replace(/\s+/g, ' ').trim(),
+  // Commons' standard phrases around a name: "No machine-readable author provided. Ana assumed (based on …)", "Unknown authorUnknown author"
+  name: t => t.replace(/^No machine-readable author provided\.\s*(.+?)\s+assumed\b.*$/i, '$1').replace(/^(.{4,}?)\s*\1$/, '$1'),
   // the first paragraph, cut after a whole sentence when it is long
   short(t, max = 460) {
     t = String(t || '').replace(/\s+/g, ' ').trim();
@@ -1673,13 +1675,13 @@ const STORY = {
     const o = { v: this.ver(c), at: Date.now(), l, t, x: s && s.type !== 'disambiguation' ? this.short(s.extract) : '' };
     const ii = f && f.pages && f.pages[0] && f.pages[0].imageinfo && f.pages[0].imageinfo[0], th = own ? ii && { source: ii.thumburl, width: ii.thumbwidth, height: ii.thumbheight } : pp.thumbnail;
     if (name && th && th.source) {
-      const m = ii && ii.extmetadata || {}, who = this.plain(m.Artist && m.Artist.value), lic = this.plain(m.LicenseShortName && m.LicenseShortName.value);
+      const m = ii && ii.extmetadata || {}, who = this.name(this.plain(m.Artist && m.Artist.value)), lic = this.plain(m.LicenseShortName && m.LicenseShortName.value);
       Object.assign(o, { i: th.source.split('?')[0], iw: th.width, ih: th.height, a: who.length > 60 ? who.slice(0, 57).trim() + '…' : who, c: lic, p: this.file(name) });
     }
     o.ok = !!(o.x && (!name || ii));                  // complete: worth keeping
     return o;
   },
-  ver: c => `1|${c.wg || ''}|${c.wp || ''}`,         // a kept story is dropped when the card's line in articles.txt changes
+  ver: c => `2|${c.wg || ''}|${c.wp || ''}`,         // a kept story is dropped when the card's line in articles.txt changes
   async box() { try { return 'caches' in window ? await caches.open(this.cache) : null; } catch (e) { return null; } },
   // a promise of the story; rejects when it isn't on this device and can't be loaded
   of(c, de) {
