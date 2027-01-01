@@ -371,7 +371,7 @@ textarea#fbcfg{width:100%;min-height:130px;border-radius:10px;border:1.5px solid
 html.table .pchip{flex:1 1 255px;max-width:330px}
 @media(min-width:901px){html.table .stage:not(.fug):not(.quis){grid-template-columns:270px minmax(0,1fr)}html.table .deckcol .mc{--cw:min(200px,23.5vh)}html.table .deckcol{gap:8px}html.table .dside{gap:8px;max-width:270px}html.table .acts{max-width:270px}}
 
-/* the large card with the story from Wikipedia (Ordo Temporum); same look as the large card of Ubi Est? */
+/* the large card with the story from Wikipedia (Ordo Temporum, Ordo Locorum); same look as the large card of Ubi Est? */
 .sheet.place{max-width:520px}
 .bigc{clear:both;padding-top:12px}
 .bigc .band{display:flex;height:40px;border-radius:var(--rs) var(--rs) 0 0;font:700 12.5px Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase}
@@ -385,6 +385,7 @@ html.table .pchip{flex:1 1 255px;max-width:330px}
 .bigc .yr .ca{display:block;font-size:14px;font-weight:700;color:var(--muted);letter-spacing:.02em;margin-bottom:4px}
 .bigc .yr small{font-size:.45em;margin-left:3px}.bigc .yr small.pre{margin:0 3px 0 0}.bigc .yr small.bc{font-size:.36em;margin-left:4px}
 .bigc h3{font-size:25px;line-height:1.16;margin:8px 0 10px;text-align:center;color:var(--title);text-wrap:balance}
+.bigc .plc{display:flex;align-items:center;justify-content:center;gap:6px;font-weight:700;margin:0 0 10px;text-align:center}.bigc .plc svg{flex:none;color:var(--k)}
 .bigc .fact{text-align:center;text-wrap:balance;margin:0 0 12px}
 .bigc .inf{color:var(--muted);font-size:15px;line-height:1.5;margin:0 0 14px;padding-top:12px;border-top:1px solid var(--line)}
 .bigc .inf .hint{margin:0}
@@ -395,7 +396,7 @@ html.table .pchip{flex:1 1 255px;max-width:330px}
 .bigc .cred{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-bottom:0}
 .bigc .cred a{color:inherit;overflow-wrap:anywhere}.bigc .cred>a{font-size:15px;font-weight:700;color:var(--ink);padding:6px 0}
 .bigc .cred [hidden]{display:none}
-.evlist .linkb{text-align:left}
+.evlist .linkb,.wonl .linkb{text-align:left}
 #game .stage .mc.more{cursor:pointer}
 .res .linkb{color:var(--accent)}
 html.table .bigc .inf{font-size:19px}html.table .bigc .cred{font-size:17px}html.table .bigc .cred>a{font-size:19px}
@@ -1632,7 +1633,7 @@ function again() {
 }
 
 /* ---------- the story behind a card: text, picture and links from Wikipedia ----------
-   Put into a game by build.py at the line with the STORY mark (Ordo Temporum). A card has w = its English article, wg = a German article
+   Put into Ordo Temporum and Ordo Locorum by build.py at the line with the STORY mark. A card has w = its English article, wg = a German article
    where the English one has no German counterpart, wp = "-" for no picture, "=Article" for the first picture of another article, or a file's name.
    Loaded when a card is opened or revealed, then kept on this device next to the photos of Ubi Est? (cache "ordo-photos", which survives updates).
    Wikimedia asks browser apps to say who they are in the header Api-User-Agent: keep it. Never hide the referrer either (see ubi.js). */
@@ -1684,7 +1685,7 @@ const STORY = {
   of(c, de) {
     const k = (de ? 'de/' : 'en/') + c.w;
     if (!this.mem[k]) this.mem[k] = (async () => {
-      const key = new URL('story/' + (de ? 'de/' : 'en/') + encodeURIComponent(c.w), location.href.split(/[?#]/)[0]).href, b = await this.box();
+      const key = new URL('../ordo-temporum/story/' + (de ? 'de/' : 'en/') + encodeURIComponent(c.w), location.href.split(/[?#]/)[0]).href, b = await this.box();      // one address for both games: a story seen in one is there in the other
       const fresh = async () => { const o = await this.load(c, de); if (o.ok && b) await b.put(key, new Response(JSON.stringify(o), { headers: { 'Content-Type': 'application/json' } })).catch(() => {}); return o; };
       let hit = null; try { const r = b && await b.match(key); hit = r ? await r.json() : null; } catch (e) {}
       if (!hit || hit.v !== this.ver(c)) return fresh();
@@ -1714,29 +1715,29 @@ const STORY = {
     im.src = o.i; pic.style.aspectRatio = Math.min(2.2, Math.max(1, r)); const dr = /\.svg(\.png)?$/i.test(o.i); pic.classList.toggle('fit', r < 1 || r > 2.2 || dr); pic.classList.toggle('plain', dr); pic.append(im);
     const cr = $('#stCred'), ca = cr.querySelector('a'); ca.href = o.p; ca.textContent = [o.a || 'Wikimedia Commons', o.c].filter(Boolean).join(', '); cr.hidden = false;
   },
-  /* Maintenance, not part of the game: open the page with #linkcheck to look up every article, 50 at a time, and list what needs a look. */
-  async check(list, el) {
-    const app = this.app, seen = [...new Map(list.filter(c => c.w).map(c => [c.w, c])).values()], say = t => { el.textContent = t; }, nap = ms => new Promise(r => setTimeout(r, ms));
-    const R = { 'not found': [], 'several meanings': [], 'no German article': [], 'German article not found': [], 'German article under another name': [], 'no picture': [], 'picture from a missing article': [], 'drawing, logo or video as the picture': [] };
-    this.app = 'OrdoTemporum-linkcheck/1.0 (https://tilo-mohaupt.github.io/Ordo-Ludorum/; run by an AI assistant for the owner of the site; AI-Scraper)';
-    const all = async (l, ts, o, each) => { ts = [...new Set(ts)]; for (let i = 0; i < ts.length; i += 50) { const part = ts.slice(i, i + 50), f = await this.ask(l, part, o); part.forEach(t => each(t, f(t))); say(`${l}: ${Math.min(i + 50, ts.length)} of ${ts.length}`); await nap(1200); } };
-    try {
-      const en = {}, alts = seen.filter(c => (c.wp || '')[0] === '=').map(c => c.wp.slice(1));
-      await all('en', [...seen.map(c => c.w), ...alts], { prop: 'langlinks|pageimages|pageprops', lllang: 'de', lllimit: 500, piprop: 'name', pilimit: 50, ppprop: 'disambiguation' }, (t, p) => { en[t] = p; });
-      for (const c of seen) {
-        const p = en[c.w], alt = (c.wp || '')[0] === '=' ? c.wp.slice(1) : '', pp = alt ? en[alt] : p;
-        if (p.missing) { R['not found'].push(c.w); continue; }
-        if (p.pageprops) R['several meanings'].push(c.w);
-        if (!c.wg && !p.langlinks) R['no German article'].push(c.w);
-        if (alt && pp.missing) R['picture from a missing article'].push(alt);
-        else if ((!c.wp || alt) && !pp.pageimage) R['no picture'].push(c.w + (alt ? ' = ' + alt : ''));
-        else if ((!c.wp || alt) && /\.(svg|gif|webm|ogv|pdf|djvu)$/i.test(pp.pageimage)) R['drawing, logo or video as the picture'].push((alt || c.w) + ' = ' + pp.pageimage);
-      }
-      await all('de', seen.filter(c => c.wg).map(c => c.wg), { prop: 'pageprops', ppprop: 'disambiguation' }, (t, p) => { if (p.missing || p.pageprops) R['German article not found'].push(t); else if (p.title !== t) R['German article under another name'].push(t + ' → ' + p.title); });
-      say(`checked: ${seen.length} articles\n\n` + Object.entries(R).map(([h, l]) => `${h} (${l.length}): ${l.join(' | ')}`).join('\n\n'));
-    } catch (e) { say('stopped: ' + e.message); }
-    this.app = app;
-  },
+};
+/* Maintenance, not part of the game: open Ordo Temporum with #linkcheck to look up every article, 50 at a time, and list what needs a look. Needs story.js. */
+STORY.check = async function (list, el) {
+  const app = this.app, seen = [...new Map(list.filter(c => c.w).map(c => [c.w, c])).values()], say = t => { el.textContent = t; }, nap = ms => new Promise(r => setTimeout(r, ms));
+  const R = { 'not found': [], 'several meanings': [], 'no German article': [], 'German article not found': [], 'German article under another name': [], 'no picture': [], 'picture from a missing article': [], 'drawing, logo or video as the picture': [] };
+  this.app = 'OrdoTemporum-linkcheck/1.0 (https://tilo-mohaupt.github.io/Ordo-Ludorum/; run by an AI assistant for the owner of the site; AI-Scraper)';
+  const all = async (l, ts, o, each) => { ts = [...new Set(ts)]; for (let i = 0; i < ts.length; i += 50) { const part = ts.slice(i, i + 50), f = await this.ask(l, part, o); part.forEach(t => each(t, f(t))); say(`${l}: ${Math.min(i + 50, ts.length)} of ${ts.length}`); await nap(1200); } };
+  try {
+    const en = {}, alts = seen.filter(c => (c.wp || '')[0] === '=').map(c => c.wp.slice(1));
+    await all('en', [...seen.map(c => c.w), ...alts], { prop: 'langlinks|pageimages|pageprops', lllang: 'de', lllimit: 500, piprop: 'name', pilimit: 50, ppprop: 'disambiguation' }, (t, p) => { en[t] = p; });
+    for (const c of seen) {
+      const p = en[c.w], alt = (c.wp || '')[0] === '=' ? c.wp.slice(1) : '', pp = alt ? en[alt] : p;
+      if (p.missing) { R['not found'].push(c.w); continue; }
+      if (p.pageprops) R['several meanings'].push(c.w);
+      if (!c.wg && !p.langlinks) R['no German article'].push(c.w);
+      if (alt && pp.missing) R['picture from a missing article'].push(alt);
+      else if ((!c.wp || alt) && !pp.pageimage) R['no picture'].push(c.w + (alt ? ' = ' + alt : ''));
+      else if ((!c.wp || alt) && /\.(svg|gif|webm|ogv|pdf|djvu)$/i.test(pp.pageimage)) R['drawing, logo or video as the picture'].push((alt || c.w) + ' = ' + pp.pageimage);
+    }
+    await all('de', seen.filter(c => c.wg).map(c => c.wg), { prop: 'pageprops', ppprop: 'disambiguation' }, (t, p) => { if (p.missing || p.pageprops) R['German article not found'].push(t); else if (p.title !== t) R['German article under another name'].push(t + ' → ' + p.title); });
+    say(`checked: ${seen.length} articles\n\n` + Object.entries(R).map(([h, l]) => `${h} (${l.length}): ${l.join(' | ')}`).join('\n\n'));
+  } catch (e) { say('stopped: ' + e.message); }
+  this.app = app;
 };
 
 
