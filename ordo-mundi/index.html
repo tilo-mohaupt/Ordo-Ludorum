@@ -1243,8 +1243,9 @@ textarea#fbcfg{width:100%;min-height:130px;border-radius:10px;border:1.5px solid
 @media(max-width:900px){.play{grid-template-columns:1fr}.catcard{display:grid;grid-template-columns:76px 1fr;align-items:center}.catcard .ch{height:100%;min-height:76px}.catcard h3{text-align:left;padding:10px 12px 2px;font-size:19px}.catcard p{text-align:left;padding:0 12px 4px}.catcard .rule{grid-column:2;margin:2px 12px 10px;padding-top:4px;font-size:13px}.lower{grid-template-columns:1fr}}
 @media(max-width:620px){.cards{grid-template-columns:repeat(var(--mc,3),minmax(0,1fr));gap:18px 14px}.fr b{font-size:14px}.bk .bv{font-size:15px}.bk .bm{display:none}.bk .bf{width:36%;margin-top:7%}.bk .bn{margin-bottom:22px}.tok{width:34px;height:34px;font-size:19px}}
 /* phones: the bar with the rank buttons stays at the bottom of the screen, the cards are shorter so that all of them fit above it */
-@media(max-width:620px){#game{display:flex;flex-direction:column;padding-top:12px;padding-bottom:0}#game .play{gap:16px}.cc{aspect-ratio:1/1}.cards[style*="--mc: 3"] .cc,.cards[style*="--mc:3"] .cc{aspect-ratio:5/6.4}.fr .flg{width:74%;margin-top:7%}
-.lower{order:2;margin-top:28px;gap:14px}#cat{scroll-margin-top:10px}.ctrl{order:3;gap:10px 12px;margin:14px calc(-1*max(3vw,12px,env(safe-area-inset-right))) 0 calc(-1*max(3vw,12px,env(safe-area-inset-left)));padding:10px max(3vw,12px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(3vw,12px,env(safe-area-inset-left));border-width:1px 0 0;border-radius:var(--r) var(--r) 0 0;min-height:0}.who{flex:1 1 180px}.who .sw{width:30px;height:30px}.who small{font-size:13px;line-height:1.3}.ctrl:has(#bReveal) .who{flex:1 1 100%}.ctrl:has(#bReveal) .btn{flex:1;min-height:50px}.rack{order:3;flex:1 1 100%;gap:7px}.rack button{flex:1 1 0;min-width:0;height:50px}}
+@media(max-width:620px){#game{display:flex;flex-direction:column;padding-top:12px;padding-bottom:0}#game .play{gap:16px}.cc{aspect-ratio:1/.87}.cards[style*="--mc: 3"] .cc,.cards[style*="--mc:3"] .cc{aspect-ratio:5/6}.cards[style*="--mc: 3"] .bh,.cards[style*="--mc:3"] .bh{height:18%}.cards[style*="--mc: 3"] .bh svg,.cards[style*="--mc:3"] .bh svg{width:22px;height:22px}.cards[style*="--mc: 3"] .bk .bf,.cards[style*="--mc:3"] .bk .bf{width:32%;margin-top:4%}.cards[style*="--mc: 3"] .bk .bv,.cards[style*="--mc:3"] .bk .bv{font-size:14px}.cards[style*="--mc: 3"] .bk .bn,.cards[style*="--mc:3"] .bk .bn{font-size:13px;line-height:1.06;margin-bottom:6px;flex:none}.cards[style*="--mc: 3"] .bk::after,.cards[style*="--mc:3"] .bk::after{content:"";flex:0 99 18px}.fr .flg{width:74%;margin-top:7%}
+.lower{order:2;margin-top:20px;gap:14px}#cat{scroll-margin-top:calc(10px + env(safe-area-inset-top))}.ctrl{order:3;gap:10px 12px;margin:14px calc(-1*max(3vw,12px,env(safe-area-inset-right))) 0 calc(-1*max(3vw,12px,env(safe-area-inset-left)));padding:10px max(3vw,12px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(3vw,12px,env(safe-area-inset-left));border-width:1px 0 0;border-radius:var(--r) var(--r) 0 0;min-height:0}.who{flex:1 1 180px}.who .sw{width:30px;height:30px}.who small{font-size:13px;line-height:1.3}.ctrl:has(#bReveal) .who{flex:1 1 100%}.ctrl:has(#bReveal) .btn{flex:1;min-height:50px}.rack{order:3;flex:1 1 100%;gap:7px}.rack button{flex:1 1 0;min-width:0;height:50px}}
+@media(max-width:389px){.cards[style*="--mc: 3"] .bk .bv,.cards[style*="--mc:3"] .bk .bv{font-size:13px}.cards[style*="--mc: 3"] .bk .bn,.cards[style*="--mc:3"] .bk .bn{font-size:12.5px}}
 @media(max-width:620px),(max-height:500px){.ctrl{position:sticky;bottom:0;z-index:20;box-shadow:0 -8px 24px rgba(0,0,0,.16)}
 main:has(#game:not([hidden])){padding-bottom:0}#game{padding-bottom:0}}   /* the bar itself keeps the iPhone's rounded corners and home bar free */
 main:has(#setup:not([hidden])){padding-bottom:0}
@@ -1302,7 +1303,7 @@ html.table .who{flex:1 1 210px}html.table .legend{line-height:1.45}
 .pod b{font:var(--nw) 34px var(--num)}
 </style>
 <style>
-#practice{padding:clamp(20px,3.5vw,48px) max(5vw,16px,env(safe-area-inset-right)) 48px max(5vw,16px,env(safe-area-inset-left));max-width:1120px;margin:0 auto}#prNx{scroll-margin-bottom:calc(16px + env(safe-area-inset-bottom))}#practice.run{padding-top:clamp(12px,1.6vw,20px)}
+:root{--sat:env(safe-area-inset-top,0px)}#practice{padding:clamp(20px,3.5vw,48px) max(5vw,16px,env(safe-area-inset-right)) 48px max(5vw,16px,env(safe-area-inset-left));max-width:1120px;margin:0 auto}#prNx{scroll-margin-bottom:calc(16px + env(safe-area-inset-bottom))}#practice.run{padding-top:clamp(12px,1.6vw,20px)}
 .prhead{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
 .prhead h2{font-size:clamp(30px,4.4vw,44px);margin-bottom:6px;outline:none}
 .prhead .sub{color:var(--muted);font-size:16px;margin:0;max-width:62ch;line-height:1.45}
@@ -2224,10 +2225,12 @@ async function reveal() {
 }
 
 // phones: the track is below the cards, so bring it into view when the pawns move, and the cards when a round starts
+// the height of the clock and camera on an iPhone; nothing may stop there when the page scrolls by itself
+const safeTop = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sat')) || 0;
 function phoneView(sel) {
   if (innerWidth > 620 * tableK || $('#game').hidden) return;
   const el = $(sel), b = el.getBoundingClientRect(), bar = $('#ctrl').offsetHeight;
-  const y = sel === '#track' ? scrollY + b.bottom + bar + 10 - innerHeight : scrollY + b.top - 10;
+  const y = sel === '#track' ? scrollY + b.bottom + bar + 10 - innerHeight : scrollY + b.top - 10 - safeTop();
   scrollTo({ top: Math.max(0, y), behavior: REDUCED ? 'auto' : 'smooth' });
 }
 // S.mv keeps track of the move: q = whose turn, left = points still to walk (null = not started), res = answer given but not yet carried out.
@@ -2661,7 +2664,7 @@ function fitMap() {
     room = max - (sheet.scrollHeight - box.offsetHeight) - (go && go.hidden ? late : 0);
   } else {
     const panel = box.closest('.panel') || box.parentElement, nx = $('#prNx'), b = box.getBoundingClientRect();
-    room = innerHeight - (phone && $('#prRun') ? b.top - $('#prRun').getBoundingClientRect().top + 8 : b.top + scrollY) - (panel.getBoundingClientRect().bottom - b.bottom) - (nx && nx.hidden ? late : 0) - 14 - (parseFloat(getComputedStyle(document.querySelector('main')).paddingBottom) || 0);      // the last part: the iPhone's home bar
+    room = innerHeight - (phone && $('#prRun') ? b.top - $('#prRun').getBoundingClientRect().top + 8 + safeTop() : b.top + scrollY) - (panel.getBoundingClientRect().bottom - b.bottom) - (nx && nx.hidden ? late : 0) - 14 - (parseFloat(getComputedStyle(document.querySelector('main')).paddingBottom) || 0);      // the last part: the iPhone's home bar
   }
   if (phone) box.style.setProperty('--mh', Math.max(minH, Math.min(Math.floor(room), Math.round(box.offsetWidth * 1.15))) + 'px');
   else box.style.maxHeight = Math.max(minH, Math.floor(room)) + 'px';
@@ -3229,7 +3232,7 @@ function prNext() {
     : Q.ask + (open
       ? `<div class="reveal" id="prRv"><p class="say">Say or think of the answer – then reveal.</p><button class="btn" id="prRev">${Q.rb}</button></div>`
       : `<div class="opts ${Q.lay || ''}">${Q.choices.map(o => `<button data-c="${esc(o.k)}"${o.a ? ` aria-label="${esc(o.a)}"` : ''}>${o.h}</button>`).join('')}</div>`);
-  if (innerWidth <= 620 * tableK) requestAnimationFrame(() => { const r = $('#prRun'); if (r && PS) scrollTo(0, Math.max(0, scrollY + r.getBoundingClientRect().top - 8)); });   // phones: the header scrolls away, the question gets the screen
+  if (innerWidth <= 620 * tableK) requestAnimationFrame(() => { const r = $('#prRun'); if (r && PS) scrollTo(0, Math.max(0, scrollY + r.getBoundingClientRect().top - 8 - safeTop())); });   // phones: the header scrolls away, the question gets the screen
   $('#prRun').innerHTML = `${prTop()}<div class="panel prq" id="prQ" data-kind="${k}" data-q="${id}">${body}<div class="res" id="prRes" aria-live="polite"></div><div class="prnext" id="prNx" hidden><button class="btn" id="prGo">Next</button><span class="prst" id="prInfo"></span></div></div>`;
   if (k === 'map') {
     let api = null;
