@@ -1907,18 +1907,26 @@ async function savePhotos() {
   let C; try { C = await caches.open(PHOTOS); } catch (e) { return; }
   const have = new Set((await C.keys()).map(r => r.url)), todo = poolOf(setup).map(id => phUrl(PL[id])).filter(u => u && !have.has(new URL(u).href));
   Object.assign(PH, { busy: true, n: 0, all: todo.length, bad: 0 }); photoStat();
-  let wait1 = 0;
+  // about six photos a second: Wikimedia asks for a pause (429) when a device loads them faster; then everything waits and goes on a little slower
+  let gap = 160, next = 0, hold = 0, slow = 0; const tries = new Map();
+  const turn = async () => { const now = Date.now(), at = Math.max(now, next, hold); next = at + gap; if (at > now) await new Promise(r => setTimeout(r, at - now)); };
+  const pause = ms => { if (Date.now() >= hold) { slow++; hold = Date.now() + Math.min(30000, ms * slow); gap = Math.min(600, gap + 60); } };
   const worker = async () => {
     while (PH.busy && todo.length) {
+      await turn(); if (!PH.busy || !todo.length) break;
       const u = todo.shift();
       try {
-        if (wait1) await new Promise(r => setTimeout(r, wait1));
         const r = await fetch(u, { mode: 'cors', credentials: 'omit', referrerPolicy: 'no-referrer' });
-        if (r.status === 429) { wait1 = Math.min(20000, (wait1 || 1000) * 2); if (wait1 < 20000) { todo.push(u); continue; } }       // asked to slow down
-        else wait1 = Math.floor(wait1 / 2);
-        if (!r.ok) throw new Error(r.status);
-        await C.put(u, r);
-      } catch (e) { PH.bad++; if (PH.bad > 12) PH.busy = false; }
+        if (r.status === 429) { todo.push(u); pause(4000); if (slow > 12) { PH.bad++; PH.busy = false; } continue; }
+        if (r.status >= 500) throw new Error(r.status);
+        slow = 0;
+        if (r.ok) await C.put(u, r); else PH.bad++;
+      } catch (e) {                          // no answer: try again twice, and stop when the device is offline
+        const t = (tries.get(u) || 0) + 1; tries.set(u, t);
+        if (navigator.onLine === false) { PH.bad++; PH.busy = false; }
+        else if (t < 3) { todo.push(u); pause(3000); continue; }
+        else PH.bad++;
+      }
       PH.n++; if (PH.n % 5 === 0 || !todo.length) photoStat();
     }
   };
