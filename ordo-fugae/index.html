@@ -497,6 +497,12 @@ html.table .pchip{flex:1 1 255px;max-width:330px}
 @media(max-width:600px){.stage.loc .board{padding:10px 8px 12px}.zoom{right:6px;top:6px;gap:4px}.zoom button{width:36px;height:36px}.hints .btn{min-height:40px;font-size:13.5px}.rrow{padding:5px 7px;gap:6px}.rrow .rp b{font-size:18px}.rkey{display:none}.stage.loc .bhead h3{font-size:18px}.hintline{font-size:13px;padding:6px 8px}.mc.loc .ww{margin-bottom:10px}.mc.loc .ww svg{width:16px;height:16px}.mc.loc .plc{font-size:11.5px;padding:0 6px}.mc.loc .bk .yr{margin-top:8px}.mc.loc .bk .tt{font-size:12px;padding:4px 8px 1px}.mc.loc .fx{font-size:11px}.handover{padding:8px}.hocard{padding:12px 14px;gap:7px}.hocard .sw{width:30px;height:30px;border-radius:9px}.hocard b{font-size:21px}.hocard span{font-size:14px;line-height:1.35}}
 @media(min-width:901px){html.table .deckcol .mc.loc{height:calc(var(--cw)*1.52)}}
 
+/* Only where: the year on the front of the card, the map of the time */
+.modes.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.modes.two+.lbl{margin-top:16px}
+.mc.loc .wy{margin:0 6px 12px}
+@media(max-width:600px){.modes.two{grid-template-columns:1fr}.stage.loc .fmap~.yplate{font-size:17px;left:6px;top:6px;padding:2px 9px 3px}}
+
 /* Ordo Fugae – on top of game.css (Ordo Temporum) and locorum.css (the map board of Ordo Locorum).
    VOICE: game night at the kitchen table – a travel board with pawns, dashed ferry lines and a case file of clues.
    IDEA: the world as a board game of countries; the hunters' pawns close in while the fugitive leaves only clues.
