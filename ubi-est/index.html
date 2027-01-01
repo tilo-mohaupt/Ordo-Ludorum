@@ -1331,11 +1331,12 @@ const riddleOf = id => { const c = PL[id]; return c.q && inPlay(id).some(k => RI
 const askOf = id => { const c = PL[id]; return riddleOf(id) || (DEu() ? c.ag || c.ng : c.a || c.n); };       // a riddle, or the name – described where the name would give the place away
 const catOf = id => { const on = inPlay(id), L = on.length ? on : PL[id].k; return (PL[id].q && L.find(k => RID.has(k))) || L[0]; };
 const factOf = id => pF(PL[id]) || (pI(PL[id]).match(/^.{40,}?[.!?](?=\s\p{Lu}|$)/u) || [pI(PL[id])])[0];       // the fact, or the first sentence about the place
+// Never hide the referrer: Wikimedia answers 429 to original files (not thumbnails) requested without one (phabricator T413570).
 // photos stay on Wikimedia Commons; the site's offline cache keeps every photo that was shown (sw.js, cache "ordo-photos")
 const PHOTO = 'https://', phUrl = c => c.p ? `${PHOTO}${c.p[0].startsWith('thumb/') ? 'thumb' : 'upload'}.wikimedia.org/wikipedia/commons/${c.p[0]}` : '';
 const phPage = c => `https://commons.wikimedia.org/wiki/File:${c.p[3] || c.p[0].replace(/^thumb\//, '').split('/')[2]}`;
 const wikiUrl = c => { const de = DEu() && c.wg, t = de ? c.wg : c.w, l = de ? c.wgl || 'de' : c.wl || 'en'; return t ? `https://${l}.wikipedia.org/wiki/${encodeURIComponent(t.replace(/ /g, '_'))}` : ''; };
-const phHTML = (id, k, o = {}) => { const c = PL[id]; return `<div class="ph${c.p ? '' : ' none'}"><span class="phi">${ic(k, 54, 1.4)}</span>${c.p && !o.off ? `<img src="${esc(phUrl(c))}" alt="" draggable="false" decoding="async" crossorigin="anonymous" referrerpolicy="no-referrer"${c.p[4] ? ` style="object-position:${esc(c.p[4])}"` : ''}>` : ''}</div>`; };
+const phHTML = (id, k, o = {}) => { const c = PL[id]; return `<div class="ph${c.p ? '' : ' none'}"><span class="phi">${ic(k, 54, 1.4)}</span>${c.p && !o.off ? `<img src="${esc(phUrl(c))}" alt="" draggable="false" decoding="async" crossorigin="anonymous"${c.p[4] ? ` style="object-position:${esc(c.p[4])}"` : ''}>` : ''}</div>`; };
 document.addEventListener('error', e => { const i = e.target; if (!i || i.tagName !== 'IMG' || !i.closest('.ph')) return;
   if (i.crossOrigin !== null) { const n = i.cloneNode(); n.removeAttribute('crossorigin'); i.replaceWith(n); return; }      // once more the plain way
   const b = i.closest('.ph'); i.remove(); b.classList.add('none');      // offline and not saved yet: the category's picture instead
@@ -1916,7 +1917,7 @@ async function savePhotos() {
       await turn(); if (!PH.busy || !todo.length) break;
       const u = todo.shift();
       try {
-        const r = await fetch(u, { mode: 'cors', credentials: 'omit', referrerPolicy: 'no-referrer' });
+        const r = await fetch(u, { mode: 'cors', credentials: 'omit' });
         if (r.status === 429) { todo.push(u); pause(4000); if (slow > 12) { PH.bad++; PH.busy = false; } continue; }
         if (r.status >= 500) throw new Error(r.status);
         slow = 0;
@@ -2139,7 +2140,7 @@ function renderGame() {
     requestAnimationFrame(() => requestAnimationFrame(() => { $$('#game .mc').forEach(el => el.classList.add('flip')); }));
     announce(); SND('flip');
     const own = rv.rows.filter(r => person(r.p)).map(r => r.add); if (own.length) { const b = Math.min(...own); if (b <= 300) SND('right', 0.45); else if (b >= CAP) SND('wrong', 0.45); }
-    if (!ONLINE && S.deck.length && !FAST) { const u = phUrl(PL[S.deck[S.deck.length - 1]]); if (u) { const i = new Image(); i.crossOrigin = 'anonymous'; i.referrerPolicy = 'no-referrer'; i.src = u; } }       // have the next photo ready
+    if (!ONLINE && S.deck.length && !FAST) { const u = phUrl(PL[S.deck[S.deck.length - 1]]); if (u) { const i = new Image(); i.crossOrigin = 'anonymous'; i.src = u; } }       // have the next photo ready
   }
   fitMap();
 }

@@ -1,7 +1,7 @@
 // Offline cache for the whole site: Ordo Mundi, the game picker and every game folder.
 // Each page is loaded from the network first (so uploads show up straight away) and from the cache when offline or slow.
 // A navigation gets the index.html of its own folder, so /ordo-temporum/ opens Ordo Temporum, not the page at the top.
-const CACHE = 'ordo-c3c32b6470';
+const CACHE = 'ordo-430c1f30d6';
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-180.png", "./icon-192.png", "./icon-512.png", "./ordo-temporum/", "./ordo-temporum/index.html", "./ordo-temporum/manifest.webmanifest", "./ordo-temporum/icon-180.png", "./ordo-temporum/icon-192.png", "./ordo-temporum/icon-512.png", "./ordo-locorum/", "./ordo-locorum/index.html", "./ordo-locorum/manifest.webmanifest", "./ordo-locorum/icon-180.png", "./ordo-locorum/icon-192.png", "./ordo-locorum/icon-512.png", "./ordo-fugae/", "./ordo-fugae/index.html", "./ordo-fugae/manifest.webmanifest", "./ordo-fugae/icon-180.png", "./ordo-fugae/icon-192.png", "./ordo-fugae/icon-512.png", "./quis-sum/", "./quis-sum/index.html", "./quis-sum/manifest.webmanifest", "./quis-sum/icon-180.png", "./quis-sum/icon-192.png", "./quis-sum/icon-512.png", "./ubi-est/", "./ubi-est/index.html", "./ubi-est/manifest.webmanifest", "./ubi-est/icon-180.png", "./ubi-est/icon-192.png", "./ubi-est/icon-512.png", "./ordo-mundi/", "./ordo-mundi/index.html", "./ordo-mundi/manifest.webmanifest", "./ordo-mundi/icon-180.png", "./ordo-mundi/icon-192.png", "./ordo-mundi/icon-512.png"];
 const PHOTOS = 'ordo-photos';      // Ubi Est?'s photos from Wikimedia Commons: kept through updates
 const fresh = u => new Request(u, { cache: 'no-cache' });  // revalidate with the server, never take the browser's stale copy
@@ -31,7 +31,7 @@ function page(e, idx) {
   return Promise.race([net.catch(cached), slow.then(hit => hit || net)]).then(r => r || net).catch(cached);
 }
 // a photo is loaded once and then comes from this device, also without internet
-const photo = r => caches.open(PHOTOS).then(c => c.match(r.url).then(hit => hit || fetch(new Request(r.url, { mode: 'cors', credentials: 'omit', referrerPolicy: 'no-referrer' })).then(res => { if (res.ok) c.put(r.url, res.clone()).catch(() => {}); return res; }).catch(() => fetch(r))));
+const photo = r => caches.open(PHOTOS).then(c => c.match(r.url).then(hit => hit || fetch(new Request(r.url, { mode: 'cors', credentials: 'omit' })).then(res => { if (res.ok) c.put(r.url, res.clone()).catch(() => {}); return res; }).catch(() => fetch(r))));
 self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url);
   if (r.method === 'GET' && (u.hostname === 'thumb.wikimedia.org' || u.hostname === 'upload.wikimedia.org')) {
