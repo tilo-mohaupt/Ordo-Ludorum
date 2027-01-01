@@ -91,7 +91,12 @@ body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}main{
 .harrow{position:absolute;left:50%;bottom:-34px;transform:translateX(-50%) rotate(-90deg);color:var(--muted)}
 @keyframes hover{50%{transform:translateY(-8px)}}
 @media(max-width:900px){.intro{grid-template-columns:1fr;min-height:0}.hero-tl{order:-1}}
-@media(max-width:600px){.hero-tl{transform:scale(.7);margin:-50px 0 -46px}.lead{font-size:16px;margin:10px 0 16px}.facts{margin-bottom:20px}.facts li{padding:6px 11px;font-size:14px}.btn.big{width:100%}}
+@media(max-width:600px){.hero-tl{zoom:.5;margin:-10px 0 -20px}.lead{font-size:16px;margin:10px 0 16px}.facts{margin-bottom:20px}.facts li{padding:6px 11px;font-size:14px}.btn.big{width:100%}}
+/* sideways phone: words on the left, picture on the right, so that the buttons are in view */
+@media(max-height:500px) and (min-width:601px) and (max-width:1000px){.intro{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px}html .intro h2.hero{font-size:25px;margin:0}.intro .lead,#setup .intro .lead{font-size:14px;line-height:1.36;margin:4px 0 8px;max-width:none}.intro .facts{gap:5px;margin-bottom:10px}.intro .facts li{padding:3px 9px;font-size:13px}.intro .facts b{font-size:15px}.introbtns{gap:8px}.introbtns .btn.big{min-height:44px;padding:0 16px;font-size:16px}#intro{padding-top:8px}.hero-tl{order:0;zoom:.66}}
+@media(min-width:901px) and (max-width:1280px){.introbtns{gap:10px}.introbtns .btn.big{padding:0 24px}}
+/* table mode on the iPad sideways: the three start buttons stay in one row and in view */
+@media(min-width:901px) and (max-width:1280px){html.table .introbtns{gap:9px}html.table .introbtns .btn.big{padding:0 15px;font-size:22px}html.table .intro .lead{font-size:19.5px;margin:10px 0 16px}html.table .intro .facts{margin-bottom:20px;gap:8px}html.table .intro .facts li{font-size:17px;padding:7px 12px}html.table .hero-tl{zoom:.84}html.table .hero-quis{zoom:.8}}
 
 /* setup */
 #setup{max-width:860px}
@@ -259,17 +264,19 @@ button.tc{cursor:pointer}
 .pod{flex:1;border-radius:var(--rb) var(--rb) 0 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:12px 6px;font-weight:700;text-align:center;min-width:0}
 .pod b{font:var(--nw) 34px var(--num)}
 .pod span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+/* phones with five or six players: narrow bars, so the names stay readable (long ones break) */
+@media(max-width:600px){.podium:has(.pod:nth-child(4)){gap:5px}.podium:has(.pod:nth-child(4)) .pod{padding:10px 2px}.podium:has(.pod:nth-child(5)) .pod b{font-size:26px}.podium:has(.pod:nth-child(4)) .pod span{font-size:12.5px;line-height:1.15;white-space:normal;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto;max-height:2.35em}.podium:has(.pod:nth-child(5)) .pod small{font-size:11.5px}}
 .endbtns{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
 
 /* sheets – no browser pop-ups anywhere */
 .ov{position:fixed;inset:0;background:rgba(8,18,28,.62);display:flex;align-items:center;justify-content:center;padding:14px max(14px,env(safe-area-inset-right)) 14px max(14px,env(safe-area-inset-left));padding-top:max(14px,env(safe-area-inset-top));padding-bottom:max(14px,env(safe-area-inset-bottom));z-index:50}
-.sheet{background:var(--panel);color:var(--ink);border-radius:var(--r);max-width:860px;width:100%;max-height:calc(100dvh - 28px);overflow:auto;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.sheet{background:var(--panel);color:var(--ink);border-radius:var(--r);max-width:860px;width:100%;max-height:100%;overflow:auto;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 .sheet.narrow{max-width:420px}
 .sheet h2{font-size:28px;margin-bottom:10px}
 .sheet .x{float:right;margin-left:10px}
 .sheet h3{font-size:19px;margin:18px 0 6px}
 .sheet p,.sheet li{line-height:1.5}
-.sheet ul{padding-left:20px}
+.sheet ul{padding-left:20px}.sheet ul>li:not([class]){margin-bottom:6px}
 .stylelist{display:grid;gap:10px;margin-top:12px}
 .stylelist button{display:flex;gap:14px;align-items:center;text-align:left;padding:12px 14px;border-radius:var(--rb);border:1.5px solid var(--line);background:transparent;min-height:64px}
 .stylelist button[aria-pressed=true]{border-color:var(--chipOn);box-shadow:inset 0 0 0 2px var(--chipOn)}
@@ -453,6 +460,9 @@ html.table .pchip{flex:1 1 255px;max-width:330px}
 .rrow .rp small{font:700 11.5px/1 var(--num);color:var(--muted);margin-top:3px;white-space:nowrap}
 .rkey{font-size:12.5px;color:var(--muted);margin:2px 2px 0;text-align:right}
 
+/* phones: the small card has no room for the background text, the bar at the bottom shows it */
+@media(max-width:600px){.deckcol .mc .fx{display:none}}
+
 /* start screen picture */
 .hero-loc{position:relative;padding:10px 0 40px}
 .hmap{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px;box-shadow:var(--shadow);transform:rotate(-1.5deg)}
@@ -463,8 +473,9 @@ html.table .pchip{flex:1 1 255px;max-width:330px}
 .hcard{position:absolute;right:-6px;bottom:-6px;transform:rotate(5deg)}
 .hcard .mc{--cw:164px}
 .hcard .mc .tt{font-size:18px}
-@media(max-width:900px){.hero-loc{max-width:520px;margin:0 auto;width:100%}}
-@media(max-width:600px){.hero-loc{padding-bottom:70px}.hcard .mc{--cw:120px}.hcard .mc .band{height:30px;font-size:10px}.hcard .mc .band span{display:none}.hcard .mc .tt{font-size:14px;padding:8px}.hcard .mc .ww{margin-bottom:10px}}
+@media(max-width:900px){.hero-loc{max-width:520px;margin:0 auto;width:100%;order:-1}}
+@media(max-width:600px){.hero-loc{max-width:400px;padding:0 0 36px;zoom:.58}.hcard .mc{--cw:120px}.hcard .mc .band{height:30px;font-size:10px}.hcard .mc .band span{display:none}.hcard .mc .tt{font-size:14px;padding:8px}.hcard .mc .ww{margin-bottom:10px}}
+@media(max-height:500px) and (min-width:601px) and (max-width:1000px){.hero-loc{order:0;zoom:.75}}
 
 /* end */
 .endmap{margin-bottom:16px}
@@ -662,8 +673,9 @@ html.table .pchip{flex:1 1 255px;max-width:330px}
 .hero-fug .lmap{aspect-ratio:120/72;cursor:default;border-radius:var(--rs)}
 .hero-fug .itrail{fill:none;stroke:var(--fug);stroke-linecap:round;stroke-linejoin:round}
 .hclue{position:absolute;right:-8px;bottom:0;transform:rotate(4deg);width:min(300px,70%)}
-@media(max-width:900px){.hero-fug{max-width:540px;margin:0 auto;width:100%}}
-@media(max-width:600px){.hero-fug{padding-bottom:60px}.hclue{width:76%}.clue.big .cx b{font-size:17px}}
+@media(max-width:900px){.hero-fug{max-width:540px;margin:0 auto;width:100%;order:-1}}
+@media(max-width:600px){.hero-fug{max-width:400px;padding-bottom:30px;zoom:.62}.hclue{width:76%}.clue.big .cx b{font-size:17px}}
+@media(max-height:500px) and (min-width:601px) and (max-width:1000px){.hero-fug{order:0;zoom:.75}}
 
 /* end */
 .endmap .hi-wrap{margin-top:12px}
@@ -733,7 +745,7 @@ window.I18N_DE = Object.assign(window.I18N_DE || {}, {
   // setup
   'New game': 'Neues Spiel', 'Online game': 'Online-Spiel', 'Choose a game, the players and the map.': 'Wähle Spiel, Spieler und Gebiet.',
   'Plan the shortest route between two countries. Up to 5 points a card – your best score is kept.': 'Plane die kürzeste Route zwischen zwei Ländern. Bis zu 5 Punkte pro Karte – deine Bestleistung wird gespeichert.',
-  'Game': 'Spiel', 'The chase': 'Die Jagd', 'Route race': 'Routenrennen', 'Route practice': 'Routen-Training',
+  'Game mode': 'Spielmodus', 'The chase': 'Die Jagd', 'Route race': 'Routenrennen', 'Route practice': 'Routen-Training',
   'One fugitive moves in secret, the hunters follow the clues. Catch them before the last round.': 'Das Phantom zieht heimlich, die Jäger folgen den Hinweisen. Schnappt es vor der letzten Runde.',
   'From Portugal to Mongolia: everyone plans the shortest route in secret. Fewest legs wins.': 'Von Portugal in die Mongolei: Alle planen geheim die kürzeste Route. Die wenigsten Etappen gewinnen.',
   'Just you and the map. How close to the shortest route can you get?': 'Nur du und die Weltkarte. Wie nah kommst du an die kürzeste Route?',
@@ -2169,8 +2181,7 @@ function showScreen(id) {
   window.scrollTo(0, 0);
 }
 function syncHeader(id) {
-  const inGame = id === 'game' || id === 'end';
-  $('#hMenu').hidden = !inGame;
+  $('#hMenu').hidden = id !== 'game';      // at the end the page has its own buttons
   $('#hHist').hidden = id === 'game';
   $('#hRoom').hidden = !ONLINE; if (ONLINE) $('#hRoom').textContent = T('Room {c}', { c: ONLINE.code });
 }
@@ -2287,7 +2298,7 @@ function renderSetup() {
   $('#setup').innerHTML = `<div class="shead">${ONLINE ? `<div class="olbar"><span>Room code</span><span class="code">${esc(ONLINE.code)}</span><span class="grow">Others join with this code under “Play online”. ${rem.length ? `${rem.length} player${rem.length > 1 ? 's' : ''} joined.` : 'Nobody has joined yet.'}</span><button class="btn ghost" id="olCancel">End online game</button></div>` : ''}
       <h2>${solo ? 'Practice' : ONLINE ? 'Online game' : 'New game'}</h2><p class="sub">${solo ? 'Plan the shortest route between two countries. Up to 5 points a card – your best score is kept.' : 'Choose a game, the players and the map.'}</p></div>
     <div class="panel">
-      <section><p class="lbl">Game</p><div class="modes">${modes.map(([k, n, d]) => `<button class="mode" data-mode="${k}" aria-pressed="${setup.mode === k}"><span class="mi">${ic(k === 'chase' ? 'chase' : k === 'route' ? 'route' : 'solo', 26, 1.8)}</span><b>${n}</b><span>${d}</span></button>`).join('')}</div></section>
+      <section><p class="lbl">Game mode</p><div class="modes">${modes.map(([k, n, d]) => `<button class="mode" data-mode="${k}" aria-pressed="${setup.mode === k}"><span class="mi">${ic(k === 'chase' ? 'chase' : k === 'route' ? 'route' : 'solo', 26, 1.8)}</span><b>${n}</b><span>${d}</span></button>`).join('')}</div></section>
       <section><p class="lbl">${solo ? 'Player' : ONLINE ? 'Players on this device' : 'Players'}</p>
         ${solo ? '' : `<div class="chips sm" id="nChips">${nChips.map(k => `<button class="chip" data-n="${k}" aria-pressed="${k === setup.n}">${k}</button>`).join('')}</div>`}
         ${rows}${solo ? '' : '<p class="hint" id="dupHint" translate="no" hidden></p>'}

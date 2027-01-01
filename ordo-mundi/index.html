@@ -30,12 +30,19 @@
 window.I18N_DE = Object.assign(window.I18N_DE || {}, {
   // header
   'Games': 'Spiele', 'Style': 'Stil', 'Change style': 'Stil ändern', 'Rules': 'Regeln', 'History': 'Verlauf', 'All countries': 'Alle Länder', 'New game': 'Neues Spiel',
+  'Menu': 'Menü', 'Back to the game': 'Zurück zum Spiel', 'Start screen (keeps the saved game)': 'Startbildschirm (Spiel bleibt gespeichert)', 'End this game': 'Dieses Spiel beenden',
+  'Tap again to confirm': 'Zum Bestätigen nochmal tippen', 'End the online game': 'Online-Spiel beenden', 'Leave the game': 'Spiel verlassen', 'New game in this room': 'Neues Spiel in diesem Raum',
+  'The game is saved on this device after every move.': 'Das Spiel wird nach jedem Zug auf diesem Gerät gespeichert.', "You're hosting room {c}.": 'Du hostest Raum {c}.', "You're in room {c}.": 'Du bist in Raum {c}.',
+  'Play again': 'Nochmal spielen', 'Change settings': 'Einstellungen ändern', 'The host can start a new game.': 'Der Host kann ein neues Spiel starten.', 'Continue saved game': 'Gespeichertes Spiel fortsetzen',
+  'points': 'Punkte', 'space': 'Feld', 'Round {r:d}': 'Runde {r}', 'race to the finish': 'Rennen ins Ziel', 'no hurdles': 'ohne Hürden',
+  'Start practice': 'Training starten', '{n:d} to learn': 'noch {n} zu lernen', 'All learned': 'Alles gelernt', 'Your choice is shared with the other games on this device.': 'Deine Wahl gilt auf diesem Gerät auch für die anderen Spiele.',
+  'CPU · Easy': 'CPU · Leicht', 'CPU · Medium': 'CPU · Mittel', 'CPU · Hard': 'CPU · Schwer', 'CPU · Expert': 'CPU · Experte',
   'Leave game': 'Spiel verlassen', 'Close': 'Schließen', 'Cancel': 'Abbrechen', 'Back': 'Zurück', 'Next': 'Weiter', 'Continue': 'Weiter', 'Leave': 'Verlassen', 'Stay': 'Bleiben',
   'Round {r:d} of {n:d}': 'Runde {r} von {n}', 'Round {r:d} of {n:d} · no hurdles': 'Runde {r} von {n} · ohne Hürden', 'Round {r:d} · no hurdles': 'Runde {r} · ohne Hürden',
   'Round {r:d} · race to the finish': 'Runde {r} · Rennen ins Ziel', 'Game over': 'Spiel vorbei',
 
   // start screen
-  'Rank the world, one round at a time': 'Ordne die Welt, Runde für Runde',
+  'Rank the world,': 'Ordne die Welt,', 'one round at a time': 'Runde für Runde',
   'A country row, a category, a guess: which of these has the most tourists, the highest mountain, the warmest weather? The closer you tip, the further you move – and hurdles on the track test your knowledge of maps, flags, capitals and more. All figures from 2024–2025.':
     'Eine Reihe Länder, eine Kategorie, ein Tipp: Welches hat die meisten Touristen, den höchsten Berg, das wärmste Wetter? Je näher dein Tipp, desto weiter ziehst du – und Hürden auf der Strecke prüfen dein Wissen über Karten, Flaggen, Hauptstädte und mehr. Alle Zahlen von 2024–2025.',
   'countries': 'Länder', 'categories': 'Kategorien', 'hurdle types': 'Hürdentypen', 'players': 'Spieler',
@@ -290,7 +297,7 @@ window.I18N_DE = Object.assign(window.I18N_DE || {}, {
   'That doesn’t look like a Firebase config – it needs at least apiKey and projectId.': 'Das sieht nicht nach einer Firebase-Konfiguration aus – es braucht mindestens apiKey und projectId.',
   'One device hosts and runs the game; the others join with a room code. Several players can share one device.':
     'Ein Gerät hostet und führt das Spiel, die anderen treten mit einem Raumcode bei. Mehrere Spieler können sich ein Gerät teilen.',
-  'Host a game': 'Spiel hosten', 'You choose the settings, share the code and start when everyone is in.': 'Du wählst die Einstellungen, teilst den Code und startest, wenn alle da sind.',
+  'Host a game': 'Spiel hosten', 'You choose the settings and CPU players, share the code and start when everyone is in.': 'Du wählst die Einstellungen und CPU-Spieler, teilst den Code und startest, wenn alle da sind.',
   'Join a game': 'Spiel beitreten', 'Join': 'Beitreten', 'Name of player {n:d} on this device': 'Name von Spieler {n} auf diesem Gerät',
   'Online game ended': 'Online-Spiel beendet', 'The host ended the online game.': 'Der Host hat das Online-Spiel beendet.',
   'Connecting…': 'Verbinde …', 'Enter the 4-character room code.': 'Gib den 4-stelligen Raumcode ein.', 'No open game with the code {c}.': 'Kein offenes Spiel mit dem Code {c}.',
@@ -996,7 +1003,7 @@ button:focus-visible,input:focus-visible,.cc:focus-visible{outline:3px solid var
 .btn:disabled{opacity:.45;cursor:default}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .cfgdiag{margin-top:6px}.cfgurl{word-break:break-all}
-@media (max-height:500px) and (max-width:1000px){html header{padding-top:max(4px,env(safe-area-inset-top));padding-bottom:4px}html header h1{font-size:19px}html header .hb{min-height:36px}html .ctrl{padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}.ctrl .who small{display:none}}
+@media (max-height:500px) and (max-width:1000px){html header{padding-top:max(4px,env(safe-area-inset-top));padding-bottom:4px}html header h1{font-size:19px}html header .hb{min-height:36px;min-width:40px;padding:0 8px;justify-content:center}html header .hb .lbx{display:none}html header .hb .ico{display:inline-flex}html .ctrl{padding:6px max(3vw,12px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(3vw,12px,env(safe-area-inset-left));margin:14px calc(-1*max(3vw,12px,env(safe-area-inset-right))) 0 calc(-1*max(3vw,12px,env(safe-area-inset-left)));border-width:1px 0 0;border-radius:0;background:var(--bg);min-height:0}.ctrl .who small{display:none}}
 </style>
 <style>body>header{padding-top:max(10px,env(safe-area-inset-top));padding-left:max(4vw,14px,env(safe-area-inset-left));padding-right:max(4vw,14px,env(safe-area-inset-right))}body>main{padding-bottom:env(safe-area-inset-bottom)}body .ov{padding-top:max(14px,env(safe-area-inset-top));padding-bottom:max(14px,env(safe-area-inset-bottom))}body .sheet{max-height:calc(100dvh - 28px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}@media (display-mode: standalone){body>header{padding-top:max(30px, calc(env(safe-area-inset-top) + 26px))}body .ov{padding-top:max(30px, calc(env(safe-area-inset-top) + 26px))}body .sheet{max-height:calc(100dvh - max(30px, calc(env(safe-area-inset-top) + 26px)) - max(14px, env(safe-area-inset-bottom)))}}html.standalone body>header{padding-top:max(30px, calc(env(safe-area-inset-top) + 26px))}html.standalone body .ov{padding-top:max(30px, calc(env(safe-area-inset-top) + 26px))}html.standalone body .sheet{max-height:calc(100dvh - max(30px, calc(env(safe-area-inset-top) + 26px)) - max(14px, env(safe-area-inset-bottom)))}</style>
 <script>if (navigator.standalone) document.documentElement.classList.add("standalone");</script>
@@ -1009,10 +1016,7 @@ header .hb{min-height:40px;padding:0 14px;border-radius:10px;border:1.5px solid 
 header .round{font-weight:600;font-size:14px;opacity:.85}
 header .ico{display:none}header h1{white-space:nowrap}
 /* during a game the round needs room too: fewer words in the buttons, so the header stays one row */
-@media (min-width:601px) and (max-width:1240px){header:has(#bNew:not([hidden])){gap:8px}}
-@media (max-width:1240px){header:has(#bNew:not([hidden])) :is(#bDeck,#bHist) .lbx{display:none}header:has(#bNew:not([hidden])) :is(#bDeck,#bHist) .ico{display:inline-flex}}
-@media (max-width:1060px){header:has(#bNew:not([hidden])) :is(#bRules,#bStyle) .lbx{display:none}header:has(#bNew:not([hidden])) #bRules .ico{display:inline-flex}}
-@media (max-width:900px){header:has(#bNew:not([hidden])) :is(#bGames,#bNew) .lbx{display:none}header:has(#bNew:not([hidden])) #bNew .ico{display:inline-flex}header:has(#bNew:not([hidden])) #bDeck{display:none}}
+@media (max-width:1000px){header .round .rx{display:none}}
 @media (max-width:900px){header{gap:8px}header .hb{padding:0 11px}header #bDeck .lbx{display:none}header #bDeck .ico{display:inline-flex}}
 @media (max-width:800px){header h1{font-size:23px;gap:8px}header .hb{padding:0 10px}}
 /* phones: one row of icon buttons, the round in its own small line */
@@ -1023,11 +1027,11 @@ header .ico{display:none}header h1{white-space:nowrap}
   <h1 translate="no"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.5 3.7 5.5 3.7 9s-1.3 6.5-3.7 9c-2.4-2.5-3.7-5.5-3.7-9S9.6 5.5 12 3z"/></svg>Ordo Mundi</h1>
   <span class="round" id="roundLbl"></span>
   <a class="hb" id="bGames" href="../" hidden aria-label="Games"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg><span class="lbx">Games</span></a>
-  <button class="hb" id="bStyle" aria-label="Change style"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg><span class="lbx">Style</span></button>
+  <button class="hb" id="bStyle" aria-label="Style"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg><span class="lbx">Style</span></button>
   <button class="hb" id="bRules" aria-label="Rules"><span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.3a2.8 2.8 0 1 1 4 2.6c-.9.5-1.3 1-1.3 1.9"/><path d="M12 17h.01"/></svg></span><span class="lbx">Rules</span></button>
   <button class="hb" id="bHist" aria-label="History"><span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><span class="lbx">History</span></button>
   <button class="hb" id="bDeck" aria-label="All countries"><span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg></span><span class="lbx">All countries</span></button>
-  <button class="hb" id="bNew" hidden aria-label="New game"><span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span class="lbx">New game</span></button>
+  <button class="hb" id="bMenu" hidden aria-label="Menu"><span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span><span class="lbx">Menu</span></button>
   <span id="langSlot"></span>
 </header>
 
@@ -1038,8 +1042,7 @@ header .ico{display:none}header h1{white-space:nowrap}
 .facts li{background:var(--panel);border:1px solid var(--line);border-radius:var(--rb);padding:8px 14px;font-size:15px;color:var(--muted)}
 .facts b{color:var(--ink);font-size:18px;margin-right:5px}
 .btn.big{min-height:58px;padding:0 34px;font-size:18px}
-.intro .resume{margin-top:14px}
-#wiz{max-width:780px;margin:0 auto}
+#wiz{max-width:calc(860px - 2*max(5vw,16px));margin:0 auto}
 .steps{display:flex;gap:8px;margin-bottom:22px}
 .steps button{flex:1;min-height:50px;border-radius:var(--rb);border:1.5px solid var(--line);background:transparent;color:var(--muted);font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:9px;padding:0 10px}
 .steps .n{width:26px;height:26px;border-radius:50%;border:1.5px solid currentColor;display:inline-flex;align-items:center;justify-content:center;font-size:13px;flex:none}
@@ -1050,8 +1053,9 @@ header .ico{display:none}header h1{white-space:nowrap}
 .wstep .sub{color:var(--muted);font-size:16px;margin:0 0 18px;max-width:60ch}
 .wstep .panel section+section{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}
 .wnav{position:sticky;bottom:0;display:flex;align-items:center;gap:12px;padding:14px 0 calc(14px + env(safe-area-inset-bottom));margin-top:18px;background:var(--bg);border-top:1px solid var(--line);z-index:5}
-.wnav .wwarn{flex:1;font-size:14px;color:var(--cap);font-weight:700;line-height:1.3}
+.wnav .wwarn{flex:1;font-size:14px;color:var(--cap);font-weight:700;line-height:1.3}.wnav .wwarn.ok{color:inherit}
 .wnav .btn{min-height:50px;font-size:16px;padding:0 26px}
+@media(max-width:600px){.wnav{flex-wrap:wrap;gap:8px 10px;padding:10px 0 calc(10px + env(safe-area-inset-bottom))}.wnav .wwarn{flex:1 1 100%}.wnav .wwarn:empty{display:none}.wnav .btn{flex:1 1 auto;padding:0 18px}.wnav .btn.ghost~.btn{flex-grow:3}}
 .steps button.na{border-style:dashed;opacity:.7}
 .na-box{padding:8px 0 4px}.na-box p{margin:0 0 14px;font-size:16px}
 #qMix{margin:10px 0 4px}
@@ -1066,12 +1070,12 @@ header .ico{display:none}header h1{white-space:nowrap}
 .hint.note{margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--now);color:var(--ink)}
 .sum{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:15px}
 .sum dt{color:var(--muted);font-weight:600}.sum dd{margin:0;font-weight:600}
-#setup h2{font-size:clamp(34px,5vw,52px);color:var(--title)}
+#setup h2{font-size:clamp(34px,5vw,52px);color:var(--title)}#setup .wstep h2{font-size:clamp(30px,4.4vw,44px)}
 #setup .lead{font-size:17px;color:var(--muted);max-width:56ch;margin:14px 0 22px}
 .panel{background:var(--panel);border-radius:var(--r);padding:22px;border:1px solid var(--line)}
 .lbl{font-weight:700;font-size:14px;margin:0 0 8px;color:var(--muted)}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.chip{min-width:48px;min-height:44px;border-radius:var(--rb);border:1.5px solid var(--line);background:transparent;color:inherit;font-weight:700;font-size:17px}
+.chip{min-width:48px;min-height:44px;border-radius:var(--rb);border:1.5px solid var(--line);background:transparent;color:inherit;font-weight:700;font-size:15px;padding:0 12px}
 .chip[aria-pressed=true]{background:var(--chipOn);border-color:var(--chipOn);color:var(--chipOnInk)}
 .pl{display:flex;align-items:center;gap:10px;margin-bottom:8px}
 .sw{width:30px;height:30px;border-radius:8px;flex:none;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.18)}
@@ -1100,7 +1104,7 @@ textarea#fbcfg{width:100%;min-height:130px;border-radius:10px;border:1.5px solid
 .tg input{width:20px;height:20px;accent-color:var(--ctl)}
 .fan{position:relative;height:340px}
 .fan .cc{position:absolute;left:50%;top:50%;width:150px;margin:-105px 0 0 -75px;transform-origin:50% 120%}
-.chips.sm{margin-bottom:6px}.chips.sm .chip{font-size:14px;padding:0 12px;min-width:0}.chip small{font-weight:500;opacity:.7;margin-left:4px}
+.chips.sm{margin-bottom:6px}.chips.sm .chip{font-size:15px;padding:0 12px}.chip small{font-weight:500;opacity:.7;margin-left:4px}
 .chip[aria-pressed=mixed]{border-color:var(--chipOn);box-shadow:inset 0 0 0 1.5px var(--chipOn)}
 .arows{display:grid;gap:8px;margin:2px 0 10px}
 .arow{display:flex;gap:8px;align-items:flex-start}
@@ -1111,15 +1115,20 @@ textarea#fbcfg{width:100%;min-height:130px;border-radius:10px;border:1.5px solid
 @media(max-width:600px){.arow{flex-direction:column;gap:6px}.arow .arc{width:auto}.arow+.arow{border-top:1px solid var(--line);padding-top:8px}}
 .hint{font-size:14px;color:var(--muted);margin:0 0 6px;line-height:1.4}.hint .warn{color:var(--cap);font-weight:700}
 .linkb{background:none;border:0;color:inherit;text-decoration:underline;font:inherit;font-weight:600;padding:0;min-height:0;cursor:pointer}
-.resume{margin-top:12px;font-size:15px}
+.resume{margin-top:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:15px;color:var(--muted)}
 @media(max-width:900px){.intro{grid-template-columns:1fr;min-height:0}.fan{height:260px;order:-1}}
 @media(max-width:600px){.fan{height:190px;transform:scale(.72);margin:-20px 0 -26px}#setup .lead{font-size:16px;margin:10px 0 16px}.facts{margin-bottom:20px}.facts li{padding:6px 11px;font-size:14px}.btn.big{width:100%}}
+/* sideways phone: words on the left, picture on the right, so that the buttons are in view */
+@media(max-height:500px) and (min-width:601px) and (max-width:1000px){.intro{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px}#setup .intro h2{font-size:25px;margin:0}.intro .lead,#setup .intro .lead{font-size:14px;line-height:1.36;margin:4px 0 8px;max-width:none}.intro .facts{gap:5px;margin-bottom:10px}.intro .facts li{padding:3px 9px;font-size:13px}.intro .facts b{font-size:15px}.introbtns{gap:8px}.introbtns .btn.big{min-height:44px;padding:0 16px;font-size:16px}#setup:has(#intro:not([hidden])){padding-top:8px}.fan{order:0;height:250px;transform:scale(.8)}}
+@media(min-width:901px) and (max-width:1280px){.introbtns{gap:10px}.introbtns .btn.big{padding:0 24px}}
+/* table mode on the iPad sideways: the three start buttons stay in one row and in view */
+@media(min-width:901px) and (max-width:1280px){html.table .introbtns{gap:9px}html.table .introbtns .btn.big{padding:0 15px;font-size:22px}html.table #setup .intro .lead{font-size:19.5px;margin:10px 0 16px}html.table .intro .facts{margin-bottom:20px;gap:8px}html.table .intro .facts li{font-size:17px;padding:7px 12px}}
 </style>
 <main>
 <section id="setup">
   <div class="intro" id="intro">
     <div>
-      <h2>Rank the world, one round at a time</h2>
+      <h2>Rank the world,<br>one round at a time</h2>
       <p class="lead">A country row, a category, a guess: which of these has the most tourists, the highest mountain, the warmest weather? The closer you tip, the further you move – and hurdles on the track test your knowledge of maps, flags, capitals and more. All figures from 2024–2025.</p>
       <ul class="facts" id="facts"><li><b>197</b>countries</li><li><b>35</b>categories</li><li><b>10</b>hurdle types</li><li><b>2–6</b>players</li></ul>
       <div class="introbtns"><button class="btn big" id="newBtn">Start new game</button><button class="btn ghost big" id="olBtn">Play online</button><button class="btn ghost big" id="prBtn">Practice</button></div>
@@ -1188,8 +1197,8 @@ textarea#fbcfg{width:100%;min-height:130px;border-radius:10px;border:1.5px solid
       </div>
     </div>
     <div class="wnav">
-      <button class="btn ghost" id="wBack">Back</button>
       <span class="wwarn" id="wWarn" aria-live="polite"></span>
+      <button class="btn ghost" id="wBack">Back</button>
       <button class="btn" id="wNext">Next</button>
       <button class="btn" id="startBtn" hidden disabled>Start game</button>
     </div>
@@ -1244,9 +1253,9 @@ textarea#fbcfg{width:100%;min-height:130px;border-radius:10px;border:1.5px solid
 @media(max-width:620px){.cards{grid-template-columns:repeat(var(--mc,3),minmax(0,1fr));gap:18px 14px}.fr b{font-size:14px}.bk .bv{font-size:15px}.bk .bm{display:none}.bk .bf{width:36%;margin-top:7%}.bk .bn{margin-bottom:22px}.tok{width:34px;height:34px;font-size:19px}}
 /* phones: the bar with the rank buttons stays at the bottom of the screen, the cards are shorter so that all of them fit above it */
 @media(max-width:620px){#game{display:flex;flex-direction:column;padding-top:12px;padding-bottom:0}#game .play{gap:16px}.cc{aspect-ratio:1/.87}.cards[style*="--mc: 3"] .cc,.cards[style*="--mc:3"] .cc{aspect-ratio:5/6}.cards[style*="--mc: 3"] .bh,.cards[style*="--mc:3"] .bh{height:18%}.cards[style*="--mc: 3"] .bh svg,.cards[style*="--mc:3"] .bh svg{width:22px;height:22px}.cards[style*="--mc: 3"] .bk .bf,.cards[style*="--mc:3"] .bk .bf{width:32%;margin-top:4%}.cards[style*="--mc: 3"] .bk .bv,.cards[style*="--mc:3"] .bk .bv{font-size:14px}.cards[style*="--mc: 3"] .bk .bn,.cards[style*="--mc:3"] .bk .bn{font-size:13px;line-height:1.06;margin-bottom:6px;flex:none}.cards[style*="--mc: 3"] .bk::after,.cards[style*="--mc:3"] .bk::after{content:"";flex:0 99 18px}.fr .flg{width:74%;margin-top:7%}
-.lower{order:2;margin-top:20px;gap:14px}#cat{scroll-margin-top:calc(10px + env(safe-area-inset-top))}.ctrl{order:3;gap:10px 12px;margin:14px calc(-1*max(3vw,12px,env(safe-area-inset-right))) 0 calc(-1*max(3vw,12px,env(safe-area-inset-left)));padding:10px max(3vw,12px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(3vw,12px,env(safe-area-inset-left));border-width:1px 0 0;border-radius:var(--r) var(--r) 0 0;min-height:0}.who{flex:1 1 180px}.who .sw{width:30px;height:30px}.who small{font-size:13px;line-height:1.3}.ctrl:has(#bReveal) .who{flex:1 1 100%}.ctrl:has(#bReveal) .btn{flex:1;min-height:50px}.rack{order:3;flex:1 1 100%;gap:7px}.rack button{flex:1 1 0;min-width:0;height:50px}}
+.lower{order:2;margin-top:20px;gap:14px}#cat{scroll-margin-top:calc(10px + env(safe-area-inset-top))}.ctrl{order:3;gap:10px 12px;margin:14px calc(-1*max(3vw,12px,env(safe-area-inset-right))) 0 calc(-1*max(3vw,12px,env(safe-area-inset-left)));padding:10px max(3vw,12px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(3vw,12px,env(safe-area-inset-left));border-width:1px 0 0;border-radius:0;background:var(--bg);min-height:0}.who{flex:1 1 180px}.who .sw{width:30px;height:30px}.who small{font-size:13px;line-height:1.3}.ctrl:has(#bReveal,#bMove,#bNext) .who{flex:1 1 100%}.ctrl:has(#bReveal,#bMove,#bNext) .btn{flex:1;min-height:50px}.rack{order:3;flex:1 1 100%;gap:7px}.rack button{flex:1 1 0;min-width:0;height:50px}}
 @media(max-width:389px){.cards[style*="--mc: 3"] .bk .bv,.cards[style*="--mc:3"] .bk .bv{font-size:13px}.cards[style*="--mc: 3"] .bk .bn,.cards[style*="--mc:3"] .bk .bn{font-size:12.5px}}
-@media(max-width:620px),(max-height:500px){.ctrl{position:sticky;bottom:0;z-index:20;box-shadow:0 -8px 24px rgba(0,0,0,.16)}
+@media(max-width:620px),(max-height:500px){.ctrl{position:sticky;bottom:0;z-index:20}
 main:has(#game:not([hidden])){padding-bottom:0}#game{padding-bottom:0}}   /* the bar itself keeps the iPhone's rounded corners and home bar free */
 main:has(#setup:not([hidden])){padding-bottom:0}
 </style>
@@ -1296,17 +1305,19 @@ html.table .who{flex:1 1 210px}html.table .legend{line-height:1.45}
 </style>
 
 <style>
-#end{max-width:900px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px,env(safe-area-inset-right)) clamp(28px,5vw,64px) max(5vw,16px,env(safe-area-inset-left))}
-#end h2{font-size:clamp(34px,5vw,52px);margin-bottom:8px}
-.podium{display:flex;gap:14px;align-items:flex-end;margin:28px 0;min-height:220px}
-.pod{flex:1;border-radius:14px 14px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:12px 6px;color:#fff;font-weight:700;text-align:center}
+#end{max-width:960px;margin:0 auto;padding:clamp(24px,4vw,56px) max(5vw,16px,env(safe-area-inset-right)) 48px max(5vw,16px,env(safe-area-inset-left))}
+#end h2{font-size:clamp(34px,5vw,52px);color:var(--title);margin-bottom:8px}#end .lead{font-size:17px;color:var(--muted);max-width:56ch;margin:14px 0 22px}.endbtns{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}@media(max-width:600px){#end .lead{font-size:16px;margin:10px 0 16px}}
+.podium{display:flex;gap:14px;align-items:flex-end;margin:28px 0;height:220px}
+.pod span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}.pod{flex:1;min-width:0;border-radius:var(--rb) var(--rb) 0 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:12px 6px;color:#fff;font-weight:700;text-align:center}
 .pod b{font:var(--nw) 34px var(--num)}
+/* phones with five or six players: narrow bars, so the names stay readable (long ones break) */
+@media(max-width:600px){.podium:has(.pod:nth-child(4)){gap:5px}.podium:has(.pod:nth-child(4)) .pod{padding:10px 2px}.podium:has(.pod:nth-child(5)) .pod b{font-size:26px}.podium:has(.pod:nth-child(4)) .pod span{font-size:12.5px;line-height:1.15;white-space:normal;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto;max-height:2.35em}.podium:has(.pod:nth-child(5)) .pod small{font-size:11.5px}}
 </style>
 <style>
-:root{--sat:env(safe-area-inset-top,0px)}#practice{padding:clamp(20px,3.5vw,48px) max(5vw,16px,env(safe-area-inset-right)) 48px max(5vw,16px,env(safe-area-inset-left));max-width:1120px;margin:0 auto}#prNx{scroll-margin-bottom:calc(16px + env(safe-area-inset-bottom))}#practice.run{padding-top:clamp(12px,1.6vw,20px)}
+:root{--sat:env(safe-area-inset-top,0px)}#practice{padding:clamp(24px,4vw,56px) max(5vw,16px,env(safe-area-inset-right)) 48px max(5vw,16px,env(safe-area-inset-left));max-width:1120px;margin:0 auto}#prNx{scroll-margin-bottom:calc(16px + env(safe-area-inset-bottom))}#practice:not(.run){padding-bottom:0}main:has(#practice:not([hidden]):not(.run)){padding-bottom:0}#practice.run{padding-top:clamp(12px,1.6vw,20px)}
 .prhead{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
-.prhead h2{font-size:clamp(30px,4.4vw,44px);margin-bottom:6px;outline:none}
-.prhead .sub{color:var(--muted);font-size:16px;margin:0;max-width:62ch;line-height:1.45}
+.prhead h2{color:var(--title);font-size:clamp(30px,4.4vw,44px);margin-bottom:6px;outline:none}
+.prhead .sub{color:var(--muted);font-size:16px;margin:0;max-width:60ch}
 #practice .panel section+section{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}
 .prtypes{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:10px}
 .prt{display:flex;gap:12px;align-items:center;text-align:left;padding:11px 12px;border-radius:var(--rb);border:1.5px solid var(--line);background:transparent;color:inherit;min-height:66px}
@@ -1330,8 +1341,8 @@ html.table .who{flex:1 1 210px}html.table .legend{line-height:1.45}
 .prdone h3{font:var(--dw) clamp(28px,3.8vw,40px) var(--display);margin:0 0 8px}
 .prdone .sub{color:var(--muted);font-size:16px;margin:0 0 6px}
 .prdone .prgo{justify-content:center}
-.hi-root h2{margin-bottom:4px}
-.hi-stat{font-size:14px;color:var(--muted);margin:0 0 12px}.hi-stat.warn{color:var(--capFg,var(--cap));font-weight:600}
+.sheet .hi-root h2{margin-bottom:4px}
+.hi-stat{font-size:14px;color:var(--muted);margin:0 0 12px}.hi-stat.warn{color:var(--badT);font-weight:600}
 .hi-tabs{margin-bottom:12px}
 .hi-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .hi-table{width:100%;border-collapse:collapse;font-size:15px}
@@ -1344,7 +1355,7 @@ html.table .who{flex:1 1 210px}html.table .legend{line-height:1.45}
 .hi-table .linkb{font-weight:700;text-decoration:none}.hi-table .linkb:hover{text-decoration:underline}
 .hi-cpu{color:var(--muted);font-weight:600}
 .hi-back{margin:2px 0 12px}
-.hi-name{font:var(--dw) clamp(26px,3.4vw,34px) var(--display);margin:0 0 4px}
+.hi-name,.sheet .hi-name{font:var(--dw) clamp(26px,3.4vw,34px) var(--display);margin:0 0 4px}
 .hi-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px;margin:12px 0 6px}
 .hi-tile{background:var(--field);border:1px solid var(--line);border-radius:var(--rb);padding:12px 14px}
 .hi-tile b{display:block;font:var(--nw) 26px var(--num);line-height:1.15}
@@ -1385,7 +1396,7 @@ html.table .who{flex:1 1 210px}html.table .legend{line-height:1.45}
 .ov[hidden]{display:none}
 .sheet{background:var(--panel);color:var(--ink);border-radius:var(--r);max-width:980px;width:100%;max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);overflow:auto;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 .sheet h2{font-size:28px;margin-bottom:10px}
-.sheet .x{float:right}
+.sheet .x{float:right;margin-left:10px}.sheet h3{font-size:19px;margin:18px 0 6px}.sheet .prefs h3{margin:0}.sheet .hint{line-height:1.5}.sheet .olgrid h3{margin:0;font-size:22px}.btn.confirm{background:#b3261e;color:#fff}
 .hz{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
 .hzwho{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:20px}.hzwho .sw{width:26px;height:26px;border-radius:7px}
 .hz .badge{display:inline-flex;align-items:center;gap:8px;color:#fff;border-radius:10px;padding:6px 12px;font-weight:800;font-size:14px}
@@ -1489,19 +1500,20 @@ html.table .who{flex:1 1 210px}html.table .legend{line-height:1.45}
 .pi small{display:block;color:var(--muted);font-size:12.5px;line-height:1.25}
 .pfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;flex-wrap:wrap}
 .pfoot b{font-size:17px}
-.styles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:8px}
-.stl{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:16px;border-radius:14px;border:2px solid var(--line);background:var(--field);color:inherit;text-align:left;min-height:44px}
-.stl[aria-pressed=true]{border-color:var(--ctl);box-shadow:0 0 0 2px var(--ctl)}
-.stl b{font-size:18px}.stl small{color:var(--muted);font-size:14px;line-height:1.35}
-.stl .dots{display:flex;gap:6px}.stl .dots i{width:26px;height:26px;border-radius:7px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
-.stl .dots.pl i{width:16px;height:16px;border-radius:50%}
-.rules-t{font-size:16px;max-width:70ch}.rules-t h3{font-size:20px;margin:18px 0 6px}.rules-t li{margin-bottom:6px}
+.stylelist{display:grid;gap:10px;margin-top:12px}
+.stylelist button{display:flex;gap:14px;align-items:center;text-align:left;padding:12px 14px;border-radius:var(--rb);border:1.5px solid var(--line);background:transparent;color:inherit;min-height:64px}
+.stylelist button[aria-pressed=true]{border-color:var(--chipOn);box-shadow:inset 0 0 0 2px var(--chipOn)}
+.stylelist .dots{display:flex;gap:4px;flex:none}.stylelist .dots i{flex:none;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.2)}
+.stylelist small{display:block;color:var(--muted)}
+.rules-t{font-size:16px}.rules-t li{margin-bottom:6px}
 .dtable{width:100%;border-collapse:collapse;font-size:14px}
 .dtable th{position:sticky;top:0;background:var(--panel);text-align:right;padding:8px 6px;border-bottom:2px solid var(--line);cursor:pointer;white-space:nowrap;font-size:12px;vertical-align:bottom}
 .dtable th:first-child,.dtable td:first-child{text-align:left}
 .dtable td{padding:6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .dtable td:first-child,.dtable th:first-child{position:sticky;left:0;background:var(--panel);z-index:1;box-shadow:1px 0 0 var(--line)}.dtable th:first-child{z-index:3}
 .dtable td .flg{display:inline-block;width:24px;vertical-align:-4px;margin-right:8px}
+/* phones: the first column is narrow, so that the figures are in view and it is clear that the table goes on to the right */
+@media(max-width:620px){.dtable td:first-child{white-space:normal;min-width:148px;max-width:148px;line-height:1.25}.dtable td:first-child>span{display:none}}
 .dwrap{overflow:auto;max-height:62vh;border:1px solid var(--line);border-radius:12px}
 .search{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--field);color:inherit;font-size:16px;padding:0 12px;width:min(340px,100%);margin-bottom:10px}
 @media(max-width:600px){.opts{grid-template-columns:1fr}.hz .find{font-size:20px}}
@@ -1619,7 +1631,7 @@ function setPal(k, rerender) {
   else renderSetup();
 }
 { let k = null; try { k = localStorage.getItem('glob-pal'); } catch (e) {} setPal(k || (matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'med'), false); }
-const DEF_NAMES = ['Ana', 'Ben', 'Chloé', 'Dev', 'Ella', 'Finn'];
+const DEF_NAMES = ['Ana', 'Ben', 'Chloé', 'Dev', 'Ella', 'Finn'], defName = i => ((setup.cpu || [])[i] ? 'CPU ' : '') + DEF_NAMES[i];
 
 let D = null, MAP = null, BY = {}, CAT = {}, S = null;
 const setup = Object.assign({ n: 3, names: ['', '', '', '', '', ''], hurdles: true, expert: false, cpu: [], capMode: 'choice', amodes: {}, frounds: 0, tChoice: 0, tOpen: 0, htset: 'all', htlist: [], rounds: 10, mode: 'race', cset: 'classic', clist: [], kset: 'edition2026', klist: [], hset: 'same', hlist: [] }, store.get('glob-setup2') || {});
@@ -1848,8 +1860,7 @@ function showStep(n) {
   $('#intro').hidden = true; $('#olWait').hidden = true; $('#wiz').hidden = false;
   document.querySelectorAll('.wstep').forEach(el => { el.hidden = +el.dataset.s !== n; });
   document.querySelectorAll('.steps button').forEach(el => { const k = +el.dataset.step; el.classList.toggle('na', k === 2 && !hOn()); el.querySelector('.t') && k === 2 && (el.querySelector('.t').textContent = hOn() ? 'Hurdles' : 'Hurdles · off'); if (k === n) el.setAttribute('aria-current', 'step'); else el.removeAttribute('aria-current'); if (k <= n) el.classList.add('seen'); });
-  $('#wBack').textContent = n === 1 ? 'Start screen' : 'Back';
-  $('#wNext').hidden = n === 3; $('#startBtn').hidden = n !== 3;
+    $('#wNext').hidden = n === 3; $('#startBtn').hidden = n !== 3;
   renderSetup(); window.scrollTo(0, 0);
   const h = document.querySelector(`.wstep[data-s="${n}"] h2`); if (h) h.focus({ preventScroll: true });
 }
@@ -1879,10 +1890,10 @@ function renderSetup() {
     ? [[0, 'First to the finish'], [5, '5 rounds'], [10, '10 rounds'], [15, '15 rounds'], [20, '20 rounds']].map(([r, t]) => `<button class="chip" data-fr="${r}" aria-pressed="${r === (setup.frounds || 0)}">${t}</button>`).join('')
     : [[5, '5 rounds'], [10, '10 rounds'], [15, '15 rounds'], [20, '20 rounds']].map(([r, t]) => `<button class="chip" data-r="${r}" aria-pressed="${r === setup.rounds}">${t}</button>`).join('');
   $('#names').innerHTML = olh
-    ? Array.from({ length: setup.ln }, (_, i) => `<div class="pl"><span class="sw" style="background:${PC[i].c}" title="${PC[i].n}"></span><input id="pn${i}" value="${esc(setup.names[i] || '')}" placeholder="${PC[i].n} – ${DEF_NAMES[i]}" maxlength="16" aria-label="Name of player ${i + 1}"></div>`).join('')
+    ? Array.from({ length: setup.ln }, (_, i) => `<div class="pl"><span class="sw" style="background:${PC[i].c}" title="${PC[i].n}"></span><input id="pn${i}" value="${esc(setup.names[i] || '')}" placeholder="${DEF_NAMES[i]}" maxlength="16" aria-label="Name of player ${i + 1}"></div>`).join('')
       + rem.map((r, j) => `<div class="pl remote"><span class="sw" style="background:${PC[setup.ln + j].c}"></span><input value="${esc(r.name)}" disabled aria-label="Online player ${j + 1}"><span class="cpu-tag">online</span></div>`).join('')
       + `<p class="hint" style="margin:2px 0 0">${rem.length ? 'Online players play on their own devices.' : 'Waiting for friends to join…'} No CPU players in online games.</p>`
-    : Array.from({ length: setup.n }, (_, i) => `<div class="pl"><span class="sw" style="background:${PC[i].c}" title="${PC[i].n}"></span><input id="pn${i}" value="${esc(setup.names[i] || '')}" placeholder="${PC[i].n} – ${DEF_NAMES[i]}" maxlength="16" aria-label="Name of player ${i + 1}"><select id="pc${i}" class="cpusel" aria-label="Player ${i + 1}: human or CPU">${[['', 'Human'], ...Object.entries(CPU_LEVEL).map(([v, t]) => [v, 'CPU · ' + t])].map(([v, t]) => `<option value="${v}"${((setup.cpu || [])[i] || '') === v ? ' selected' : ''}>${t}</option>`).join('')}</select></div>`).join('')
+    : Array.from({ length: setup.n }, (_, i) => `<div class="pl"><span class="sw" style="background:${PC[i].c}" title="${PC[i].n}"></span><input id="pn${i}" value="${esc(setup.names[i] || '')}" placeholder="${defName(i)}" maxlength="16" aria-label="Name of player ${i + 1}"><select id="pc${i}" class="cpusel" aria-label="Player ${i + 1}: human or CPU">${[['', 'Human'], ...Object.entries(CPU_LEVEL).map(([v, t]) => [v, 'CPU · ' + t])].map(([v, t]) => `<option value="${v}"${((setup.cpu || [])[i] || '') === v ? ' selected' : ''}>${t}</option>`).join('')}</select></div>`).join('')
     + '<p class="hint" style="margin:2px 0 0">Switch any player to a CPU – easy, medium, hard or expert. At least one player has to be human.</p>';
   $('#names').insertAdjacentHTML('beforeend', '<p class="hint warn" id="dupHint" translate="no" style="margin:2px 0 0" hidden></p>'); dupHint(); $('#names').oninput = dupHint;
   $('#oExpert').checked = setup.expert;
@@ -1890,7 +1901,7 @@ function renderSetup() {
   if (olh) olLobbyPush();
   const saved = store.get('glob-game4'), olSaved = store.get('glob-online');
   if (olSaved && !ONLINE) { $('#resume').innerHTML = `<button class="btn ghost" id="olRejoin" style="width:100%">Rejoin online game ${esc(olSaved.code)}</button>`; return; }
-  $('#resume').innerHTML = saved && saved.phase !== 'end' && !saved.room ? `<button class="btn ghost" id="resumeBtn" style="width:100%">Resume the game in progress (round ${saved.round}${saved.rounds ? ' of ' + saved.rounds : ', race to the finish'})</button>` : '';
+  $('#resume').innerHTML = saved && saved.phase !== 'end' && !saved.room ? `<button class="btn ghost" id="resumeBtn">Continue saved game</button><span>Round ${saved.round}${saved.rounds ? ' of ' + saved.rounds : ''}</span>` : '';
 }
 function readSetup() {
   for (let i = 0; i < setup.n; i++) { const el = $('#pn' + i); if (el) setup.names[i] = el.value.trim(); }
@@ -1900,7 +1911,7 @@ function readSetup() {
   setup.hurdles = hOn(); setup.expert = $('#oExpert').checked;
   store.set('glob-setup2', setup);
 }
-$('#setup').addEventListener('change', e => { if (e.target.id === 'oExpert' || e.target.classList.contains('cpusel')) { readSetup(); renderSets(); } });
+$('#setup').addEventListener('change', e => { if (e.target.id === 'oExpert' || e.target.classList.contains('cpusel')) { readSetup(); renderSets(); document.querySelectorAll('#names input[id^=pn]').forEach((x, i) => { if (!(ONLINE && ONLINE.host)) x.placeholder = defName(i); }); } });
 $('#setup').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.n) { readSetup(); setup.n = +b.dataset.n; renderSetup(); }
@@ -1942,7 +1953,7 @@ function newGame() {
   stopCpu();
   const rem = remoteSeats(), olh = !!(ONLINE && ONLINE.host);
   if (olh) setup.n = (setup.ln || 1) + rem.length;
-  const names = uniqNames(Array.from({ length: setup.n }, (_, i) => olh && i >= setup.ln ? rem[i - setup.ln].name : setup.names[i] || DEF_NAMES[i]));
+  const names = uniqNames(Array.from({ length: setup.n }, (_, i) => olh && i >= setup.ln ? rem[i - setup.ln].name : setup.names[i] || (olh ? DEF_NAMES[i] : defName(i))));
   const devOf = i => !olh ? '' : i < setup.ln ? ONLINE.me : rem[i - setup.ln].uid;
   const players = Array.from({ length: setup.n }, (_, i) => ({ name: names[i], dev: devOf(i), cpu: olh ? '' : (setup.cpu || [])[i] || '', ci: i, pos: 0, earned: 0, hurdles: 0, exact: 0, cleared: [], moved: 0, laps: 0, finished: false, over: 0 }));
   const pool = countryPool(), keys = playableCats(pool, catPool());
@@ -2014,7 +2025,7 @@ const save = () => { if (ONLINE && !ONLINE.host) return; store.set('glob-game4',
 // Four levels since 31 Dec 2026: "tough" is new and shown as "hard"; what used to be called hard keeps its key (saved games, history) and its strength and is shown as "expert".
 // CPU_SIGMA: how blurred the CPU sees a country's standing when it tips; CPU_HIT: how often it clears a hurdle.
 const CPU_SIGMA = { easy: 0.26, medium: 0.13, tough: 0.095, hard: 0.055 }, CPU_HIT = { easy: 0.45, medium: 0.7, tough: 0.78, hard: 0.88 };
-const CPU_LEVEL = { easy: 'easy', medium: 'medium', tough: 'hard', hard: 'expert' };
+const CPU_LEVEL = { easy: 'Easy', medium: 'Medium', tough: 'Hard', hard: 'Expert' };
 const isCpu = p => !!(S && S.players[p] && S.players[p].cpu);
 const cpuTag = pl => pl.cpu ? `<span class="cpu-tag">CPU · ${CPU_LEVEL[pl.cpu] || ''}</span>` : '';
 const gauss = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
@@ -2089,7 +2100,7 @@ function undo() {
 
 /* ---------- rendering ---------- */
 function showGame() {
-  $('#setup').hidden = true; $('#end').hidden = true; $('#game').hidden = false; $('#bNew').hidden = false; { const t = ONLINE && !ONLINE.host ? 'Leave game' : 'New game'; $('#bNew .lbx').textContent = t; $('#bNew').setAttribute('aria-label', t); }
+  $('#setup').hidden = true; $('#end').hidden = true; $('#game').hidden = false; headFor(true);
   renderGame(); phoneView('#cat');
 }
 function catHTML(k) {
@@ -2101,7 +2112,7 @@ function backHTML(c, k) {
 }
 function tokHTML(p, n) { const pc = PC[S.players[p].ci]; return `<div class="tok" style="background:${pc.c};color:${pc.t}">${n}</div>`; }
 function renderGame() {
-  $('#roundLbl').textContent = S.mode === 'collect' ? `Round ${S.round} of ${S.rounds}` : S.mode === 'free' ? (S.rounds ? `Round ${S.round} of ${S.rounds} · no hurdles` : `Round ${S.round} · no hurdles`) : `Round ${S.round} · race to the finish`;
+  $('#roundLbl').innerHTML = `<span>Round ${S.round}${S.mode !== 'race' && S.rounds ? ' of ' + S.rounds : ''}</span>${S.mode === 'collect' ? '' : `<span class="rx"> · <span>${S.mode === 'free' ? 'no hurdles' : 'race to the finish'}</span></span>`}`;
   $('#cat').innerHTML = catHTML(S.cat);
   const revealed = ['scored', 'moving', 'moved'].includes(S.phase);
   const box = $('#cards'); box.style.setProperty('--n', S.table.length); box.style.setProperty('--mc', S.table.length <= 4 ? 2 : 3);
@@ -2276,7 +2287,7 @@ function nextRound() {
 let botGo = null;
 function botT(fn, ms) { const go = () => { clearTimeout(id); if (botGo === go) botGo = null; fn(); }, id = setTimeout(go, ms); botGo = go; }
 document.addEventListener('click', e => { if (botGo && !$('#ov').hidden && $('#sheet').classList.contains('cpu') && e.isTrusted && e.target.closest('#ov') && !e.target.closest('#hgo')) botGo(); });
-function openSheet(html, wide) { $('#sheet').classList.remove('cpu'); $('#sheet').style.maxWidth = wide ? '1240px' : ''; $('#sheet').innerHTML = html; $('#ov').hidden = false; const f = $('#sheet').querySelector('button,input'); if (f) f.focus(); }
+function openSheet(html, wide) { $('#sheet').classList.remove('cpu'); $('#sheet').style.maxWidth = wide === 'narrow' ? '420px' : wide === 'text' ? '860px' : wide ? '1240px' : ''; $('#sheet').innerHTML = html; $('#ov').hidden = false; const f = $('#sheet').querySelector('button,input'); if (f) f.focus(); }
 function closeSheet() { $('#ov').hidden = true; $('#sheet').innerHTML = ''; if (S && !$('#game').hidden) maybeCpu(); }
 const HT = {
   map: { n: 'Find on the map', g: 'map', i: 'pin', d: 'Find the country on the world map.' },
@@ -2823,32 +2834,30 @@ function rankedPlayers() {
   return ranked;
 }
 function showEnd() {
-  $('#game').hidden = true; $('#end').hidden = false; $('#roundLbl').textContent = 'Game over';
+  $('#game').hidden = true; $('#end').hidden = false; $('#roundLbl').textContent = ''; headFor(false); window.scrollTo(0, 0);
   const col = S.mode === 'collect';
   const ranked = rankedPlayers();
   const top = ranked[0]; const winners = ranked.filter(r => r.place === 1);
   const names = a => a.length > 1 ? a.slice(0, -1).join(', ') + AND() + a[a.length - 1] : a[0];
-  const sp = n => col ? n + (n === 1 ? ' point' : ' points') : (n >= 30 ? 'finished' : 'space ' + n);
   for (const r of ranked) r.pos = col ? scoreOf(r) : r.pos;
-  const hs = [190, 150, 120];
   $('#end').innerHTML = `<h2>${winners.length > 1 ? 'A shared victory!' : esc(top.name) + ' wins!'}</h2>
-    <p style="color:var(--muted);font-size:17px">${winners.length > 1 ? names(winners.map(w => esc(w.name))) + (col ? ' tie on points and hurdles.' : top.finished ? ' reached the finish together.' : ` share the lead on space ${top.pos}.`) : col ? `${scoreOf(top)} points: ${top.moved} spaces moved plus ${top.hurdles} ${top.hurdles === 1 ? 'hurdle' : 'hurdles'} × 3.` : !top.finished ? `Furthest ahead after ${S.round} rounds – space ${top.pos} · ${top.exact} exact ${top.exact === 1 ? 'tip' : 'tips'}.` : `First to the finish after ${S.round} rounds${top.over ? `, with ${top.over} ${top.over === 1 ? 'point' : 'points'} to spare` : ''}${S.mode === 'free' ? '' : ` · ${top.hurdles} hurdles cleared`}, ${top.exact} exact ${top.exact === 1 ? 'tip' : 'tips'}.`}</p>
+    <p class="lead">${winners.length > 1 ? names(winners.map(w => esc(w.name))) + (col ? ' tie on points and hurdles.' : top.finished ? ' reached the finish together.' : ` share the lead on space ${top.pos}.`) : col ? `${scoreOf(top)} points: ${top.moved} spaces moved plus ${top.hurdles} ${top.hurdles === 1 ? 'hurdle' : 'hurdles'} × 3.` : !top.finished ? `Furthest ahead after ${S.round} rounds – space ${top.pos} · ${top.exact} exact ${top.exact === 1 ? 'tip' : 'tips'}.` : `First to the finish after ${S.round} rounds${top.over ? `, with ${top.over} ${top.over === 1 ? 'point' : 'points'} to spare` : ''}${S.mode === 'free' ? '' : ` · ${top.hurdles} hurdles cleared`}, ${top.exact} exact ${top.exact === 1 ? 'tip' : 'tips'}.`}</p>
     ${!col && ranked.filter(r => r.finished).length > 1 ? '<p style="color:var(--muted);font-size:15px">Several pawns reached the finish in the same round – the one with the most points left over wins.</p>' : ''}
-    <div class="podium">${ranked.slice(0, 3).map((r, i) => `<div class="pod" style="height:${hs[i]}px;background:${PC[r.ci].c};color:${PC[r.ci].t};order:${[2, 1, 3][i]}"><b>${r.place}</b>${esc(r.name)}<span style="font-weight:500;font-size:14px">${sp(r.pos)}</span></div>`).join('')}</div>
-    <div class="panel">${ranked.map((r, i) => `<div class="srow"><span style="width:22px;font-weight:800">${r.place}</span><span class="sw" style="background:${PC[r.ci].c}"></span><span class="nm">${esc(r.name)}</span><span class="hu">${r.exact} exact${S.mode === 'free' ? '' : ` · ${r.hurdles} ${r.hurdles === 1 ? 'hurdle' : 'hurdles'}`}</span><span class="pos">${r.pos}</span></div>`).join('')}</div>
-    <div style="display:flex;gap:12px;margin-top:22px;flex-wrap:wrap"><button class="btn" id="again">Play again, same players</button><button class="btn ghost" id="toSetup">Change players</button></div>
-    ${S.recorded && isHost() ? `<p class="hint" id="hSaved" style="margin-top:14px">${hSavedFor(S.recorded)} <button class="linkb" id="hOpen2">Open history</button></p>` : ''}`;
-  if ($('#hOpen2')) $('#hOpen2').onclick = () => openHistory();
+    ${S.recorded && isHost() ? `<p class="hint" id="hSaved">${hSavedFor(S.recorded)}</p>` : ''}
+    <div class="podium">${ranked.map(r => `<div class="pod" style="height:${40 + 60 * r.pos / Math.max(1, ...ranked.map(x => x.pos))}%;background:${PC[r.ci].c};color:${PC[r.ci].t}"><b>${r.pos}</b><span>${esc(r.name)}</span><small>${col ? 'points' : r.finished ? 'finished' : 'space'}</small></div>`).join('')}</div>
+    <div class="endbtns"><button class="btn big" id="again">Play again</button><button class="btn big ghost" id="toSetup">Change settings</button><button class="btn big ghost" id="toHome">${ONLINE ? 'End online game' : 'Start screen'}</button></div>
+    <div class="panel">${ranked.map((r, i) => `<div class="srow"><span style="width:22px;font-weight:800">${r.place}</span><span class="sw" style="background:${PC[r.ci].c}"></span><span class="nm">${esc(r.name)}</span><span class="hu">${r.exact} exact${S.mode === 'free' ? '' : ` · ${r.hurdles} ${r.hurdles === 1 ? 'hurdle' : 'hurdles'}`}</span><span class="pos">${r.pos}</span></div>`).join('')}</div>`;
   if (ONLINE && !ONLINE.host) {
-    $('#again').parentNode.innerHTML = `<span class="hint" style="margin:0;align-self:center">The host can start another game in room ${esc(ONLINE.code)}.</span><button class="btn ghost" id="olLeave3">Leave online game</button>`;
+    $('#end .endbtns').innerHTML = '<p class="hint">The host can start a new game.</p><button class="btn big ghost" id="olLeave3">Leave</button>';
     $('#olLeave3').onclick = () => leaveOnline();
     return;
   }
   $('#again').onclick = () => newGame();
   $('#toSetup').onclick = () => { store.del('glob-game4'); goSetup(1); };
-  if (ONLINE) { $('#toSetup').insertAdjacentHTML('afterend', '<button class="btn ghost" id="olEnd2">End online game</button>'); $('#olEnd2').onclick = () => endOnline(); }
+  $('#toHome').onclick = () => { if (ONLINE) return endOnline(); store.del('glob-game4'); goSetup(); };
 }
-function goSetup(step) { stopCpu(); if (typeof prStopTimer === 'function') { prStopTimer(); PS = null; } $('#practice').hidden = true; $('#olWait').hidden = true; $('#game').hidden = true; $('#end').hidden = true; $('#setup').hidden = false; $('#bNew').hidden = true; $('#roundLbl').textContent = ''; step ? showStep(step) : showIntro(); }
+const headFor = inGame => { $('#bMenu').hidden = !inGame; $('#bHist').hidden = $('#bDeck').hidden = inGame; };      // during a game: Menu instead of History and the list of countries
+function goSetup(step) { stopCpu(); if (typeof prStopTimer === 'function') { prStopTimer(); PS = null; } $('#practice').hidden = true; $('#olWait').hidden = true; $('#game').hidden = true; $('#end').hidden = true; $('#setup').hidden = false; headFor(false); $('#roundLbl').textContent = ''; step ? showStep(step) : showIntro(); }
 
 /* ---------- online play (Firebase Realtime Database) ---------- */
 // One device hosts: it owns the full game state and publishes a copy (without the decks) to rooms/<code>/state.
@@ -2945,11 +2954,11 @@ function openOnline() {
   const names = store.get('glob-olnames') || ['', '', ''], n = store.get('glob-oln') || 1;
   const nameRows = k => Array.from({ length: k }, (_, i) => `<input id="oj${i}" maxlength="16" placeholder="Name of player ${i + 1}" value="${esc(names[i] || '')}" aria-label="Name of player ${i + 1} on this device">`).join('');
   openSheet(`<button class="btn ghost x">Close</button><h2>Play online</h2>
-    <p style="color:var(--muted);margin:0">One device hosts and runs the game; the others join with a room code. Several players can share one device.</p>
+    <p class="hint">One device hosts and runs the game; the others join with a room code. Several players can share one device.</p>
     <div class="olgrid">
-      <section><h3>Host a game</h3><p class="hint" style="margin:0">You choose the settings, share the code and start when everyone is in.</p><button class="btn" id="olHost">Host a game</button></section>
+      <section><h3>Host a game</h3><p class="hint" style="margin:0">You choose the settings and CPU players, share the code and start when everyone is in.</p><button class="btn" id="olHost">Host a game</button></section>
       <section><h3>Join a game</h3><label class="lbl" for="olCode" style="margin:0">Room code</label><input id="olCode" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false">
-        <p class="lbl" style="margin:4px 0 0">Players on this device</p><div class="chips sm" id="olN">${[1, 2, 3].map(k => `<button class="chip" data-oln="${k}" aria-pressed="${k === n}">${k}</button>`).join('')}</div>
+        <p class="lbl" style="margin:4px 0 0">Players on this device</p><div class="chips" id="olN">${[1, 2, 3].map(k => `<button class="chip" data-oln="${k}" aria-pressed="${k === n}">${k}</button>`).join('')}</div>
         <div id="olNames" style="display:flex;flex-direction:column;gap:8px">${nameRows(n)}</div>
         <button class="btn" id="olJoin">Join</button></section>
     </div><p class="hint" id="olMsg" aria-live="polite"></p>`);
@@ -3189,13 +3198,14 @@ function prHome(focusSel) {
   $('#prRun').hidden = true; $('#prRun').innerHTML = ''; $('#prHome').hidden = false; $('#practice').classList.remove('run');
   if (!PR_TYPES.includes(pset.kind)) pset.kind = 'cap';
   const k = pset.kind, T = HT[k], pool = prPool(), done = prLearned(k, pool), left = pool.length - done;
-  $('#prHome').innerHTML = `<div class="prhead"><div><h2 tabindex="-1">Practice</h2><p class="sub">Learn capitals, flags, maps and more at your own pace. A wrong answer comes back a couple of questions later; get a country right twice in a row and it counts as learned. Your progress is saved on this device.</p></div><button class="btn ghost" id="prBack">Start screen</button></div>
+  $('#prHome').innerHTML = `<div class="prhead"><div><h2 tabindex="-1">Practice</h2><p class="sub">Learn capitals, flags, maps and more at your own pace. A wrong answer comes back a couple of questions later; get a country right twice in a row and it counts as learned. Your progress is saved on this device.</p></div></div>
   <div class="panel">
     <section><p class="lbl">What do you want to learn?</p><div class="prtypes">${PR_TYPES.map(t => { const p = prPool(t), n = prLearned(t, p), H = HT[t]; return `<button class="prt" data-pk="${t}" aria-pressed="${t === k}"><span class="kc" style="background:var(--${H.g});color:var(--${H.g}Ink)">${ic(H.i, 22, 2)}</span><span class="prtx"><b>${H.n}</b><small>${n} of ${p.length} learned</small><span class="pbar"><i style="width:${p.length ? (100 * n / p.length).toFixed(1) : 0}%"></i></span></span></button>`; }).join('')}</div></section>
     <section><p class="lbl">Which countries?</p>${prAreaUI()}<div class="chips sm">${[['all', 'All countries'], ['classic', 'Classic set']].map(([v, t]) => `<button class="chip" data-ps="${v}" aria-pressed="${v === pset.set}">${t}</button>`).join('')}</div><p class="hint">The Classic set holds the ${D.countries.filter(c => c.classic).length} best-known countries – the ones on the print-and-play cards.</p></section>
     <section><p class="lbl">Answers</p>${FIXED[k] ? `<p class="hint">${esc(T.n)}: ${esc(FIXED[k].toLowerCase())}.</p>` : `<div class="chips sm">${[['choice', 'Multiple choice'], ['open', 'Say it, then reveal']].map(([v, t]) => `<button class="chip" data-pm="${v}" aria-pressed="${v === pset.mode}">${t}</button>`).join('')}</div><p class="hint">${pset.mode === 'open' ? 'No choices: say or think of the answer, reveal it, and tell the game honestly whether you knew it.' : 'Pick the answer from four options. Keys 1–4 work too.'}</p>`}</section>
-    <div class="prgo"><button class="btn big" id="prStart"${pool.length ? '' : ' disabled'}>${!pool.length ? 'No countries here' : left ? `Start · ${left} to learn` : 'All learned – practise again'}</button>${done ? `<button class="linkb" id="prReset">Reset progress: ${esc(T.n)} · ${esc(prWhere())}</button>` : ''}</div>
-  </div>`;
+    ${done ? `<section><button class="linkb" id="prReset">Reset progress: ${esc(T.n)} · ${esc(prWhere())}</button></section>` : ''}
+  </div>
+  <div class="wnav"><span class="wwarn ok">${!pool.length ? 'No countries here' : left ? `${left} to learn` : 'All learned'}</span><button class="btn ghost" id="prBack">Back</button><button class="btn" id="prStart"${pool.length ? '' : ' disabled'}>Start practice</button></div>`;
   if (focusSel) { const f = $('#prHome').querySelector(focusSel); if (f) f.focus({ preventScroll: true }); }
 }
 function prStart() {
@@ -3338,7 +3348,7 @@ function recordGame() {
   Object.keys(L.games).sort((a, b) => L.games[b].t - L.games[a].t).slice(H_KEEP).forEach(id => { delete L.games[id]; delete L.sent[id]; });
   store.set(H_LOCAL, L);
   H_LAST = { ok: false, why: 'busy' };
-  hSync().then(() => { const el = $('#hSaved'); if (el && el.firstChild) el.firstChild.textContent = hSavedFor(rec.id) + ' '; });
+  hSync().then(() => { const el = $('#hSaved'); if (el && el.firstChild) el.firstChild.textContent = hSavedFor(rec.id); });
 }
 const hSavedFor = id => hLocal().sent[id] ? hSavedMsg({ ok: true }) : H_SYNC ? hSavedMsg({ why: 'busy' }) : hSavedMsg(H_LAST.why === 'busy' ? { why: 'net' } : H_LAST);
 function hSavedMsg(r) {
@@ -3419,7 +3429,7 @@ function hStats(games) {
   return Object.values(P);
 }
 // games with CPU players: wins by line-up, and the figures of both sides from the same games (works for every saved game, CPUs were always recorded)
-const H_LV = Object.keys(CPU_LEVEL), hLv = l => L18.t(CPU_LEVEL[l] || l);
+const H_LV = Object.keys(CPU_LEVEL), hLv = l => CPU_LEVEL[l] ? L18.t('CPU · ' + CPU_LEVEL[l]).slice(6) : l;   // looked up with “CPU · ”: “Expert” alone is the answer setting (Profi)
 function hAddCpu(s, x, cpus) {
   if (!cpus.length) return;
   const c = s.cpu || (s.cpu = { games: 0, wins: 0, up: {}, me: [0, 0, 0, 0, 0], lv: {} });
@@ -3541,20 +3551,38 @@ $('#sheet').addEventListener('click', e => {
 });
 
 /* ---------- header dialogs ---------- */
-$('#bNew').onclick = () => !ONLINE && S && S.phase === 'end' ? (store.del('glob-game4'), goSetup(1)) : ONLINE && !ONLINE.host ? openSheet(`<h2>Leave the online game?</h2><p>The others can carry on – the host can play for you.</p><div style="display:flex;gap:10px;margin-top:16px"><button class="btn" id="yLeave">Leave</button><button class="btn ghost" id="nNew">Stay</button></div>`) : openSheet(`<h2>Start a new game?</h2><p>The current game will be lost.</p><div style="display:flex;gap:10px;margin-top:16px"><button class="btn" id="yNew">New game</button><button class="btn ghost" id="nNew">Keep playing</button></div>`);
+// the same menu as in the other games. While the pawns move, the page is loaded afresh: the saved game carries on at "Move pawns".
+let menuSure = false;
+function openMenu() {
+  const host = ONLINE && ONLINE.host;
+  openSheet(`<button class="btn ghost x">Close</button><h2>Menu</h2>
+    <p class="hint">${ONLINE ? (host ? `You're hosting room ${esc(ONLINE.code)}.` : `You're in room ${esc(ONLINE.code)}.`) : 'The game is saved on this device after every move.'}</p>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">
+      <button class="btn" id="mResume">Back to the game</button>
+      ${ONLINE ? (host ? '<button class="btn ghost" id="mAgain">New game in this room</button>' : '') : '<button class="btn ghost" id="mHome">Start screen (keeps the saved game)</button>'}
+      <button class="btn ${menuSure ? 'confirm' : 'ghost'}" id="mEnd">${menuSure ? 'Tap again to confirm' : ONLINE ? (host ? 'End the online game' : 'Leave the game') : 'End this game'}</button>
+    </div>`, 'narrow');
+}
+$('#bMenu').onclick = () => { menuSure = false; openMenu(); };
 $('#sheet').addEventListener('click', e => {
-  if (e.target.id === 'yNew') { closeSheet(); store.del('glob-game4'); goSetup(1); }
-  if (e.target.id === 'yLeave') { closeSheet(); leaveOnline(); }
-  if (e.target.id === 'nNew' || e.target.closest('.x')) closeSheet();
+  const id = e.target.id, moving = S && S.phase === 'moving' && !ONLINE;
+  if (id === 'mResume' || e.target.closest('.x')) closeSheet();
+  else if (id === 'mHome') { if (moving) return location.reload(); closeSheet(); goSetup(); }
+  else if (id === 'mAgain') { closeSheet(); store.del('glob-game4'); goSetup(1); }
+  else if (id === 'mEnd') {
+    if (!menuSure) { menuSure = true; openMenu(); $('#mEnd').focus(); return; }
+    if (ONLINE) { closeSheet(); ONLINE.host ? endOnline() : leaveOnline(); return; }
+    store.del('glob-game4'); if (moving) return location.reload(); closeSheet(); goSetup();
+  }
 });
 $('#ov').addEventListener('click', e => { if (e.target.id === 'ov' && !$('#sheet .hz')) closeSheet(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#ov').hidden && !$('#sheet .hz')) closeSheet(); });
 // On the Ordo Ludorum site (html data-sw="../sw.js") the start screen with both games is one folder up.
 $('#bGames').hidden = !document.documentElement.dataset.sw;
 $('#bStyle').onclick = () => {
-  openSheet(`<button class="btn ghost x">Close</button><h2>Style</h2><p style="color:var(--muted);margin:0 0 6px">Changes colours and player colours. Your choice is remembered on this device.</p>
-    <div class="styles">${STYLES.map(([k, n, d, sw]) => `<button class="stl" data-pal="${k}" aria-pressed="${k === PAL}"><span class="dots">${sw.map(c => `<i style="background:${c}"></i>`).join('')}</span><b>${n}</b><small>${d}</small><span class="dots pl">${PCS[k].map(p => `<i style="background:${p.c}" title="${p.n}"></i>`).join('')}</span></button>`).join('')}</div>${prefsHTML()}`);
-  $('#sheet .styles').onclick = e => { const b = e.target.closest('[data-pal]'); if (!b) return; setPal(b.dataset.pal, true); document.querySelectorAll('#sheet .stl').forEach(x => x.setAttribute('aria-pressed', x.dataset.pal === PAL)); };
+  openSheet(`<button class="btn ghost x">Close</button><h2>Style</h2><p class="hint">Your choice is shared with the other games on this device.</p>
+    <div class="stylelist">${STYLES.map(([k, n, d, sw]) => `<button data-pal="${k}" aria-pressed="${k === PAL}"><span class="dots">${sw.map(c => `<i style="background:${c}"></i>`).join('')}</span><span><b>${n}</b><small>${d}</small></span></button>`).join('')}</div>${prefsHTML()}`, 'narrow');
+  $('#sheet .stylelist').onclick = e => { const b = e.target.closest('[data-pal]'); if (!b) return; setPal(b.dataset.pal, true); document.querySelectorAll('#sheet .stylelist button').forEach(x => x.setAttribute('aria-pressed', x.dataset.pal === PAL)); };
 };
 $('#bRules').onclick = () => openSheet(L18.lang === 'de' && DEM ? DEM.rules(D ? D.countries.length : 197, D ? D.categories.length : 48) : `<button class="btn ghost x">Close</button><h2>How to play</h2><div class="rules-t">
   <p>Guess how the countries on the table rank: who has the most people, the highest mountain, the warmest weather? The closer your tip, the further your pawn moves. Hurdles on the track are quiz questions – and the first pawn on space 30 wins.</p>
@@ -3579,7 +3607,7 @@ $('#bRules').onclick = () => openSheet(L18.lang === 'de' && DEM ? DEM.rules(D ? 
   <h3>Practice</h3><p>Tap <b>Practice</b> on the start screen to learn one hurdle type on your own – capitals, flags, the map and more – for the whole world, a continent or smaller parts such as Central Europe, the Caribbean or the Middle East (pick several to combine them). On the map you start zoomed in on your choice, with the countries outside it dimmed. Answer by multiple choice or say it and reveal. A wrong answer comes back a couple of questions later; two right answers in a row and the country counts as learned. Progress is kept on this device.</p>
   <h3>History</h3><p>Every game played to the end is saved: <b>History</b> in the header shows all games and a page per player – wins, win rate, tip accuracy by category, hurdles by type, results against the CPU and head-to-head records. Players are matched by name. The history is shared through your Firebase project, so every device that uses your game page sees the same list; without internet, games wait on the device and upload later.</p>
 
-  <p style="color:var(--muted);font-size:14px">Figures: World Bank 2024–2025, IMF, CIA World Factbook, World Resources Institute (coastlines), UN Tourism, Global Carbon Project, CRU climate data, Our World in Data, Smithsonian Global Volcanism Program. ${D ? D.countries.length : 197} countries and ${D ? D.categories.length : 48} categories; the Classic set and 2026 edition match the print-and-play cards.</p></div>`);
+  <p style="color:var(--muted);font-size:14px">Figures: World Bank 2024–2025, IMF, CIA World Factbook, World Resources Institute (coastlines), UN Tourism, Global Carbon Project, CRU climate data, Our World in Data, Smithsonian Global Volcanism Program. ${D ? D.countries.length : 197} countries and ${D ? D.categories.length : 48} categories; the Classic set and 2026 edition match the print-and-play cards.</p></div>`, 'text');
 let sortKey = 'name', sortDir = 1;
 function deckTable(q = '') {
   const cats = D.categories; const ql = q.toLowerCase();

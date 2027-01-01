@@ -91,7 +91,12 @@ body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}main{
 .harrow{position:absolute;left:50%;bottom:-34px;transform:translateX(-50%) rotate(-90deg);color:var(--muted)}
 @keyframes hover{50%{transform:translateY(-8px)}}
 @media(max-width:900px){.intro{grid-template-columns:1fr;min-height:0}.hero-tl{order:-1}}
-@media(max-width:600px){.hero-tl{transform:scale(.7);margin:-50px 0 -46px}.lead{font-size:16px;margin:10px 0 16px}.facts{margin-bottom:20px}.facts li{padding:6px 11px;font-size:14px}.btn.big{width:100%}}
+@media(max-width:600px){.hero-tl{zoom:.5;margin:-10px 0 -20px}.lead{font-size:16px;margin:10px 0 16px}.facts{margin-bottom:20px}.facts li{padding:6px 11px;font-size:14px}.btn.big{width:100%}}
+/* sideways phone: words on the left, picture on the right, so that the buttons are in view */
+@media(max-height:500px) and (min-width:601px) and (max-width:1000px){.intro{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px}html .intro h2.hero{font-size:25px;margin:0}.intro .lead,#setup .intro .lead{font-size:14px;line-height:1.36;margin:4px 0 8px;max-width:none}.intro .facts{gap:5px;margin-bottom:10px}.intro .facts li{padding:3px 9px;font-size:13px}.intro .facts b{font-size:15px}.introbtns{gap:8px}.introbtns .btn.big{min-height:44px;padding:0 16px;font-size:16px}#intro{padding-top:8px}.hero-tl{order:0;zoom:.66}}
+@media(min-width:901px) and (max-width:1280px){.introbtns{gap:10px}.introbtns .btn.big{padding:0 24px}}
+/* table mode on the iPad sideways: the three start buttons stay in one row and in view */
+@media(min-width:901px) and (max-width:1280px){html.table .introbtns{gap:9px}html.table .introbtns .btn.big{padding:0 15px;font-size:22px}html.table .intro .lead{font-size:19.5px;margin:10px 0 16px}html.table .intro .facts{margin-bottom:20px;gap:8px}html.table .intro .facts li{font-size:17px;padding:7px 12px}html.table .hero-tl{zoom:.84}html.table .hero-quis{zoom:.8}}
 
 /* setup */
 #setup{max-width:860px}
@@ -259,17 +264,19 @@ button.tc{cursor:pointer}
 .pod{flex:1;border-radius:var(--rb) var(--rb) 0 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:12px 6px;font-weight:700;text-align:center;min-width:0}
 .pod b{font:var(--nw) 34px var(--num)}
 .pod span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+/* phones with five or six players: narrow bars, so the names stay readable (long ones break) */
+@media(max-width:600px){.podium:has(.pod:nth-child(4)){gap:5px}.podium:has(.pod:nth-child(4)) .pod{padding:10px 2px}.podium:has(.pod:nth-child(5)) .pod b{font-size:26px}.podium:has(.pod:nth-child(4)) .pod span{font-size:12.5px;line-height:1.15;white-space:normal;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto;max-height:2.35em}.podium:has(.pod:nth-child(5)) .pod small{font-size:11.5px}}
 .endbtns{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
 
 /* sheets – no browser pop-ups anywhere */
 .ov{position:fixed;inset:0;background:rgba(8,18,28,.62);display:flex;align-items:center;justify-content:center;padding:14px max(14px,env(safe-area-inset-right)) 14px max(14px,env(safe-area-inset-left));padding-top:max(14px,env(safe-area-inset-top));padding-bottom:max(14px,env(safe-area-inset-bottom));z-index:50}
-.sheet{background:var(--panel);color:var(--ink);border-radius:var(--r);max-width:860px;width:100%;max-height:calc(100dvh - 28px);overflow:auto;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.sheet{background:var(--panel);color:var(--ink);border-radius:var(--r);max-width:860px;width:100%;max-height:100%;overflow:auto;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 .sheet.narrow{max-width:420px}
 .sheet h2{font-size:28px;margin-bottom:10px}
 .sheet .x{float:right;margin-left:10px}
 .sheet h3{font-size:19px;margin:18px 0 6px}
 .sheet p,.sheet li{line-height:1.5}
-.sheet ul{padding-left:20px}
+.sheet ul{padding-left:20px}.sheet ul>li:not([class]){margin-bottom:6px}
 .stylelist{display:grid;gap:10px;margin-top:12px}
 .stylelist button{display:flex;gap:14px;align-items:center;text-align:left;padding:12px 14px;border-radius:var(--rb);border:1.5px solid var(--line);background:transparent;min-height:64px}
 .stylelist button[aria-pressed=true]{border-color:var(--chipOn);box-shadow:inset 0 0 0 2px var(--chipOn)}
@@ -476,8 +483,9 @@ html.table .pchip{flex:1 1 255px;max-width:330px}
 .hq-toks{position:absolute;left:-10px;bottom:-4px;display:flex;gap:6px}
 .tokb{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--pc);color:var(--pt,#fff);font:var(--nw) 21px var(--num);letter-spacing:-.02em;box-shadow:0 4px 10px rgba(0,0,0,.25),inset 0 0 0 3px rgba(255,255,255,.55)}
 .tokb.up{transform:translateY(-14px) rotate(-8deg)}
-@media(max-width:900px){.hero-quis{max-width:560px;width:100%;margin:0 auto;order:-1}}
-@media(max-width:600px){.hero-quis{padding-bottom:14px}.hero-quis .qc{width:240px}.hero-quis .qc .ql li{min-height:0;padding:4px 6px}.hero-quis .qc .ql .qt{font-size:11.5px}.hero-quis .qnm{font-size:19px}.hq-front{margin:24px 0 0 auto}.hq-back{left:0}.tokb{width:40px;height:40px;font-size:16px}}
+@media(max-width:900px){.hero-quis{max-width:560px;width:100%;margin:0 auto;order:-1}}@media(min-width:601px) and (max-width:900px){.hero-quis{zoom:.78}}
+@media(max-width:600px){.hero-quis{max-width:400px;padding:0 0 10px;zoom:.66}.hero-quis .qc{width:240px}.hero-quis .qc .ql li{min-height:0;padding:4px 6px}.hero-quis .qc .ql .qt{font-size:11.5px}.hero-quis .qnm{font-size:19px}.hq-front{margin:24px 0 0 auto}.hq-back{left:0}.tokb{width:40px;height:40px;font-size:16px}}
+@media(max-height:500px) and (min-width:601px) and (max-width:1000px){.hero-quis{order:0;zoom:.55}.intro .facts li.factl{padding:0}.intro .facts li.factl button{padding:3px 9px}}
 
 /* end */
 .logt td{white-space:normal;vertical-align:top}
@@ -498,9 +506,9 @@ html.table .pchip{flex:1 1 255px;max-width:330px}
 .facts li.factl button { font: inherit; color: inherit; background: none; border: 0; padding: 8px 14px; border-radius: inherit; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
 .facts li.factl button b { text-decoration: none; display: inline-block; }
 .facts li.factl:hover { border-color: var(--ink); }
+@media(min-width:901px) and (max-width:1280px){html.table .intro .facts li.factl{padding:0}html.table .intro .facts li.factl button{padding:7px 12px;min-height:0}}
 @media (max-width: 600px) { .facts li.factl button { padding: 6px 11px; } }
 @media(max-width:600px){.hq-front .ql li:nth-child(n+3){display:none}.hq-back .ql li:nth-child(n+3){display:none}.hq-toks{left:0;gap:6px}.hero-quis .tokb{width:36px;height:36px;font-size:15px}}
-@media(max-width:900px){header #hAll{display:none}}   /* the people count on the start screen opens the list instead */
 </style>
 <script>// Quis Sum? – German texts. Keys are the English texts exactly as the game draws them (see lang.js for {placeholders}).
 // Keys passed through the game's T() use plain {x} placeholders. The rules are one block: window.QUIS_RULES_DE.
@@ -588,7 +596,7 @@ window.I18N_DE = Object.assign(window.I18N_DE || {}, {
   'Rejoin room {c}': 'Raum {c} wieder beitreten', 'Forget': 'Vergessen', 'clue by clue': 'Hinweis für Hinweis', 'practice': 'Training',
   // setup
   'Two players have the same name. In the game, the second one is called “{n}”.': 'Zwei Spieler haben denselben Namen. Im Spiel heißt der zweite „{n}“.',
-  'New game': 'Neues Spiel', 'Online game': 'Online-Spiel', 'How to play': 'Spielart', 'Answers': 'Antworten',
+  'New game': 'Neues Spiel', 'Online game': 'Online-Spiel', 'How to play': 'So wird gespielt', 'Game mode': 'Spielmodus', 'Answers': 'Antworten',
   'Name each person with as few clues as you can: 6 points with one clue, 1 point with all six. Your best score is kept.':
     'Nenn jede Person mit so wenigen Hinweisen wie möglich: 6 Punkte mit einem Hinweis, 1 Punkt mit allen sechs. Deine Bestleistung wird gespeichert.',
   'Choose how to play, the players and which people are in the deck.': 'Wähle die Spielart, die Spieler und welche Personen im Stapel sind.',
@@ -1395,9 +1403,8 @@ const SCREENS = ['intro', 'setup', 'olWait', 'game', 'end'];
 let screen = 'intro';
 function showScreen(id) { SCREENS.forEach(s => { $('#' + s).hidden = s !== id; }); syncHeader(id); window.scrollTo(0, 0); }
 function syncHeader(id) {
-  const inGame = id === 'game' || id === 'end';
-  $('#hMenu').hidden = !inGame;
-  $('#hAll').hidden = inGame;
+  $('#hMenu').hidden = id !== 'game';      // at the end the page has its own buttons
+  $('#hAll').hidden = id === 'game';
   $('#hHist').hidden = id === 'game';
   $('#hRoom').hidden = !ONLINE; if (ONLINE) $('#hRoom').textContent = T('Room {c}', { c: ONLINE.code });
 }
@@ -1416,7 +1423,7 @@ function header() {
     <button class="hb" id="hStyle" aria-label="Style">${ic('palette', 16, 2)}<span class="lbx">Style</span></button>
     <button class="hb" id="hRules" aria-label="Rules"><span class="ico">${ic('help', 18, 2)}</span><span class="lbx">Rules</span></button>
     <button class="hb" id="hHist" aria-label="History"><span class="ico">${ic('clock', 18, 2)}</span><span class="lbx">History</span></button>
-    <button class="hb" id="hAll">All people</button>
+    <button class="hb" id="hAll" aria-label="All people"><span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg></span><span class="lbx">All people</span></button>
     <button class="hb" id="hMenu" hidden aria-label="Menu"><span class="ico">${ic('menu', 18, 2.2)}</span><span class="lbx">Menu</span></button>
     ${L18.flagsHTML()}`;
   $('#hGames').hidden = !document.documentElement.dataset.sw;   // on the Ordo Ludorum site the start screen is one folder up
@@ -1490,7 +1497,7 @@ function renderSetup() {
   $('#setup').innerHTML = `<div class="shead">${ONLINE ? `<div class="olbar"><span>Room code</span><span class="code">${esc(ONLINE.code)}</span><span class="grow">Others join with this code under “Play online”. ${rem.length ? `${rem.length} player${rem.length > 1 ? 's' : ''} joined.` : 'Nobody has joined yet.'}</span><button class="btn ghost" id="olCancel">End online game</button></div>` : ''}
       <h2>${solo ? 'Practice' : ONLINE ? 'Online game' : 'New game'}</h2><p class="sub">${solo ? 'Name each person with as few clues as you can: 6 points with one clue, 1 point with all six. Your best score is kept.' : 'Choose how to play, the players and which people are in the deck.'}</p></div>
     <div class="panel">
-      <section><p class="lbl">How to play</p><div class="modes ${ONLINE ? 'one' : 'two'}">${modes.map(([k, n, d]) => `<button class="mode" data-mode="${k}" aria-pressed="${setup.mode === k}"><span class="mi">${ic(k, 26, 1.8)}</span><b>${n}</b><span>${d}</span></button>`).join('')}</div></section>
+      <section><p class="lbl">Game mode</p><div class="modes ${ONLINE ? 'one' : 'two'}">${modes.map(([k, n, d]) => `<button class="mode" data-mode="${k}" aria-pressed="${setup.mode === k}"><span class="mi">${ic(k, 26, 1.8)}</span><b>${n}</b><span>${d}</span></button>`).join('')}</div></section>
       <section><p class="lbl">${solo ? 'Player' : ONLINE ? 'Players on this device' : 'Players'}</p>
         ${solo ? '' : `<div class="chips sm" id="nChips">${nChips.map(k => `<button class="chip" data-n="${k}" aria-pressed="${k === setup.n}">${k}</button>`).join('')}</div>`}
         ${rows}

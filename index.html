@@ -90,7 +90,12 @@ body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}main{
 .harrow{position:absolute;left:50%;bottom:-34px;transform:translateX(-50%) rotate(-90deg);color:var(--muted)}
 @keyframes hover{50%{transform:translateY(-8px)}}
 @media(max-width:900px){.intro{grid-template-columns:1fr;min-height:0}.hero-tl{order:-1}}
-@media(max-width:600px){.hero-tl{transform:scale(.7);margin:-50px 0 -46px}.lead{font-size:16px;margin:10px 0 16px}.facts{margin-bottom:20px}.facts li{padding:6px 11px;font-size:14px}.btn.big{width:100%}}
+@media(max-width:600px){.hero-tl{zoom:.5;margin:-10px 0 -20px}.lead{font-size:16px;margin:10px 0 16px}.facts{margin-bottom:20px}.facts li{padding:6px 11px;font-size:14px}.btn.big{width:100%}}
+/* sideways phone: words on the left, picture on the right, so that the buttons are in view */
+@media(max-height:500px) and (min-width:601px) and (max-width:1000px){.intro{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px}html .intro h2.hero{font-size:25px;margin:0}.intro .lead,#setup .intro .lead{font-size:14px;line-height:1.36;margin:4px 0 8px;max-width:none}.intro .facts{gap:5px;margin-bottom:10px}.intro .facts li{padding:3px 9px;font-size:13px}.intro .facts b{font-size:15px}.introbtns{gap:8px}.introbtns .btn.big{min-height:44px;padding:0 16px;font-size:16px}#intro{padding-top:8px}.hero-tl{order:0;zoom:.66}}
+@media(min-width:901px) and (max-width:1280px){.introbtns{gap:10px}.introbtns .btn.big{padding:0 24px}}
+/* table mode on the iPad sideways: the three start buttons stay in one row and in view */
+@media(min-width:901px) and (max-width:1280px){html.table .introbtns{gap:9px}html.table .introbtns .btn.big{padding:0 15px;font-size:22px}html.table .intro .lead{font-size:19.5px;margin:10px 0 16px}html.table .intro .facts{margin-bottom:20px;gap:8px}html.table .intro .facts li{font-size:17px;padding:7px 12px}html.table .hero-tl{zoom:.84}html.table .hero-quis{zoom:.8}}
 
 /* setup */
 #setup{max-width:860px}
@@ -258,17 +263,19 @@ button.tc{cursor:pointer}
 .pod{flex:1;border-radius:var(--rb) var(--rb) 0 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:12px 6px;font-weight:700;text-align:center;min-width:0}
 .pod b{font:var(--nw) 34px var(--num)}
 .pod span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+/* phones with five or six players: narrow bars, so the names stay readable (long ones break) */
+@media(max-width:600px){.podium:has(.pod:nth-child(4)){gap:5px}.podium:has(.pod:nth-child(4)) .pod{padding:10px 2px}.podium:has(.pod:nth-child(5)) .pod b{font-size:26px}.podium:has(.pod:nth-child(4)) .pod span{font-size:12.5px;line-height:1.15;white-space:normal;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto;max-height:2.35em}.podium:has(.pod:nth-child(5)) .pod small{font-size:11.5px}}
 .endbtns{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
 
 /* sheets – no browser pop-ups anywhere */
 .ov{position:fixed;inset:0;background:rgba(8,18,28,.62);display:flex;align-items:center;justify-content:center;padding:14px max(14px,env(safe-area-inset-right)) 14px max(14px,env(safe-area-inset-left));padding-top:max(14px,env(safe-area-inset-top));padding-bottom:max(14px,env(safe-area-inset-bottom));z-index:50}
-.sheet{background:var(--panel);color:var(--ink);border-radius:var(--r);max-width:860px;width:100%;max-height:calc(100dvh - 28px);overflow:auto;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.sheet{background:var(--panel);color:var(--ink);border-radius:var(--r);max-width:860px;width:100%;max-height:100%;overflow:auto;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 .sheet.narrow{max-width:420px}
 .sheet h2{font-size:28px;margin-bottom:10px}
 .sheet .x{float:right;margin-left:10px}
 .sheet h3{font-size:19px;margin:18px 0 6px}
 .sheet p,.sheet li{line-height:1.5}
-.sheet ul{padding-left:20px}
+.sheet ul{padding-left:20px}.sheet ul>li:not([class]){margin-bottom:6px}
 .stylelist{display:grid;gap:10px;margin-top:12px}
 .stylelist button{display:flex;gap:14px;align-items:center;text-align:left;padding:12px 14px;border-radius:var(--rb);border:1.5px solid var(--line);background:transparent;min-height:64px}
 .stylelist button[aria-pressed=true]{border-color:var(--chipOn);box-shadow:inset 0 0 0 2px var(--chipOn)}
