@@ -1787,7 +1787,7 @@ function openAll(from) {
   sheetRender = () => {
     const ql = q.trim().toLowerCase();
     const list = EV.filter(c => (cat === 'all' || c.k === cat) && (!ql || [c.t, c.f, c.tg, c.fg].join(' ').toLowerCase().includes(ql))).sort((a, b) => a.y - b.y);
-    const body = `<table class="evlist"><tbody>${list.map(c => `<tr style="${kvar(c.k)}"><td class="y">${esc(yTxt(c))}</td><td translate="no"><span class="kd"></span> <button class="linkb" data-card="${c.id}">${esc(evT(c))}</button><br><small>${esc(evF(c))}</small></td></tr>`).join('')}</tbody></table>`;
+    const body = `<table class="evlist"><tbody>${list.map(c => `<tr style="${kvar(c.k)}"><td class="y">${esc(yTxt(c))}</td><td translate="no"><button class="linkb" data-card="${c.id}"><span class="kd"></span> ${esc(evT(c))}</button><br><small>${esc(evF(c))}</small></td></tr>`).join('')}</tbody></table>`;
     if ($('#evBody')) { $('#evBody').innerHTML = body; $('#evN').textContent = `${L18.num(list.length)} events`; $$('#evCats .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === cat)); return; }
     openSheet(`<button class="btn ghost x">Close</button><h2>All events</h2>
       <div class="evsearch"><input id="evQ" placeholder="Search events" aria-label="Search events" value="${esc(q)}"><span class="hint" id="evN" style="margin:0">${L18.num(list.length)} events</span></div>
