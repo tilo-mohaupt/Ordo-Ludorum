@@ -1053,6 +1053,7 @@ header .ico{display:none}header h1{white-space:nowrap}
 @media (max-width:900px){header{gap:8px}header .hb{padding:0 11px}header #bDeck .lbx{display:none}header #bDeck .ico{display:inline-flex}}
 @media (max-width:800px){header h1{font-size:23px;gap:8px}header .hb{padding:0 10px}}
 /* phones: one row of icon buttons, the round in its own small line */
+@media (min-width:601px) and (max-width:740px){header:has(#bRules) .hb{padding:0 10px;min-width:40px;justify-content:center}header:has(#bRules) .hb .lbx{display:none}header:has(#bRules) .hb .ico{display:inline-flex}}
 @media (max-width:600px){header{gap:6px;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}header h1{font-size:0;gap:0}header .hb{min-width:40px;padding:0 8px;justify-content:center}header .hb .lbx{display:none}header .hb .ico{display:inline-flex}header .round{order:3;flex:1 1 100%;font-size:13px}header .round:empty{display:none}}
 @media (max-width:374px){header{gap:4px}header .hb{min-width:36px;padding:0 6px}}
 </style>

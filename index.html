@@ -439,6 +439,12 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 @keyframes rowflip{from{transform:perspective(600px) rotateX(70deg);opacity:0}}
 .toright{display:none}
 @media(max-width:600px){.toright{display:inline-flex;align-items:center;gap:6px;position:absolute;right:12px;bottom:calc(100% + 10px);min-height:44px;padding:0 16px 0 12px;border-radius:22px;border:0;background:var(--ok);color:var(--okInk);font-weight:800;font-size:14.5px;box-shadow:0 6px 18px rgba(0,0,0,.35)}.toright svg{transform:rotate(-90deg)}.toright.up svg{transform:rotate(90deg)}}
+/* iPad in split view: the top bar of a game stays one row (words from 741 px, the title from 601 px) */
+@media(min-width:481px) and (max-width:600px){header:has(#hRules) h1 .htx{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+@media(min-width:601px) and (max-width:740px){header:has(#hRules) .hb{padding:0 10px;min-width:40px;justify-content:center}header:has(#hRules) .hb .lbx{display:none}header:has(#hRules) .hb .ico{display:inline-flex}}
+@media(min-width:901px) and (max-width:960px){header #hAll .lbx{display:none}header #hAll .ico{display:inline-flex}}
+/* Ordo Temporum alone: the year button has the row to itself, so it keeps its long name */
+@media(max-width:600px){.stage.tmp .dside>.guess:only-child .wl,.stage.tmp .acts>.guess:only-child .wl{display:inline}.stage.tmp .dside>.guess:only-child .wk,.stage.tmp .acts>.guess:only-child .wk{display:none}}
 </style>
 <script>// Ordo Ludorum start screen – German texts (keys are the English texts on the page).
 window.I18N_DE = Object.assign(window.I18N_DE || {}, {
