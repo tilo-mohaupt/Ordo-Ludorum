@@ -38,6 +38,8 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.05;margin:0;text-wrap:balance}
 button{font:inherit;cursor:pointer;color:inherit}
+button,a,select,label,.tc,.mc{touch-action:manipulation}   /* two quick taps are two taps, not a zoom */
+button{user-select:none;-webkit-user-select:none}
 button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .btn{min-height:44px;padding:0 18px;border-radius:var(--rb);border:0;background:var(--btn);color:var(--btnInk);font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .btn.alt{background:var(--card);color:var(--cardInk)}
@@ -62,6 +64,9 @@ header .hb .ico{display:none}
 @media(max-width:480px){header h1 .htx{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}header{gap:6px;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}header h1{font-size:19px;gap:7px}header .hb{min-width:40px;padding:0 8px}}
 @media(max-width:374px){header{gap:4px}header .hb{min-width:36px;padding:0 6px}}
 main{padding-bottom:env(safe-area-inset-bottom)}
+/* the bottom bar stays at the bottom of the window, so the main button is in the same place in every turn */
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}main{flex:1 0 auto;display:flex;flex-direction:column}main>*{width:100%}
+#game:not([hidden]){flex:1 0 auto;display:flex;flex-direction:column}#game>*{flex:none}#game>.ctrl{margin-top:auto}#game>.stage{margin-bottom:18px}
 
 /* intro */
 .wrap{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
@@ -236,7 +241,7 @@ button.tc{cursor:pointer}
 @keyframes th{50%{opacity:1}}
 .res{font-weight:700}
 /* a PC has the room: bigger timeline cards while the line is short */
-@media(min-width:1240px){.board>.tl.few{--cw:124px}}
+@media(min-width:1240px),(min-width:700px) and (min-height:1000px){.board>.tl.few{--cw:124px}}
 /* phones: full-width buttons within reach of the thumb, the way out of a decision last */
 @media(max-width:600px){.tl .tc .tt{line-height:1.14;padding:3px 5px 5px}.ctrl .btns{width:100%;gap:8px;order:2}.ctrl .btns .btn{flex:1 1 auto;padding:0 12px;white-space:nowrap}.ctrl .chl{order:1}
 .wnav{gap:8px 10px;padding:10px 0 calc(10px + env(safe-area-inset-bottom))}.wnav .wwarn{flex:1 1 100%}.wnav .btn{flex:1 1 auto;padding:0 18px}.wnav .btn:last-child{flex-grow:3}
@@ -249,10 +254,10 @@ button.tc{cursor:pointer}
 #end{max-width:960px}
 #end h2{font-size:clamp(34px,5vw,52px);color:var(--title);margin-bottom:8px}
 .podium{display:flex;gap:14px;align-items:flex-end;margin:28px 0;height:220px}
-.pod{flex:1;border-radius:14px 14px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:12px 6px;font-weight:700;text-align:center;min-width:0}
+.pod{flex:1;border-radius:var(--rb) var(--rb) 0 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:12px 6px;font-weight:700;text-align:center;min-width:0}
 .pod b{font:var(--nw) 34px var(--num)}
 .pod span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
-.endbtns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.endbtns{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
 
 /* sheets – no browser pop-ups anywhere */
 .ov{position:fixed;inset:0;background:rgba(8,18,28,.62);display:flex;align-items:center;justify-content:center;padding:14px;padding-top:max(14px,env(safe-area-inset-top));padding-bottom:max(14px,env(safe-area-inset-bottom));z-index:50}
@@ -266,7 +271,7 @@ button.tc{cursor:pointer}
 .stylelist{display:grid;gap:10px;margin-top:12px}
 .stylelist button{display:flex;gap:14px;align-items:center;text-align:left;padding:12px 14px;border-radius:var(--rb);border:1.5px solid var(--line);background:transparent;min-height:64px}
 .stylelist button[aria-pressed=true]{border-color:var(--chipOn);box-shadow:inset 0 0 0 2px var(--chipOn)}
-.stylelist .dots{display:flex;gap:4px}.stylelist .dots i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.2)}
+.stylelist .dots{display:flex;gap:4px;flex:none}.stylelist .dots i{flex:none;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.2)}
 .stylelist small{display:block;color:var(--muted)}
 .keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
 .keypad button{min-height:60px;border-radius:var(--rb);border:1.5px solid var(--line);background:var(--field);font:var(--nw) 24px var(--num)}
@@ -348,6 +353,14 @@ textarea#fbcfg{width:100%;min-height:130px;border-radius:10px;border:1.5px solid
 .hi-pp.win{font-weight:800}
 .hi-tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:6px;border:1px solid var(--line);margin-left:8px;vertical-align:1px}
 @media(max-width:640px){.hi-bar{grid-template-columns:1fr auto;gap:4px 10px}.hi-bar .hpb{grid-column:1/-1;order:3}}
+/* an upright iPad has the height for a larger drawn card */
+@media(min-width:700px) and (max-width:900px) and (min-height:1000px){.deckcol .mc{--cw:200px}.dside{max-width:340px}}
+/* a phone held sideways: every line of height counts */
+@media(max-height:500px) and (max-width:1000px){header{padding-top:max(4px,env(safe-area-inset-top));padding-bottom:4px}header h1{font-size:19px}header .hb{min-height:36px;min-width:40px;padding:0 8px;justify-content:center}header .hb .lbx{display:none}header .hb .ico{display:inline-flex}
+#game{padding-top:8px}.ctrl{padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom));min-height:0}.ctrl .who small{display:none}.ctrl .who{flex:1 1 90px}.ctrl .btn{min-height:42px}.players .pchip{padding-top:4px;padding-bottom:4px;min-height:0}.players{margin-bottom:8px}}
+/* table mode (lang.js makes everything else larger): room for the buttons beside the drawn card, chips wrap instead of cutting names */
+html.table .pchip{flex:1 1 255px;max-width:330px}
+@media(min-width:901px){html.table .stage:not(.fug):not(.quis){grid-template-columns:270px minmax(0,1fr)}html.table .deckcol .mc{--cw:min(200px,23.5vh)}html.table .deckcol{gap:8px}html.table .dside{gap:8px;max-width:270px}html.table .acts{max-width:270px}}
 
 /* Quis Sum? – on top of the shared game.css (Ordo Temporum's styles).
    VOICE: game night at the kitchen table – a "Who am I?" card read out clue by clue, answers locked in face down.
@@ -383,6 +396,7 @@ textarea#fbcfg{width:100%;min-height:130px;border-radius:10px;border:1.5px solid
 .ql .qn{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:var(--nw) 14px var(--num);background:var(--k);color:var(--ki)}
 .ql li.off .qn{background:transparent;color:var(--cardMuted);box-shadow:inset 0 0 0 1.5px var(--cardLine)}
 .ql .qt{font-size:15.5px;line-height:1.35}
+@media(min-width:601px){#gCard .ql .qt{font-size:17.5px}#gCard .ql .qx{font-size:15px}}
 .ql .qx{font-weight:600;font-size:14px;letter-spacing:.02em}
 .ql .qp{font:var(--nw) 13px/1 var(--num);font-style:normal;min-width:26px;height:24px;padding:0 6px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--coin) 22%,transparent);box-shadow:inset 0 0 0 1.5px var(--coinRim);color:var(--cardInk)}
 .ql li.off .qp{opacity:.7}
@@ -393,7 +407,7 @@ textarea#fbcfg{width:100%;min-height:130px;border-radius:10px;border:1.5px solid
 .ql.mini .qt{font-size:14.5px}
 
 /* game layout */
-.stage.quis{grid-template-columns:minmax(300px,430px) minmax(0,1fr);gap:20px}
+.stage.quis{grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr);gap:20px}
 .cardcol{display:flex;flex-direction:column;align-items:stretch;gap:8px;position:sticky;top:12px}
 .cardcol .left{font-size:13px;color:var(--muted);font-weight:600;text-align:center;margin:2px 0 0}
 #gCard .qc{cursor:default}
@@ -661,12 +675,18 @@ window.QUIS_RULES_DE = `<h2>So wird gespielt</h2>
     return /^de\b/i.test(l) ? 'de' : 'en';
   };
   let LANG = pick();
+  // texts of the switches further down, which every page shows
+  const SHARED_DE = {
+    'Text and sound': 'Schrift und Ton', 'Table mode': 'Tischmodus', 'Soft sounds': 'Leise Töne',
+    'Bigger text and buttons – for an iPad lying on the table.': 'Größere Schrift und Knöpfe – für ein iPad, das auf dem Tisch liegt.',
+    'When cards are turned, for right and wrong answers and for a win.': 'Beim Aufdecken von Karten, bei richtigen und falschen Antworten und beim Sieg.',
+  };
   const EXACT = new Map(), PATS = [];
   let built = false;
   const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   function build() {
     if (built) return; built = true;
-    const D = window.I18N_DE || {};
+    const D = Object.assign({}, SHARED_DE, window.I18N_DE || {});
     const pats = [];
     for (const [k, v] of Object.entries(D)) {
       if (!/\{\w+(?::\w)?\}/.test(k)) { EXACT.set(k, v); continue; }
@@ -800,6 +820,165 @@ window.QUIS_RULES_DE = `<h2>So wird gespielt</h2>
   const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
   const go = () => { if (LANG === 'de') walk(document.documentElement); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
+
+/* ---- small helpers every page shares (they live here because every page loads this file) ---- */
+(() => {
+  // A slip of the finger: the button in the bottom bar changes its job when tapped ("Lock it in" becomes "Next card"),
+  // so a second tap within 0.4 s would skip the result. It is ignored. Test scripts click faster than people and are let through.
+  let last = -1e4;
+  addEventListener('click', e => {
+    if (!(e.target.closest && e.target.closest('.ctrl .btn')) || (navigator.webdriver && !window.tapGuard)) return;
+    if (e.timeStamp - last < 400) { e.stopImmediatePropagation(); e.preventDefault(); return; }
+    last = e.timeStamp;
+  }, true);
+  // The screen stays on while a game is open, up to ten minutes after the last touch (people think longer than an iPad waits).
+  let lock = null, busy = false, off = 0;
+  const playing = () => ['#game', '#practice.run'].some(q => { const el = document.querySelector(q); return el && !el.hidden && el.getClientRects().length > 0; });
+  const drop = () => { if (lock) lock.release().catch(() => {}); lock = null; };
+  const keep = async () => {
+    clearTimeout(off);
+    if (!navigator.wakeLock || document.visibilityState !== 'visible' || !playing()) return drop();
+    off = setTimeout(drop, 600000);
+    if (lock || busy) return;
+    busy = true;
+    try { lock = await navigator.wakeLock.request('screen'); lock.addEventListener('release', () => { lock = null; }); } catch (e) { lock = null; }
+    busy = false;
+  };
+  addEventListener('pointerup', () => setTimeout(keep, 80));
+  document.addEventListener('visibilitychange', keep);
+})();
+
+/* ---- table mode (bigger text and buttons) and soft sounds: two switches in the Style sheet, kept per device ---- */
+(() => {
+  const get = k => { try { return localStorage.getItem(k) === '1'; } catch (e) { return false; } };
+  const put = (k, v) => { try { localStorage.setItem(k, v ? '1' : '0'); } catch (e) {} };
+
+  /* Table mode: for an iPad lying on the table, read from about 60 cm. The page gets a larger copy of its own style rules
+     (text, sizes and the window widths at which the layout changes), so a tap still lands where it should – unlike with the
+     browser's zoom. Drawings on the maps grow through window.tableK, which the games multiply into their pixel sizes. */
+  const K = Math.min(screen.width, screen.height) < 800 ? 1.18 : 1.3;      // the iPad mini: a smaller step, so it keeps the tablet layout
+  const KEEP = /^(--r|--rs|--rb|--shadow|border.*|outline.*|box-shadow|text-shadow|filter|stroke.*|letter-spacing|text-decoration.*|scroll-.*)$/, TIGHT = /^(padding|margin|gap|row-gap|column-gap|grid-gap)/;
+  const canTable = () => Math.min(screen.width, screen.height) >= 600;   // not on phones, their screens are too small for it
+  const text = n => n <= 0 ? n : n < 20 ? Math.max(n * K, Math.min(K > 1.2 ? 17 : 15.5, n * 1.5)) : n < 40 ? n * Math.max(1.1, K - (n - 20) / 100) : n * 1.1;   // small text grows most
+  const px = (s, f) => s.replace(/(-?\d*\.?\d+)px\b/g, (m, n) => +(f(+n)).toFixed(2) + 'px');
+  const OWN = /(^|[\s,>(])header\b|\.hb\b|\.langsw|\.lang-b|html\.table/;      // the top bar keeps its size, and rules written for table mode say what they mean
+  const split = (css, at) => {      // cuts at a character that isn't inside brackets or quotes
+    const out = []; let depth = 0, q = '', from = 0;
+    for (let i = 0; i < css.length; i++) {
+      const ch = css[i];
+      if (q) { if (ch === q) q = ''; } else if (ch === '"' || ch === "'") q = ch; else if (ch === '(') depth++; else if (ch === ')') depth--; else if (ch === at && !depth) { out.push(css.slice(from, i)); from = i + 1; }
+    }
+    out.push(css.slice(from)); return out;
+  };
+  const decls = css => /(^|;)\s*fill\s*:/.test(css) ? css : split(css, ';').map(d => {      // rules with a fill are for drawings: they grow with tableK
+    const i = d.indexOf(':'), p = d.slice(0, i).trim(), v = d.slice(i + 1);
+    if (i < 0 || KEEP.test(p) || !v.includes('px')) return d;
+    if (p === 'font-size' || p === 'font') return p + ':' + px(v, text);
+    if (TIGHT.test(p)) return p + ':' + px(v, n => Math.abs(n) > 24 ? n * K : n * 1.12);
+    return p + ':' + px(v, n => Math.abs(n) <= 3 ? n : n * K);
+  }).join(';');
+  function bigger(css) {      // a whole style sheet, without its fonts
+    let out = '', i = 0;
+    while (i < css.length) {
+      const a = css.indexOf('{', i); if (a < 0) break;
+      const head = css.slice(i, a).trim(); let d = 1, b = a + 1;
+      while (b < css.length && d) { const ch = css[b++]; if (ch === '{') d++; else if (ch === '}') d--; }
+      const body = css.slice(a + 1, d ? b : b - 1); i = b;
+      if (/^@(media|supports)/.test(head)) out += head.replace(/((?:min|max)-width|min-height)(\s*:\s*)([\d.]+)px/g, (_, k, c, n) => k + c + Math.round(n * K) + 'px') + '{' + bigger(body) + '}';
+      else out += head + '{' + (head[0] === '@' || OWN.test(head) ? body : decls(body)) + '}';
+    }
+    return out;
+  }
+  const root = document.documentElement, FACE = /@font-face\s*\{[^}]*\}/g, copies = new Map();   // <style> -> its larger copy
+  let table = false, faces = null;
+  function sizeAll() {
+    for (const el of document.querySelectorAll('style:not(.tablemode)')) {
+      const t = el.textContent, c = copies.get(el); if (c && c.len === t.length) continue;      // (a page still loading can hand over a style in pieces)
+      if (c) c.el.remove();
+      const f = t.match(FACE); if (f) { if (!faces) { faces = document.createElement('style'); faces.className = 'tablemode'; document.head.prepend(faces); } if (faces.textContent.length < f.join('').length) faces.textContent = f.join(''); }
+      const n = document.createElement('style'); n.className = 'tablemode'; n.textContent = bigger(t.replace(FACE, '').replace(/\/\*[\s\S]*?\*\//g, ''));
+      el.after(n); el.media = 'not all'; copies.set(el, { el: n, len: t.length });
+    }
+  }
+  function setTable(on, tell) {
+    on = !!on && canTable(); if (on === table) return;
+    table = on; window.tableK = on ? K : 1; root.classList.toggle('table', on);
+    if (on) sizeAll(); else { copies.forEach((c, el) => { c.el.remove(); el.media = ''; }); copies.clear(); if (faces) faces.remove(); faces = null; }
+    if (tell) dispatchEvent(new Event('resize'));
+  }
+  window.tableK = 1;
+  const icons = document.createElement('style');       // icons carry their size as an attribute; :where() lets the page's own rules win
+  icons.className = 'tablemode'; icons.textContent = Array.from({ length: 23 }, (_, i) => i + 10).map(n => `:where(html.table svg[width="${n}"]:not(header svg)){width:${Math.round(n * K)}px;height:${Math.round(n * K)}px}`).join('');
+  document.head.appendChild(icons);
+  setTable(get('glob-table'));
+  if (document.readyState === 'loading') {
+    const mo = new MutationObserver(l => { if (table && l.some(m => m.type === 'characterData' || [...m.addedNodes].some(n => n.nodeName === 'STYLE' || (n.parentNode && n.parentNode.nodeName === 'STYLE')))) sizeAll(); });
+    mo.observe(root, { childList: true, subtree: true, characterData: true });
+    document.addEventListener('DOMContentLoaded', () => { mo.disconnect(); if (table) { sizeAll(); dispatchEvent(new Event('resize')); } });
+  }
+
+  /* Sounds: made on the spot, no files. SND(name, wait) with flip, right, wrong or win; silent unless switched on. */
+  let sound = get('glob-sound'), ac = null, bus = null, hiss = null;
+  const audio = () => {
+    if (!ac) {
+      const A = window.AudioContext || window.webkitAudioContext; if (!A) return null;
+      try { if (navigator.audioSession) navigator.audioSession.type = 'ambient'; } catch (e) {}      // iPad: music keeps playing, the silent switch counts
+      ac = new A(); wire(ac);
+    }
+    if (ac.state !== 'running') ac.resume().catch(() => {});
+    return ac;
+  };
+  function wire(c) {
+    bus = c.createGain(); bus.gain.value = 0.75; const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3200; bus.connect(lp); lp.connect(c.destination);
+    hiss = c.createBuffer(1, Math.round(c.sampleRate * 0.16), c.sampleRate); const d = hiss.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  }
+  const note = (c, t, hz, vol, len, type = 'sine') => {
+    const o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.value = hz;
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+    o.connect(g); g.connect(bus); o.start(t); o.stop(t + len + 0.02);
+  };
+  const bell = (c, t, hz, vol, len) => { note(c, t, hz, vol, len); note(c, t, hz * 2, vol * 0.18, len * 0.6); };
+  const PLAY = {
+    flip(c, t) {      // a card turned over: a short rustle that falls in pitch
+      const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = hiss; f.type = 'bandpass'; f.Q.value = 0.9;
+      f.frequency.setValueAtTime(2400, t); f.frequency.exponentialRampToValueAtTime(700, t + 0.12);
+      g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.55, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
+      s.connect(f); f.connect(g); g.connect(bus); s.start(t); s.stop(t + 0.16);
+    },
+    right(c, t) { bell(c, t, 659.26, 0.26, 0.35); bell(c, t + 0.11, 987.77, 0.24, 0.55); },       // two notes up
+    wrong(c, t) { note(c, t, 261.63, 0.3, 0.28, 'triangle'); note(c, t + 0.15, 196, 0.3, 0.42, 'triangle'); },   // two low notes down, no buzzer
+    win(c, t) { [523.25, 659.26, 783.99, 1046.5].forEach((hz, i) => bell(c, t + i * 0.12, hz, 0.22, i === 3 ? 1.1 : 0.5)); bell(c, t + 0.36, 659.26, 0.1, 1.1); },
+  };
+  window.SND = (name, wait = 0) => {
+    if (!sound || !PLAY[name] || document.visibilityState !== 'visible') return;
+    const c = audio(); if (!c) return;
+    (window.SND.log = window.SND.log || []).push(name); if (window.SND.log.length > 60) window.SND.log.shift();
+    if (c.state === 'running') PLAY[name](c, c.currentTime + 0.01 + wait);
+    else setTimeout(() => { if (c.state === 'running') PLAY[name](c, c.currentTime + 0.01); }, 120 + wait * 1000);
+  };
+  window.SND.play = (c, name, t) => { wire(c); PLAY[name](c, t); };      // for the test, into an offline recording
+  addEventListener('pointerup', () => { if (sound) audio(); }, true);      // browsers allow sound only after a touch
+
+  /* the two switches; every Style sheet shows them below the colours */
+  const row = (k, on, a, b) => `<button type="button" class="pref" role="switch" data-pref="${k}" aria-checked="${on}"><span><b>${a}</b><small>${b}</small></span><i aria-hidden="true"></i></button>`;
+  window.prefsHTML = () => `<div class="prefs"><h3>Text and sound</h3>${canTable() ? row('table', table, 'Table mode', 'Bigger text and buttons – for an iPad lying on the table.') : ''}${row('sound', sound, 'Soft sounds', 'When cards are turned, for right and wrong answers and for a win.')}</div>`;
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('[data-pref]'); if (!b) return;
+    const on = b.getAttribute('aria-checked') !== 'true';
+    if (b.dataset.pref === 'table') { put('glob-table', on); setTable(on, true); b.scrollIntoView({ block: 'nearest' }); }
+    else { sound = on; put('glob-sound', on); if (on) window.SND('right'); }
+    b.setAttribute('aria-checked', on);
+  });
+  const st = document.createElement('style');
+  st.textContent = `.prefs{display:grid;gap:10px;margin-top:20px}.prefs h3{margin:0}
+.pref{display:flex;align-items:center;justify-content:space-between;gap:16px;text-align:left;padding:12px 14px;min-height:64px;border-radius:var(--rb,14px);border:1.5px solid var(--line);background:transparent;color:inherit;font:inherit;cursor:pointer}
+.pref b{display:block}.pref small{display:block;color:var(--muted);font-size:14px;line-height:1.35}
+.pref i{flex:none;width:52px;height:30px;border-radius:99px;background:var(--line);position:relative;transition:background .15s}
+.pref i::after{content:"";position:absolute;top:4px;left:4px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:left .15s}
+.pref[aria-checked=true] i{background:var(--chipOn,var(--ctl,#1e4d6b))}.pref[aria-checked=true] i::after{left:26px}
+.pref:focus-visible{outline:3px solid var(--focus,#d9a841);outline-offset:2px}`;
+  document.head.appendChild(st); if (table) sizeAll();
 })();
 </script>
 </head>
@@ -1162,8 +1341,8 @@ const ic = (k, s, sw = 1.9) => `<svg viewBox="0 0 24 24" width="${s}" height="${
 
 /* ---------- styles and player colours (shared with the other games) ---------- */
 const PCS = {
-  med: [{ n: 'Aegean', c: '#2f6690', t: '#fff' }, { n: 'Terracotta', c: '#b0533a', t: '#fff' }, { n: 'Ochre', c: '#d9a841', t: '#2e2208' }, { n: 'Olive', c: '#8f9d4e', t: '#1f240c' }, { n: 'Plum', c: '#9b6a8c', t: '#fff' }, { n: 'Sea glass', c: '#a3cbbf', t: '#12302a' }],
-  night: [{ n: 'Sky', c: '#5f93d6', t: '#0b1626' }, { n: 'Coral', c: '#ec8a6e', t: '#2a0f07' }, { n: 'Sand', c: '#dcb766', t: '#2a2008' }, { n: 'Mint', c: '#6cc6b8', t: '#062420' }, { n: 'Lilac', c: '#a689d6', t: '#1a1230' }, { n: 'Pearl', c: '#e3e7ee', t: '#1a2333' }],
+  med: [{ n: 'Aegean', c: '#2f6690', t: '#fff' }, { n: 'Terracotta', c: '#b0533a', t: '#fff' }, { n: 'Ochre', c: '#d9a841', t: '#2e2208' }, { n: 'Olive', c: '#89964b', t: '#1f240c' }, { n: 'Plum', c: '#9b6a8c', t: '#fff' }, { n: 'Sea glass', c: '#a3cbbf', t: '#12302a' }],
+  night: [{ n: 'Sky', c: '#5f93d6', t: '#0b1626' }, { n: 'Coral', c: '#ec8a6e', t: '#2a0f07' }, { n: 'Sand', c: '#dcb766', t: '#2a2008' }, { n: 'Mint', c: '#6cc6b8', t: '#062420' }, { n: 'Lilac', c: '#c1afed', t: '#1a1230' }, { n: 'Pearl', c: '#e3e7ee', t: '#1a2333' }],
   swiss: [{ n: 'Navy', c: '#1f3a68', t: '#fff' }, { n: 'Rust', c: '#b5562f', t: '#fff' }, { n: 'Mustard', c: '#d6a935', t: '#2a2006' }, { n: 'Teal', c: '#2e8a83', t: '#fff' }, { n: 'Lavender', c: '#9e93c9', t: '#1c1733' }, { n: 'Sky', c: '#9cc3e6', t: '#0f2a44' }],
 };
 const STYLES = [
@@ -1188,6 +1367,7 @@ const pTag = p => p.cpu ? T('CPU · {lv}', { lv: T(LV[p.cpu].n) }) : ONLINE && p
 const think = '<span class="think" aria-hidden="true"><i></i><i></i><i></i></span>';
 const nm = p => esc(S.players[p].name);
 const cluesTxt = n => T(n === 1 ? '1 clue' : '{n} clues', { n });
+const withClues = n => n > 1 && L18.lang === 'de' ? `${n} Hinweisen` : cluesTxt(n);      // German dative: mit 3 Hinweisen
 const ptsTxt = n => T(n === 1 ? '1 point' : '{n} points', { n });
 const andList = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ` ${T('and')} ` + a[a.length - 1];
 
@@ -1230,8 +1410,8 @@ function go(id) { screen = id; showScreen(id); }
 function header() {
   $('header').innerHTML = `<h1 translate="no">${ic('who', 26, 1.8)}<span class="htx">Quis Sum?</span></h1>
     <span class="round" id="hRoom" hidden></span>
-    <a class="hb" id="hGames" href="../" hidden>${ic('back', 16, 2.2)}<span class="lbx">Games</span></a>
-    <button class="hb" id="hStyle">${ic('palette', 16, 2)}<span class="lbx">Style</span></button>
+    <a class="hb" id="hGames" href="../" hidden aria-label="Games">${ic('back', 16, 2.2)}<span class="lbx">Games</span></a>
+    <button class="hb" id="hStyle" aria-label="Style">${ic('palette', 16, 2)}<span class="lbx">Style</span></button>
     <button class="hb" id="hRules" aria-label="Rules"><span class="ico">${ic('help', 18, 2)}</span><span class="lbx">Rules</span></button>
     <button class="hb" id="hHist" aria-label="History"><span class="ico">${ic('clock', 18, 2)}</span><span class="lbx">History</span></button>
     <button class="hb" id="hAll">All people</button>
@@ -1356,9 +1536,11 @@ function startGame() {
 }
 
 /* ---------- the game screen ---------- */
+const person = p => !S.players[p].cpu && mine(p);      // a person on this device (sounds are for people, not for the computer's turns)
+function endSound() { const R = ranked(); if (S.mode === 'solo' ? R[0].v > (S.prevBest || 0) : R.some(r => r.v === R[0].v && person(r.i))) SND('win'); }      // alone: only for a new best
 function render() {
   if (!S) return;
-  if (S.phase === 'end') { if (screen !== 'end') go('end'); renderEnd(); }
+  if (S.phase === 'end') { if (screen !== 'end') { go('end'); endSound(); } renderEnd(); }
   else { if (screen !== 'game') go('game'); renderGame(); }
   cpuKick();
 }
@@ -1412,8 +1594,9 @@ function renderGame() {
   const [who, btns] = ctrlParts(todo);
   $('#gCtrl').innerHTML = `<div class="who">${who}</div><div class="btns">${btns}</div>`;
 
+  if (newAt !== null && UI.lvlKey) SND('flip');
   UI.dealKey = dealKey; UI.lvlKey = lvlKey;
-  if (animRev) { UI.revKey = revKey; announce(); }
+  if (animRev) { UI.revKey = revKey; announce(); SND('flip'); if (P.some((_, p) => person(p))) SND(rv.won.some(person) ? 'right' : 'wrong', 0.45); }
 }
 const cardCountTxt = () => T('Person {n} of {t}', { n: S.round, t: S.target });
 function chipStatus(i) {
@@ -1434,7 +1617,7 @@ function boardBody(todo) {
   if (S.phase === 'judge') return `<div class="judge"><p class="hint">${esc(T('{a} has said the answer. Here it is – was it right?', { a: P[S.say.p].name }))}</p><div class="jname" translate="no">${esc(pN(PEOPLE[S.card]))}</div></div>`;
   return `<div class="results">${S.order.map(p => {
     const a = S.a[p];
-    const sub = a ? T('locked in with {n}', { n: cluesTxt(a.lvl) }) : S.ready.includes(p) ? T('waiting for the next clue') : T('still in');
+    const sub = a ? T('locked in with {n}', { n: withClues(a.lvl) }) : S.ready.includes(p) ? T('waiting for the next clue') : T('still in');
     return row(p, esc(sub), a ? `<span class="rp ok">${ic('check', 18, 2.6)}</span>` : '', a ? 'out' : '');
   }).join('')}</div>${S.mode === 'solo' ? '' : `<p class="hint" style="margin-top:10px">${esc(T('One answer each. Answers stay secret until the card is revealed.'))}</p>`}`;
 }
@@ -1444,7 +1627,7 @@ function resultsHTML() {
   return `<div class="results">${rows.map(r => {
     let sub, right;
     if (r.none) sub = T('no answer');
-    else if (r.said) sub = T(r.ok ? 'said it – right, with {n}' : 'said it – wrong, with {n}', { n: cluesTxt(r.lvl) });
+    else if (r.said) sub = T(r.ok ? 'said it – right, with {n}' : 'said it – wrong, with {n}', { n: withClues(r.lvl) });
     else sub = `${pN(PEOPLE[r.id])} · ${cluesTxt(r.lvl)}`;
     right = r.none ? '<span class="rp"><b>–</b></span>' : `<span class="rp ${r.ok ? '' : 'bad'}"><b>${r.ok ? '+' + r.pts : ic('x', 18, 2.6)}</b></span>`;
     return row(r.p, esc(sub), right, rv.won.includes(r.p) ? 'won' : !r.none && !r.ok ? 'out' : '');
@@ -1477,7 +1660,7 @@ function ctrlParts(todo) {
 function resultLine() {
   const P = S.players, rv = S.res, ok = s => `<span class="ok">${esc(s)}</span>`, bad = s => `<span class="bad">${esc(s)}</span>`;
   const right = rv.rows.filter(r => r.ok);
-  if (S.mode === 'solo') return right.length ? ok(T('Right with {n} – {p}.', { n: cluesTxt(right[0].lvl), p: ptsTxt(right[0].pts) })) : bad(T('Not this time.'));
+  if (S.mode === 'solo') return right.length ? ok(T('Right with {n} – {p}.', { n: withClues(right[0].lvl), p: ptsTxt(right[0].pts) })) : bad(T('Not this time.'));
   if (!right.length) return bad(T('Nobody got it.'));
   const best = Math.max(...right.map(r => r.pts));
   return ok(T(right.length === 1 ? '{a} got it – {p}.' : '{a} got it.', { a: andList(right.map(r => P[r.p].name)), p: ptsTxt(best) }));
@@ -1565,7 +1748,7 @@ function openAnswer(p) {
 function openStyle() {
   sheetRender = () => {
     openSheet(`<button class="btn ghost x">Close</button><h2>Style</h2><p class="hint">Your choice is shared with the other games on this device.</p>
-      <div class="stylelist">${STYLES.map(([k, n, d, sw]) => `<button data-pal="${k}" aria-pressed="${k === PAL}"><span class="dots">${sw.map(c => `<i style="background:${c}"></i>`).join('')}</span><span><b>${n}</b><small>${d}</small></span></button>`).join('')}</div>`, { narrow: true });
+      <div class="stylelist">${STYLES.map(([k, n, d, sw]) => `<button data-pal="${k}" aria-pressed="${k === PAL}"><span class="dots">${sw.map(c => `<i style="background:${c}"></i>`).join('')}</span><span><b>${n}</b><small>${d}</small></span></button>`).join('')}</div>${prefsHTML()}`, { narrow: true });
     $('#sheet').querySelector('.stylelist').onclick = e => { const b = e.target.closest('[data-pal]'); if (b) setPal(b.dataset.pal, true); };
   };
   sheetRender();
@@ -1656,9 +1839,9 @@ function renderEnd() {
   const log = `<div class="hi-wrap"><table class="hi-table logt" translate="no"><thead><tr><th class="num">#</th><th>${esc(T('Person'))}</th>${P.map(p => `<th class="num"><span class="sw sm" style="background:${pcol(p).c}"></span> ${esc(p.name)}</th>`).join('')}</tr></thead>
     <tbody>${S.log.map((l, i) => { const c = PEOPLE[l.c]; return `<tr><td class="num">${i + 1}</td><td><button class="linkb" data-card="${l.c}">${esc(pN(c))}</button><br><small>${esc(lifeTxt(c))}</small></td>${P.map((_, p) => cell(l, p, i)).join('')}</tr>`; }).join('')}</tbody></table></div>`;
   $('#end').innerHTML = `<h2 translate="no">${esc(h)}</h2><p class="lead" translate="no">${esc(sub)}</p>${saved}${pod}
-    <div class="panel"><p class="lbl">Card by card <small>(points – small number: clues)</small></p>${log}</div>
     <div class="endbtns">${canRestart ? `<button class="btn big" id="eAgain">Play again</button><button class="btn big ghost" id="eSetup">Change settings</button>` : '<p class="hint">The host can start a new game.</p>'}
-      <button class="btn big ghost" id="eHome">${ONLINE ? (ONLINE.host ? 'End online game' : 'Leave') : 'Start screen'}</button></div>`;
+      <button class="btn big ghost" id="eHome">${ONLINE ? (ONLINE.host ? 'End online game' : 'Leave') : 'Start screen'}</button></div>
+    <div class="panel"><p class="lbl">Card by card <small>(points – small number: clues)</small></p>${log}</div>`;
   $('#end').onclick = e => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.card !== undefined) return openCard(+b.dataset.card);
