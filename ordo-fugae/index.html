@@ -369,7 +369,7 @@ textarea#fbcfg{width:100%;min-height:130px;border-radius:10px;border:1.5px solid
 #game{padding-top:8px}.ctrl{padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom));min-height:0}.ctrl .who small{display:none}.ctrl .who{flex:1 1 90px}.ctrl .btn{min-height:42px}.players .pchip{padding-top:4px;padding-bottom:4px;min-height:0}.players{margin-bottom:8px}}
 /* table mode (lang.js makes everything else larger): room for the buttons beside the drawn card, chips wrap instead of cutting names */
 html.table .pchip{flex:1 1 255px;max-width:330px}
-@media(min-width:901px){html.table .stage:not(.fug):not(.quis){grid-template-columns:270px minmax(0,1fr)}html.table .deckcol .mc{--cw:min(200px,23.5vh)}html.table .deckcol{gap:8px}html.table .dside{gap:8px;max-width:270px}html.table .acts{max-width:270px}}
+@media(min-width:901px){html.table .stage:not(.fug):not(.quis):not(.fin){grid-template-columns:270px minmax(0,1fr)}html.table .deckcol .mc{--cw:min(200px,23.5vh)}html.table .deckcol{gap:8px}html.table .dside{gap:8px;max-width:270px}html.table .acts{max-width:270px}}
 
 /* design review, 1 Jan 2027, evening */
 /* nothing shows through behind the clock and the camera when a page scrolls */
@@ -447,6 +447,36 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 /* Ordo Temporum alone: the year button has the row to itself, so it keeps its long name */
 @media(max-width:600px){.stage.tmp .dside>.guess:only-child .wl,.stage.tmp .acts>.guess:only-child .wl{display:inline}.stage.tmp .dside>.guess:only-child .wk,.stage.tmp .acts>.guess:only-child .wk{display:none}}
 
+/* the reveal as a short moment (moment.js): the finished round is drawn, and this hides what isn't due yet */
+.mo-on .ctrl>:not(.mo){visibility:hidden}
+.mo-on .rrow[data-mp]:not(.on),.mo-on :is(.rkey,.rplay,.fact,.olist,.stage .hint){visibility:hidden}
+.mo-on:not(.mo-ans) :is(.bhead h3,.bhead .meta,.mapnote,.om .yplate,.om .omn,.rc-best){visibility:hidden}
+.mo-on .ov-lines line[data-mp]:not(.on),.mo-on .pin[data-mp]:not(.on) .kl,.mo-on .rtp[data-mp]:not(.on){opacity:0}
+.mo-on:not(.mo-ans) :is(.target,.ov-hint,.bestp){opacity:0}
+.mo-on .pin .mpin{animation:pindrop .34s cubic-bezier(.2,.9,.3,1.3) both;animation-delay:calc(var(--i,0)*110ms + 60ms)}
+.mo-on .pin.on .kl{transition:opacity .2s}.mo-on .rtp.on,.mo-ans .bestp{transition:opacity .25s} /* only when they appear: nothing may fade out at the start */
+.mo-ans .target{transition:opacity .15s}.mo-ans .rrow.on{animation:mrow .25s ease-out}
+.mo-on .pchip.mnew{animation:mtile .3s ease-out}
+@keyframes mrow{from{opacity:0;transform:translateY(6px)}}
+@keyframes mtile{40%{transform:scale(1.045)}}
+/* the stage is the bar at the bottom, so nothing covers the map and nothing jumps */
+.mo{position:absolute;inset:0;z-index:2;container-type:size;cursor:pointer;color:var(--ink)}
+.mf{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:4px 20px;flex-wrap:wrap;text-align:center;padding:6px max(16px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));animation:mpop .22s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes mpop{from{opacity:0;transform:scale(.94)}}
+.mq,.ml{font:var(--dw) calc(25px*var(--z,1))/1.12 var(--display);text-wrap:balance;overflow-wrap:anywhere}.ml.lg,.mq.lg{font-size:calc(21px*var(--z,1))}
+.mb{font:var(--nw) calc(34px*var(--z,1))/1 var(--num);font-variant-numeric:tabular-nums;letter-spacing:-.03em;white-space:nowrap}.mb small{font-size:.5em;letter-spacing:0;margin-left:.3em}
+.ms{font-weight:600;font-size:calc(15px*var(--z,1));line-height:1.25}.mn{font-weight:700;font-size:calc(17px*var(--z,1))}
+.mc1{display:inline-flex;align-items:center;gap:14px;background:var(--pc);color:var(--pt);border-radius:var(--rb);padding:7px 18px;max-width:100%}.mc1 .mn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mf.win{background:var(--pc);color:var(--pt);border-radius:var(--rb) var(--rb) 0 0;animation:mrise .32s cubic-bezier(.2,.9,.3,1)}.mf.win.tie{background:var(--ok);color:var(--okInk)}.mf.win.none{background:var(--panel);color:var(--ink)}
+@keyframes mrise{from{transform:translateY(60%);opacity:.2}}
+.mskip{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:calc(8px + env(safe-area-inset-bottom));font-size:13px;font-weight:600;color:var(--muted)}
+@container (min-height:112px) and (max-width:600px){
+  .mf{flex-direction:column;flex-wrap:nowrap;gap:7px}.mq,.ml{font-size:calc(29px*var(--z,1))}.ml.lg,.mq.lg{font-size:calc(23px*var(--z,1))}.mb{font-size:calc(50px*var(--z,1))}.ms{font-size:calc(16px*var(--z,1))}
+  .mc1{flex-direction:column;gap:3px;padding:9px 28px 10px}.mn{font-size:calc(17px*var(--z,1))}.mf.one .mb{font-size:calc(40px*var(--z,1))}.mf.one .mb+.ms{font-size:calc(14.5px*var(--z,1))}.mc1.txt .ms{font:var(--dw) calc(25px*var(--z,1))/1.1 var(--display);text-wrap:balance}.mc1.txt .ms.lg{font-size:calc(19px*var(--z,1))}.mc1:has(.mb+.ms){gap:1px;padding-block:7px 8px}.mc1:has(.mb+.ms) .mb{font-size:calc(36px*var(--z,1))}.mf.win{inset:-16px 0 0;border-radius:calc(var(--r)*1.3) calc(var(--r)*1.3) 0 0}
+  .mskip{right:0;left:0;text-align:center;bottom:max(7px,calc(env(safe-area-inset-bottom) - 2px))}.mf:not(.win){padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+}
+@container (max-width:600px) and (min-height:112px) and (max-height:150px){.mb{font-size:calc(42px*var(--z,1))}.mf.one .mb,.mc1:has(.mb+.ms) .mb{font-size:calc(30px*var(--z,1))}.mc1{padding:5px 22px 6px}.mc1.txt .ms{font-size:calc(21px*var(--z,1))}.mq,.ml{font-size:calc(25px*var(--z,1))}.ms{font-size:calc(14.5px*var(--z,1))}}
+@container (max-height:64px){.mq,.ml,.ml.lg,.mq.lg{font-size:calc(19px*var(--z,1))}.mb{font-size:calc(25px*var(--z,1))}.mc1{padding:4px 14px}.ms{font-size:calc(13.5px*var(--z,1))}.mn{font-size:calc(15px*var(--z,1))}.mskip{font-size:12px}}
 /* Ordo Locorum – on top of the shared game.css (Ordo Temporum's styles).
    VOICE: game night at the kitchen table – a printed map board with coloured pins.
    IDEA: the event card beside a big world map; everyone pins the place and names the year, then all pins are revealed.
@@ -586,6 +616,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 @media(max-width:600px){.stage.loc .mc.loc .bk .yr .ca{margin-bottom:1px}.stage.loc .mc.loc .bk .yr{font-size:32px;margin-top:6px}.stage.loc .mc.loc .bk .tt{padding-bottom:6px}}
 @media(max-width:600px) and (max-height:740px){.stage.loc .mc.loc .bk .yr{font-size:24px;margin-top:3px}}
 .mc.loc .bk .tt{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+@media(min-width:901px){html.table .deckcol .mc.loc .fx{display:none}html.table .pbar>.pchip{max-width:none}}
 
 /* Ordo Fugae – on top of game.css (Ordo Temporum) and locorum.css (the map board of Ordo Locorum).
    VOICE: game night at the kitchen table – a travel board with pawns, dashed ferry lines and a case file of clues.
@@ -947,6 +978,10 @@ window.I18N_DE = Object.assign(window.I18N_DE || {}, {
   'Plan the shortest route': 'Plant die kürzeste Route', '{a} of {b} locked in': '{a} von {b} festgelegt',
   '{c} isn’t a neighbour of {d}.': '{c} und {d} sind keine Nachbarn.',
   'Pass the device to {n}': 'Gib das Gerät an {n}', 'The others look away – your route stays secret until everyone is done.': 'Die anderen schauen weg – deine Route bleibt geheim, bis alle fertig sind.',
+  // the moment of the reveal
+  'Tap to skip': 'Tippen zum Überspringen', 'And here it is …': 'Und hier ist es …', 'Two': 'Zwei', 'Three': 'Drei', 'Four': 'Vier', 'Five': 'Fünf', 'Six': 'Sechs',
+  '{n} routes. Which one is the shortest?': '{n} Routen. Welche ist die kürzeste?', 'The shortest route': 'Die kürzeste Route', 'leg': 'Etappe', 'You found the shortest route': 'Du hast die kürzeste Route gefunden',
+  '{a} has found the shortest route': '{a} hat die kürzeste Route gefunden', '{a} have found the shortest route': '{a} haben die kürzeste Route gefunden',
   'found the shortest route.': 'haben die kürzeste Route gefunden.', 'found the shortest route!': 'hat die kürzeste Route gefunden!', 'Nobody found the shortest route.': 'Niemand hat die kürzeste Route gefunden.',
   '{n} legs were enough.': '{n} Etappen hätten gereicht.', 'Next card': 'Nächste Karte', 'Everyone plans in secret.': 'Alle planen geheim.',
   'From {a} to {b}': '{a} → {b}', '{n}, from {a} to {b}': '{n}: {a} → {b}',
@@ -1438,6 +1473,88 @@ const store = {
   set(k, v) { try { localStorage.setItem(NS + k, JSON.stringify(v)); } catch (e) {} },
   del(k) { try { localStorage.removeItem(NS + k); } catch (e) {} },
 };
+/* ---------- the reveal as a short moment ----------
+   First what everybody guessed, then the answer, then how good the guesses were (the worst first), then the winner in their colour:
+   about three seconds, and one tap ends it. Shared by Ubi Est?, Ordo Locorum, Ordo Finium, Ordo Fugae (route race) and Quis Sum?.
+   The game draws the finished round as always and then calls run(); CSS (moment.css) hides what isn't due yet, done() draws the round again.
+     key    one per round                     root   #game
+     ask    the line at the start             chip   (p, before) => a player's tile, before or after this round
+     pre    steps before the answer           ans    { line, big, unit, sub, f }
+     rows   steps after it (worst first)      win    { line, big, unit, sub, ps } – ps: the winners, [] = nobody
+     a step: { p, big, unit, sub, f }         p = player number; f = what else happens then */
+const MOMENT = (() => {
+  let on = null, timers = [], swallow = -1e4, down = null;
+  const root = () => document.querySelector('#game'), slow = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clampMs = (all, n, lo, hi) => Math.min(hi, Math.max(lo, all / Math.max(1, n)));
+  const unitOf = (big, unit) => big ? `<b class="mb">${esc(big)}${unit ? `<small>${esc(unit)}</small>` : ''}</b>` : '';
+  const line = (s, cls = 'ml') => s ? `<span class="${cls}${s.length > 30 ? ' lg' : ''}">${esc(s)}</span>` : '';
+  function face(html, cls = '', style = '') {
+    const m = document.querySelector('#gMo'); if (!m) return;
+    m.innerHTML = `<div class="mf ${cls}" style="${style}">${html}</div>${cls.includes('win') ? '' : `<span class="mskip">${esc(L18.t('Tap to skip'))}</span>`}`;
+    fit(m);
+  }
+  // long names on a small bar: everything gets smaller until it fits; the hint makes way
+  function fit(m) {
+    const f = m.firstElementChild, sk = m.querySelector('.mskip'), cs = getComputedStyle(f), px = k => parseFloat(cs[k]) || 0, kids = () => [...f.children].map(e => e.getBoundingClientRect());
+    const over = () => { const b = f.getBoundingClientRect(), K = kids(); return K.some(q => q.top < b.top + 5 || q.bottom > b.bottom - px('paddingBottom') + 1 || q.left < b.left + 8 || q.right > b.right - 8) || [...f.querySelectorAll('.ml,.mq,.ms,.mb')].some(e => e.scrollWidth > e.clientWidth + 1 && e.clientWidth > 0); };
+    f.style.animation = 'none';      // measured at its full size, not while it grows
+    for (let z = 1; z > 0.58 && over(); z -= 0.06) f.style.setProperty('--z', (z - 0.06).toFixed(2));
+    if (sk) { const s = sk.getBoundingClientRect(); if (kids().some(q => q.left < s.right + 6 && q.right > s.left - 6 && q.top < s.bottom - 2 && q.bottom > s.top + 2)) sk.remove(); }
+    f.style.animation = '';
+  }
+  const tile = (p, before) => { const el = document.querySelector(`#game .pchip[data-peek="${p}"]`); if (!el) return; el.outerHTML = on.chip(p, before); if (!before) { const e = document.querySelector(`#game .pchip[data-peek="${p}"]`); if (e) e.classList.add('mnew'); } };
+  // a player's result appears: tile, row in the list, pin label and line to the answer
+  function show(p) {
+    if (on.shown.has(p)) return; on.shown.add(p); tile(p, false);
+    document.querySelectorAll(`#game [data-mp="${p}"]`).forEach(el => { el.classList.add('on'); if (el.tagName === 'line') grow(el); });
+  }
+  function grow(l) {
+    const [x1, y1, x2, y2] = ['x1', 'y1', 'x2', 'y2'].map(k => +l.getAttribute(k)), t0 = performance.now(), d = on.one * 0.7;
+    const f = t => { const q = Math.min(1, Math.max(0, (t - t0) / d)), e = 1 - (1 - q) ** 3; l.setAttribute('x2', x1 + (x2 - x1) * e); l.setAttribute('y2', y1 + (y2 - y1) * e); if (q < 1 && l.isConnected) requestAnimationFrame(f); };
+    f(t0);
+  }
+  const step = s => { const c = on.col(s.p); face(`<span class="mc1${s.big ? '' : ' txt'}">${line(on.name(s.p), 'mn')}${unitOf(s.big, s.unit)}${line(s.sub, 'ms')}</span>`, 'one', `--pc:${c.c};--pt:${c.t}`); };
+  const soon = v => document.querySelectorAll('#game .results').forEach(r => r.classList.toggle('soon', v));      // the list of results takes its room only from the answer on
+  function run(o) {
+    if (slow || !document.querySelector('#gCtrl')) return false;
+    stop(); on = Object.assign({ shown: new Set(), pre: [], rows: [] }, o);
+    const n = on.n, solo = n === 1, before = clampMs(1800, on.pre.length, 340, 640); on.one = clampMs(1500, on.rows.length, 300, 560);
+    const g = root(); g.classList.add('mo-on'); g.classList.remove('mo-ans'); soon(true);
+    document.querySelector('#gCtrl').insertAdjacentHTML('beforeend', '<div class="mo" id="gMo" translate="no" aria-hidden="true"></div>');
+    for (let p = 0; p < n; p++) tile(p, true);
+    face(line(on.ask, 'mq'));
+    let t = solo ? 650 : 950; const at = (ms, f) => { timers.push(setTimeout(() => { if (on) f(); }, ms)); };
+    if (on.first) on.first();
+    for (const s of on.pre) { at(t, () => { step(s); if (s.f) s.f(); }); t += before; }
+    at(t, () => { const a = on.ans; g.classList.add('mo-ans'); soon(false); SND('flip'); face(line(a.line) + unitOf(a.big, a.unit) + line(a.sub, 'ms'), 'ans'); if (a.f) a.f(); }); t += solo ? 700 : 850;
+    for (const s of on.rows) { at(t, () => { step(s); show(s.p); if (s.f) s.f(); }); t += on.one; }
+    at(t, () => {
+      const w = on.win, c = w.ps.length === 1 ? on.col(w.ps[0]) : null; for (let p = 0; p < n; p++) show(p);
+      face(line(w.line) + unitOf(w.big, w.unit) + line(w.sub, 'ms'), `win ${c ? '' : w.ps.length ? 'tie' : 'none'}`, c ? `--pc:${c.c};--pt:${c.t}` : '');
+      on.said = true; if (w.f) w.f();
+    }); t += solo ? 1300 : 1700;
+    at(t, end);
+    return true;
+  }
+  // over without drawing: another round has begun, or the game was left
+  function stop() { timers.forEach(clearTimeout); timers = []; if (!on) return; on = null; const g = root(); if (g) g.classList.remove('mo-on', 'mo-ans'); const m = document.querySelector('#gMo'); if (m) m.remove(); }
+  function end() { const d = on; if (!d) return; stop(); if (!d.said && d.win.f) d.win.f(); d.done(); }
+  const live = () => { if (on && (!root() || root().hidden)) stop(); return !!on; };      // the game can end meanwhile (online)
+  // one tap anywhere ends it and does nothing else; only the menu, the top bar and an open sheet get their tap
+  const through = t => !!(t && t.closest && t.closest('header,#mBtn,#ov'));
+  addEventListener('pointerdown', e => { down = live() && !down ? { id: e.pointerId, x: e.clientX, y: e.clientY } : null; }, true);
+  addEventListener('pointerup', e => { const d = down; down = null; if (!on || !d || d.id !== e.pointerId || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 12) return; if (!through(e.target)) swallow = e.timeStamp; end(); }, true);
+  addEventListener('click', e => {
+    if (e.detail === 0 && live()) { const t = through(e.target); end(); if (t) return; e.stopImmediatePropagation(); e.preventDefault(); return; }      // keyboard or a screen reader
+    if (e.timeStamp - swallow < 400 && !through(e.target)) { e.stopImmediatePropagation(); e.preventDefault(); }
+  }, true);
+  addEventListener('keydown', e => { if (live() && ['Enter', ' ', 'Escape'].includes(e.key) && !through(e.target)) { e.preventDefault(); e.stopImmediatePropagation(); end(); } }, true);
+  const list = l => l.length < 2 ? String(l[0] ?? '') : `${l.slice(0, -1).join(', ')} ${L18.t('and')} ${l[l.length - 1]}`;      // “Ana, Ben and Chloé”
+  const word = n => L18.t(['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'][n]);
+  window.__momFit = fit;      // for the test
+  return { list, word, run, stop, end, get on() { return !!on; }, busy(key) { if (!on) return false; if (on.key === key) return true; stop(); return false; } };
+})();
+
 const MAP = JSON.parse(document.getElementById('mdata').textContent);    // projection and paths of the board
 const NET = JSON.parse(document.getElementById('ndata').textContent);    // countries, sea crossings, hub airports
 const FL = JSON.parse(document.getElementById('fdata').textContent);     // flag sprite layout
@@ -2616,7 +2733,9 @@ const pTag = p => p.cpu ? `CPU · ${T(LV[p.cpu].n)}` : ONLINE && p.dev !== ONLIN
 const think = '<span class="think" aria-hidden="true"><i></i><i></i><i></i></span>';
 const optLabel = l => l.t === 'f' && NET.hubs[l.to] ? `${cn(l.to)} · ${hubN(l.to)}` : cn(l.to);
 
+const momKey = () => `${S.gid}:${S.ci}`;
 function renderGame() {
+  if (MOMENT.busy(S.kind === 'route' && S.phase === 'reveal' ? momKey() : null)) return;
   ensureLayout();
   if (S.kind === 'chase') renderChase(); else renderRoute();
   fitMap();
@@ -2647,7 +2766,7 @@ function renderChase() {
       const now = (isF && ['hide', 'fmove', 'fclue'].includes(S.phase)) || (S.phase === 'hunt' && S.pawns[S.turn] && S.pawns[S.turn].own === i) || lead === i;
       const cut = s => { const [a, ...b] = s.split(' · '); return b.length ? `<i class="rw">${esc(a)} · </i>${esc(b.join(' · '))}` : esc(s); };      // phones with three in a row: “pawns 1, 3” is enough
       const role = isF ? `<small class="rl"><i class="rw">${esc(T('Fugitive'))} · </i>${ic('fly', 12, 2.2)} ${S.ffly}</small>` : `<small class="rl">${cut(!myPawns.length ? T('Hunter · sits out') : myPawns.length === 1 ? T('Hunter · pawn {n}', { n: myPawns[0][1] + 1 }) : T('Hunter · pawns {n}', { n: myPawns.map(x => x[1] + 1).join(', ') }))}</small>`;
-      return `<button class="pchip ${now ? 'now' : ''} ${isF ? 'isfug' : ''}" data-peek="${i}" style="--pc:${pcol(p).c}">${isF ? `<span class="sw fsw" style="background:${pcol(p).c};color:${pcol(p).t}">${ic('hide', 18, 2)}</span>` : swHTML(p)}<span class="nm"><span translate="no">${esc(p.name)}</span>${role}${pTag(p) ? `<small>${pTag(p)}</small>` : ''}</span>${S.role === 'turns' ? `<span class="cnt">${p.pts}<small> ${esc(T('pts'))}</small></span>` : ''}</button>`;
+      return `<button class="pchip ${now ? 'now' : ''} ${isF ? 'isfug' : ''}" data-peek="${i}" style="--pc:${pcol(p).c};--pt:${pcol(p).t}">${isF ? `<span class="sw fsw" style="background:${pcol(p).c};color:${pcol(p).t}">${ic('hide', 18, 2)}</span>` : swHTML(p)}<span class="nm"><span translate="no">${esc(p.name)}</span>${role}${pTag(p) ? `<small>${pTag(p)}</small>` : ''}</span>${S.role === 'turns' ? `<span class="cnt">${p.pts}<small> ${esc(T('pts'))}</small></span>` : ''}</button>`;
     }).join('');
 
   // the case file
@@ -2814,11 +2933,12 @@ function renderRoute() {
   $('#game .stage').classList.remove('sidefirst');
   const a = rv ? null : actor(), cover = needsCover(a), r = a && !cover ? routeDraft(a.p) : null;
   const opts = cover ? [] : options(a);
-  $('#gPbar').innerHTML = P.map((p, i) => {
-    const row = rv && rv.rows[i], done = !rv && S.done.includes(i);
-    const status = rv ? `+${row.pts}` : done ? ic('check', 16, 2.6) : '';
-    return `<button class="pchip ${a && a.p === i && !cover ? 'now' : ''} ${rv && row.d === 0 ? 'won' : ''}" data-peek="${i}" style="--pc:${pcol(p).c}">${swHTML(p)}<span class="nm"><span translate="no">${esc(p.name)}</span>${pTag(p) ? `<small>${pTag(p)}</small>` : ''}</span><span class="cnt">${p.pts}<small>${solo ? ` / ${(S.ci + 1) * 5}` : ''}</small></span>${status ? `<span class="st ${rv ? 'rp' : 'ok'}">${status}</span>` : ''}</button>`;
-  }).join('');
+  const chip = (i, before) => {      // before: as it was before this card (for the moment of the reveal)
+    const row = rv && !before ? rv.rows[i] : null, p = rv && before ? Object.assign({}, P[i], { pts: P[i].pts - rv.rows[i].pts }) : P[i], done = !rv && S.done.includes(i);
+    const status = row ? `+${row.pts}` : done ? ic('check', 16, 2.6) : '';
+    return `<button class="pchip ${a && a.p === i && !cover ? 'now' : ''} ${row && row.d === 0 ? 'won' : ''}" data-peek="${i}" style="--pc:${pcol(p).c};--pt:${pcol(p).t}">${swHTML(p)}<span class="nm"><span translate="no">${esc(p.name)}</span>${pTag(p) ? `<small>${pTag(p)}</small>` : ''}</span><span class="cnt">${p.pts}<small>${solo ? ` / ${(S.ci + 1) * 5}` : ''}</small></span>${status ? `<span class="st ${rv ? 'rp' : 'ok'}">${status}</span>` : ''}</button>`;
+  };
+  $('#gPbar').innerHTML = P.map((_, i) => chip(i)).join('');
   const kindTxt = card.o ? T('Overland – borders and ferries') : T('Flights allowed');
   let side = `<div class="rcard" translate="no"><div class="band">${ic('route', 18, 2)}<span>${esc(T('Route card {a} of {b}', { a: S.ci + 1, b: S.cards.length }))}</span></div>
     <div class="rc-end">${flg(card.a)}<span><small>${esc(T('From'))}</small><b>${esc(cn(card.a))}</b></span></div>
@@ -2830,7 +2950,7 @@ function renderRoute() {
     side += `<div class="myroute"><p class="lbl">${esc(T('Your route'))} <small>· ${esc(legsN === 1 ? T('1 leg') : T('{n} legs', { n: legsN }))}</small></p><ol class="rlist" translate="no">${r.map((k, i) => `<li>${i ? `<span class="tr">${trIcon(legOf(g, r[i - 1], k).t, 13)}</span>` : ''}<span>${esc(cn(k))}</span></li>`).join('')}</ol>
       <div class="rbtns"><button class="btn ghost" id="rUndo" ${r.length < 2 ? 'disabled' : ''}>${ic('undo', 16, 2)}<span>${esc(T('Undo'))}</span></button><button class="btn ghost" id="rClear" ${r.length < 2 ? 'disabled' : ''}>${esc(T('Clear'))}</button></div></div>`;
   }
-  if (rv) side += `<div class="results" translate="no">${rv.rows.slice().sort((x, y) => y.pts - x.pts || (x.legs ?? 99) - (y.legs ?? 99)).map(x => { const p = P[x.p]; return `<div class="rrow ${x.d === 0 ? 'won' : ''}" style="--pc:${pcol(p).c}">${swHTML(p)}<span class="nm">${esc(p.name)}<small>${esc(x.gave ? T('gave up') : x.none ? T('no route') : x.d === 0 ? T('{n} legs · shortest!', { n: x.legs }) : T('{n} legs · {d} more', { n: x.legs, d: x.d }))}</small></span><span class="rp"><b>${x.pts}</b></span></div>`; }).join('')}</div>`;
+  if (rv) side += `<div class="results" translate="no">${rv.rows.slice().sort((x, y) => y.pts - x.pts || (x.legs ?? 99) - (y.legs ?? 99)).map(x => { const p = P[x.p]; return `<div class="rrow ${x.d === 0 ? 'won' : ''}" data-mp="${x.p}" style="--pc:${pcol(p).c}">${swHTML(p)}<span class="nm">${esc(p.name)}<small>${esc(x.gave ? T('gave up') : x.none ? T('no route') : x.d === 0 ? T('{n} legs · shortest!', { n: x.legs }) : T('{n} legs · {d} more', { n: x.legs, d: x.d }))}</small></span><span class="rp"><b>${x.pts}</b></span></div>`; }).join('')}</div>`;
   $('#gSide').innerHTML = side;
   const head = $('#gHead');
   head.innerHTML = rv ? `<h3>${esc(T('The routes'))}</h3><span class="meta">${esc(T('Dashed: a shortest route'))}</span>`
@@ -2844,7 +2964,7 @@ function renderRoute() {
   let legsSvg = '';
   if (rv) {
     legsSvg += `<path class="bestp" d="${routeD(rv.path)}"/>`;
-    S.players.forEach((p, i) => { const rr = S.routes[i]; if (rr) legsSvg += `<path class="rtp" style="--pc:${pcol(p).c}" d="${routeD(rr)}"/>`; });
+    S.players.forEach((p, i) => { const rr = S.routes[i]; if (rr) legsSvg += `<path class="rtp" data-mp="${i}" style="--pc:${pcol(p).c}" d="${routeD(rr)}"/>`; });
   } else if (r) {
     if (r.length > 1) legsSvg += `<path class="rtp mine" style="--pc:${pcol(P[a.p]).c}" d="${routeD(r)}"/>`;
     const last = r[r.length - 1];
@@ -2893,7 +3013,25 @@ function renderRoute() {
     if (ONLINE && ONLINE.host && S.done.length && waiting.some(p => !p.cpu)) btns = `<button class="btn ghost" id="cReveal">${esc(T('Reveal now'))}</button>`;
   }
   $('#gCtrl').innerHTML = `<div class="who">${who}</div><div class="btns">${btns}</div>`;
-  if (rv && UI.overAnn !== 'r' + S.ci) { UI.overAnn = 'r' + S.ci; announce(); SND('flip'); const own = rv.rows.filter(r => person(r.p)); if (own.length) SND(own.some(r => r.legs === rv.best) ? 'right' : own.some(r => r.legs != null) ? '' : 'wrong', 0.4); }
+  if (rv && UI.overAnn !== 'r' + S.ci) { UI.overAnn = 'r' + S.ci;
+    const heard = w => { announce(); const own = rv.rows.filter(r => person(r.p)); if (own.length) SND(own.some(r => r.legs === rv.best) ? 'right' : own.some(r => r.legs != null) ? '' : 'wrong', w); };
+    if (FAST || !moment(rv, chip, heard)) { SND('flip'); heard(0.4); }
+  }
+}
+// every route in turn, the longest first, then the shortest one, then who found it
+function moment(rv, chip, heard) {
+  const P = S.players, solo = S.mode === 'solo', key = momKey(), legs = n => T(n === 1 ? 'leg' : 'legs'), given = rv.rows.filter(r => !r.none && !r.gave && r.legs != null).sort((a, b) => b.legs - a.legs), top = rv.rows.filter(r => r.d === 0).map(r => r.p);
+  const lay = p => { const el = $(`#gmap .rtp[data-mp="${p}"]`); if (el) el.classList.add('on'); };
+  return MOMENT.run({
+    key, n: P.length, chip, col: p => pcol(P[p]), name: p => P[p].name,
+    ask: solo || given.length < 2 ? T('And here it is …') : T('{n} routes. Which one is the shortest?', { n: MOMENT.word(given.length) }),
+    first: () => { if (solo) lay(0); },
+    pre: solo ? [] : given.map(r => ({ p: r.p, big: String(r.legs), unit: legs(r.legs), f: () => lay(r.p) })),
+    ans: { line: T('The shortest route'), big: String(rv.best), unit: legs(rv.best) },
+    win: solo ? { ps: [0], line: given.length ? T(top.length ? 'You found the shortest route' : 'Your route') : T('no route'), big: given.length ? String(given[0].legs) : '', unit: given.length ? legs(given[0].legs) : '', f: () => heard(0) }
+      : { ps: top, line: top.length ? T(top.length > 1 ? '{a} have found the shortest route' : '{a} has found the shortest route', { a: MOMENT.list(top.map(p => P[p].name)) }) : T('Nobody found the shortest route.'), f: () => heard(0) },
+    done: () => { if (S && S.kind === 'route' && S.phase === 'reveal' && momKey() === key) renderGame(); },
+  });
 }
 function wireGame() {
   $('#game').onclick = e => {

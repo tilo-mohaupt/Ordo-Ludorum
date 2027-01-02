@@ -369,7 +369,7 @@ textarea#fbcfg{width:100%;min-height:130px;border-radius:10px;border:1.5px solid
 #game{padding-top:8px}.ctrl{padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom));min-height:0}.ctrl .who small{display:none}.ctrl .who{flex:1 1 90px}.ctrl .btn{min-height:42px}.players .pchip{padding-top:4px;padding-bottom:4px;min-height:0}.players{margin-bottom:8px}}
 /* table mode (lang.js makes everything else larger): room for the buttons beside the drawn card, chips wrap instead of cutting names */
 html.table .pchip{flex:1 1 255px;max-width:330px}
-@media(min-width:901px){html.table .stage:not(.fug):not(.quis){grid-template-columns:270px minmax(0,1fr)}html.table .deckcol .mc{--cw:min(200px,23.5vh)}html.table .deckcol{gap:8px}html.table .dside{gap:8px;max-width:270px}html.table .acts{max-width:270px}}
+@media(min-width:901px){html.table .stage:not(.fug):not(.quis):not(.fin){grid-template-columns:270px minmax(0,1fr)}html.table .deckcol .mc{--cw:min(200px,23.5vh)}html.table .deckcol{gap:8px}html.table .dside{gap:8px;max-width:270px}html.table .acts{max-width:270px}}
 
 /* design review, 1 Jan 2027, evening */
 /* nothing shows through behind the clock and the camera when a page scrolls */
@@ -447,6 +447,36 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 /* Ordo Temporum alone: the year button has the row to itself, so it keeps its long name */
 @media(max-width:600px){.stage.tmp .dside>.guess:only-child .wl,.stage.tmp .acts>.guess:only-child .wl{display:inline}.stage.tmp .dside>.guess:only-child .wk,.stage.tmp .acts>.guess:only-child .wk{display:none}}
 
+/* the reveal as a short moment (moment.js): the finished round is drawn, and this hides what isn't due yet */
+.mo-on .ctrl>:not(.mo){visibility:hidden}
+.mo-on .rrow[data-mp]:not(.on),.mo-on :is(.rkey,.rplay,.fact,.olist,.stage .hint){visibility:hidden}
+.mo-on:not(.mo-ans) :is(.bhead h3,.bhead .meta,.mapnote,.om .yplate,.om .omn,.rc-best){visibility:hidden}
+.mo-on .ov-lines line[data-mp]:not(.on),.mo-on .pin[data-mp]:not(.on) .kl,.mo-on .rtp[data-mp]:not(.on){opacity:0}
+.mo-on:not(.mo-ans) :is(.target,.ov-hint,.bestp){opacity:0}
+.mo-on .pin .mpin{animation:pindrop .34s cubic-bezier(.2,.9,.3,1.3) both;animation-delay:calc(var(--i,0)*110ms + 60ms)}
+.mo-on .pin.on .kl{transition:opacity .2s}.mo-on .rtp.on,.mo-ans .bestp{transition:opacity .25s} /* only when they appear: nothing may fade out at the start */
+.mo-ans .target{transition:opacity .15s}.mo-ans .rrow.on{animation:mrow .25s ease-out}
+.mo-on .pchip.mnew{animation:mtile .3s ease-out}
+@keyframes mrow{from{opacity:0;transform:translateY(6px)}}
+@keyframes mtile{40%{transform:scale(1.045)}}
+/* the stage is the bar at the bottom, so nothing covers the map and nothing jumps */
+.mo{position:absolute;inset:0;z-index:2;container-type:size;cursor:pointer;color:var(--ink)}
+.mf{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:4px 20px;flex-wrap:wrap;text-align:center;padding:6px max(16px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));animation:mpop .22s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes mpop{from{opacity:0;transform:scale(.94)}}
+.mq,.ml{font:var(--dw) calc(25px*var(--z,1))/1.12 var(--display);text-wrap:balance;overflow-wrap:anywhere}.ml.lg,.mq.lg{font-size:calc(21px*var(--z,1))}
+.mb{font:var(--nw) calc(34px*var(--z,1))/1 var(--num);font-variant-numeric:tabular-nums;letter-spacing:-.03em;white-space:nowrap}.mb small{font-size:.5em;letter-spacing:0;margin-left:.3em}
+.ms{font-weight:600;font-size:calc(15px*var(--z,1));line-height:1.25}.mn{font-weight:700;font-size:calc(17px*var(--z,1))}
+.mc1{display:inline-flex;align-items:center;gap:14px;background:var(--pc);color:var(--pt);border-radius:var(--rb);padding:7px 18px;max-width:100%}.mc1 .mn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mf.win{background:var(--pc);color:var(--pt);border-radius:var(--rb) var(--rb) 0 0;animation:mrise .32s cubic-bezier(.2,.9,.3,1)}.mf.win.tie{background:var(--ok);color:var(--okInk)}.mf.win.none{background:var(--panel);color:var(--ink)}
+@keyframes mrise{from{transform:translateY(60%);opacity:.2}}
+.mskip{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:calc(8px + env(safe-area-inset-bottom));font-size:13px;font-weight:600;color:var(--muted)}
+@container (min-height:112px) and (max-width:600px){
+  .mf{flex-direction:column;flex-wrap:nowrap;gap:7px}.mq,.ml{font-size:calc(29px*var(--z,1))}.ml.lg,.mq.lg{font-size:calc(23px*var(--z,1))}.mb{font-size:calc(50px*var(--z,1))}.ms{font-size:calc(16px*var(--z,1))}
+  .mc1{flex-direction:column;gap:3px;padding:9px 28px 10px}.mn{font-size:calc(17px*var(--z,1))}.mf.one .mb{font-size:calc(40px*var(--z,1))}.mf.one .mb+.ms{font-size:calc(14.5px*var(--z,1))}.mc1.txt .ms{font:var(--dw) calc(25px*var(--z,1))/1.1 var(--display);text-wrap:balance}.mc1.txt .ms.lg{font-size:calc(19px*var(--z,1))}.mc1:has(.mb+.ms){gap:1px;padding-block:7px 8px}.mc1:has(.mb+.ms) .mb{font-size:calc(36px*var(--z,1))}.mf.win{inset:-16px 0 0;border-radius:calc(var(--r)*1.3) calc(var(--r)*1.3) 0 0}
+  .mskip{right:0;left:0;text-align:center;bottom:max(7px,calc(env(safe-area-inset-bottom) - 2px))}.mf:not(.win){padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+}
+@container (max-width:600px) and (min-height:112px) and (max-height:150px){.mb{font-size:calc(42px*var(--z,1))}.mf.one .mb,.mc1:has(.mb+.ms) .mb{font-size:calc(30px*var(--z,1))}.mc1{padding:5px 22px 6px}.mc1.txt .ms{font-size:calc(21px*var(--z,1))}.mq,.ml{font-size:calc(25px*var(--z,1))}.ms{font-size:calc(14.5px*var(--z,1))}}
+@container (max-height:64px){.mq,.ml,.ml.lg,.mq.lg{font-size:calc(19px*var(--z,1))}.mb{font-size:calc(25px*var(--z,1))}.mc1{padding:4px 14px}.ms{font-size:calc(13.5px*var(--z,1))}.mn{font-size:calc(15px*var(--z,1))}.mskip{font-size:12px}}
 /* Quis Sum? – on top of the shared game.css (Ordo Temporum's styles).
    VOICE: game night at the kitchen table – a "Who am I?" card read out clue by clue, answers locked in face down.
    IDEA: a big person card with six clues from vague to obvious; beside it the board where you wait or answer.
@@ -719,6 +749,10 @@ window.I18N_DE = Object.assign(window.I18N_DE || {}, {
   'Was {a} right?': 'Hatte {a} recht?', 'Decide together.': 'Entscheidet gemeinsam.', 'Wrong': 'Falsch', 'Right': 'Richtig', 'Answer': 'Antworten', 'Reveal now': 'Jetzt aufdecken', '{a}, who am I?': '{a}, wer bin ich?',
   'I know it!': 'Ich weiß es!', '{a} knows it': '{a} weiß es', '{a} answers': '{a} antwortet', 'Show the answer': 'Auflösung zeigen', 'Next clue': 'Nächster Hinweis',
   'Answer now for {p} – or wait for another clue.': 'Jetzt antworten für {p} – oder auf einen weiteren Hinweis warten.',
+  // the moment of the reveal
+  'Tap to skip': 'Tippen zum Überspringen', 'Two': 'Zwei', 'Three': 'Drei', 'Four': 'Vier', 'Five': 'Fünf', 'Six': 'Sechs',
+  '{n} answers. Who knew it?': '{n} Antworten. Wer hat’s gewusst?', 'And the answer is …': 'Und die Antwort ist …', 'Nobody answered.': 'Niemand hat geantwortet.', 'You knew it': 'Du hast es gewusst',
+  '{a} knew it': '{a} hat’s gewusst', '{a} got it right': '{a} haben’s gewusst', '{a} knew it first': '{a} hat’s zuerst gewusst', 'point': 'Punkt',
   'Right with {n} – {p}.': 'Richtig mit {n} – {p}.', 'Not this time.': 'Diesmal nicht.', 'Nobody got it.': 'Niemand wusste es.', '{a} got it – {p}.': '{a} wusste es – {p}.', '{a} got it.': '{a} wussten es.',
   // sheets
   'Pass to {a}': 'Weiter an {a}', 'I’m {a} – show me': 'Ich bin {a} – zeig es mir',
@@ -1264,6 +1298,88 @@ const targetOf = st => st.mode === 'solo' ? st.tSolo : st.tClue;
 const playable = g => !!(g && g.v === 1 && g.dv === DV && MODES[g.mode]);
 
 /* ---------- state ---------- */
+/* ---------- the reveal as a short moment ----------
+   First what everybody guessed, then the answer, then how good the guesses were (the worst first), then the winner in their colour:
+   about three seconds, and one tap ends it. Shared by Ubi Est?, Ordo Locorum, Ordo Finium, Ordo Fugae (route race) and Quis Sum?.
+   The game draws the finished round as always and then calls run(); CSS (moment.css) hides what isn't due yet, done() draws the round again.
+     key    one per round                     root   #game
+     ask    the line at the start             chip   (p, before) => a player's tile, before or after this round
+     pre    steps before the answer           ans    { line, big, unit, sub, f }
+     rows   steps after it (worst first)      win    { line, big, unit, sub, ps } – ps: the winners, [] = nobody
+     a step: { p, big, unit, sub, f }         p = player number; f = what else happens then */
+const MOMENT = (() => {
+  let on = null, timers = [], swallow = -1e4, down = null;
+  const root = () => document.querySelector('#game'), slow = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clampMs = (all, n, lo, hi) => Math.min(hi, Math.max(lo, all / Math.max(1, n)));
+  const unitOf = (big, unit) => big ? `<b class="mb">${esc(big)}${unit ? `<small>${esc(unit)}</small>` : ''}</b>` : '';
+  const line = (s, cls = 'ml') => s ? `<span class="${cls}${s.length > 30 ? ' lg' : ''}">${esc(s)}</span>` : '';
+  function face(html, cls = '', style = '') {
+    const m = document.querySelector('#gMo'); if (!m) return;
+    m.innerHTML = `<div class="mf ${cls}" style="${style}">${html}</div>${cls.includes('win') ? '' : `<span class="mskip">${esc(L18.t('Tap to skip'))}</span>`}`;
+    fit(m);
+  }
+  // long names on a small bar: everything gets smaller until it fits; the hint makes way
+  function fit(m) {
+    const f = m.firstElementChild, sk = m.querySelector('.mskip'), cs = getComputedStyle(f), px = k => parseFloat(cs[k]) || 0, kids = () => [...f.children].map(e => e.getBoundingClientRect());
+    const over = () => { const b = f.getBoundingClientRect(), K = kids(); return K.some(q => q.top < b.top + 5 || q.bottom > b.bottom - px('paddingBottom') + 1 || q.left < b.left + 8 || q.right > b.right - 8) || [...f.querySelectorAll('.ml,.mq,.ms,.mb')].some(e => e.scrollWidth > e.clientWidth + 1 && e.clientWidth > 0); };
+    f.style.animation = 'none';      // measured at its full size, not while it grows
+    for (let z = 1; z > 0.58 && over(); z -= 0.06) f.style.setProperty('--z', (z - 0.06).toFixed(2));
+    if (sk) { const s = sk.getBoundingClientRect(); if (kids().some(q => q.left < s.right + 6 && q.right > s.left - 6 && q.top < s.bottom - 2 && q.bottom > s.top + 2)) sk.remove(); }
+    f.style.animation = '';
+  }
+  const tile = (p, before) => { const el = document.querySelector(`#game .pchip[data-peek="${p}"]`); if (!el) return; el.outerHTML = on.chip(p, before); if (!before) { const e = document.querySelector(`#game .pchip[data-peek="${p}"]`); if (e) e.classList.add('mnew'); } };
+  // a player's result appears: tile, row in the list, pin label and line to the answer
+  function show(p) {
+    if (on.shown.has(p)) return; on.shown.add(p); tile(p, false);
+    document.querySelectorAll(`#game [data-mp="${p}"]`).forEach(el => { el.classList.add('on'); if (el.tagName === 'line') grow(el); });
+  }
+  function grow(l) {
+    const [x1, y1, x2, y2] = ['x1', 'y1', 'x2', 'y2'].map(k => +l.getAttribute(k)), t0 = performance.now(), d = on.one * 0.7;
+    const f = t => { const q = Math.min(1, Math.max(0, (t - t0) / d)), e = 1 - (1 - q) ** 3; l.setAttribute('x2', x1 + (x2 - x1) * e); l.setAttribute('y2', y1 + (y2 - y1) * e); if (q < 1 && l.isConnected) requestAnimationFrame(f); };
+    f(t0);
+  }
+  const step = s => { const c = on.col(s.p); face(`<span class="mc1${s.big ? '' : ' txt'}">${line(on.name(s.p), 'mn')}${unitOf(s.big, s.unit)}${line(s.sub, 'ms')}</span>`, 'one', `--pc:${c.c};--pt:${c.t}`); };
+  const soon = v => document.querySelectorAll('#game .results').forEach(r => r.classList.toggle('soon', v));      // the list of results takes its room only from the answer on
+  function run(o) {
+    if (slow || !document.querySelector('#gCtrl')) return false;
+    stop(); on = Object.assign({ shown: new Set(), pre: [], rows: [] }, o);
+    const n = on.n, solo = n === 1, before = clampMs(1800, on.pre.length, 340, 640); on.one = clampMs(1500, on.rows.length, 300, 560);
+    const g = root(); g.classList.add('mo-on'); g.classList.remove('mo-ans'); soon(true);
+    document.querySelector('#gCtrl').insertAdjacentHTML('beforeend', '<div class="mo" id="gMo" translate="no" aria-hidden="true"></div>');
+    for (let p = 0; p < n; p++) tile(p, true);
+    face(line(on.ask, 'mq'));
+    let t = solo ? 650 : 950; const at = (ms, f) => { timers.push(setTimeout(() => { if (on) f(); }, ms)); };
+    if (on.first) on.first();
+    for (const s of on.pre) { at(t, () => { step(s); if (s.f) s.f(); }); t += before; }
+    at(t, () => { const a = on.ans; g.classList.add('mo-ans'); soon(false); SND('flip'); face(line(a.line) + unitOf(a.big, a.unit) + line(a.sub, 'ms'), 'ans'); if (a.f) a.f(); }); t += solo ? 700 : 850;
+    for (const s of on.rows) { at(t, () => { step(s); show(s.p); if (s.f) s.f(); }); t += on.one; }
+    at(t, () => {
+      const w = on.win, c = w.ps.length === 1 ? on.col(w.ps[0]) : null; for (let p = 0; p < n; p++) show(p);
+      face(line(w.line) + unitOf(w.big, w.unit) + line(w.sub, 'ms'), `win ${c ? '' : w.ps.length ? 'tie' : 'none'}`, c ? `--pc:${c.c};--pt:${c.t}` : '');
+      on.said = true; if (w.f) w.f();
+    }); t += solo ? 1300 : 1700;
+    at(t, end);
+    return true;
+  }
+  // over without drawing: another round has begun, or the game was left
+  function stop() { timers.forEach(clearTimeout); timers = []; if (!on) return; on = null; const g = root(); if (g) g.classList.remove('mo-on', 'mo-ans'); const m = document.querySelector('#gMo'); if (m) m.remove(); }
+  function end() { const d = on; if (!d) return; stop(); if (!d.said && d.win.f) d.win.f(); d.done(); }
+  const live = () => { if (on && (!root() || root().hidden)) stop(); return !!on; };      // the game can end meanwhile (online)
+  // one tap anywhere ends it and does nothing else; only the menu, the top bar and an open sheet get their tap
+  const through = t => !!(t && t.closest && t.closest('header,#mBtn,#ov'));
+  addEventListener('pointerdown', e => { down = live() && !down ? { id: e.pointerId, x: e.clientX, y: e.clientY } : null; }, true);
+  addEventListener('pointerup', e => { const d = down; down = null; if (!on || !d || d.id !== e.pointerId || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 12) return; if (!through(e.target)) swallow = e.timeStamp; end(); }, true);
+  addEventListener('click', e => {
+    if (e.detail === 0 && live()) { const t = through(e.target); end(); if (t) return; e.stopImmediatePropagation(); e.preventDefault(); return; }      // keyboard or a screen reader
+    if (e.timeStamp - swallow < 400 && !through(e.target)) { e.stopImmediatePropagation(); e.preventDefault(); }
+  }, true);
+  addEventListener('keydown', e => { if (live() && ['Enter', ' ', 'Escape'].includes(e.key) && !through(e.target)) { e.preventDefault(); e.stopImmediatePropagation(); end(); } }, true);
+  const list = l => l.length < 2 ? String(l[0] ?? '') : `${l.slice(0, -1).join(', ')} ${L18.t('and')} ${l[l.length - 1]}`;      // “Ana, Ben and Chloé”
+  const word = n => L18.t(['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'][n]);
+  window.__momFit = fit;      // for the test
+  return { list, word, run, stop, end, get on() { return !!on; }, busy(key) { if (!on) return false; if (on.key === key) return true; stop(); return false; } };
+})();
+
 let S = null;                 // the game – the host's device (or this device offline) owns it
 let ONLINE = null;            // { code, host, me, net, subs, ... }
 const UI = { revKey: null, dealKey: null, lvlKey: null, confirm: null, gid: null, seen: {} };
@@ -1725,7 +1841,9 @@ function localTodo() {
 // a cover is needed when someone else on this device could see a secret answer
 const needCover = () => S.mode === 'clue' && localHumans().length > 1;
 
+const momKey = () => `${S.gid}:${S.round}`;
 function renderGame() {
+  if (MOMENT.busy(S.phase === 'reveal' ? momKey() : null)) return;
   ensureLayout();
   const P = S.players, rv = S.phase === 'reveal' ? S.res : null, todo = localTodo();
   const revKey = rv ? `${rv.card}:${S.round}` : null, animRev = rv && UI.revKey !== revKey;
@@ -1734,17 +1852,18 @@ function renderGame() {
   const judging = S.phase === 'judge';
 
   // players
-  $('#gPbar').innerHTML = P.map((p, i) => {
-    const st = chipStatus(i);
+  const chip = (i, before) => {      // before: as it was before this card (for the moment of the reveal)
+    const late = rv && before, p = late ? Object.assign({}, P[i], { pts: P[i].pts - (rv.rows[i].ok ? rv.rows[i].pts : 0) }) : P[i], st = late ? (rv.rows[i].none ? '' : `<span class="st ok">${ic('check', 14, 2.8)}</span>`) : chipStatus(i);
     const cnt = `${p.pts}<small>${S.mode === 'solo' ? ` / ${S.round * CLUES}` : ''}</small>`;
     const now = !rv && judging && S.say.p === i;
-    return `<button class="pchip ${now ? 'now' : ''} ${rv && rv.won.includes(i) ? 'won' : ''} ${!rv && S.out.includes(i) ? 'done' : ''}" data-peek="${i}" style="--pc:${pcol(p).c}" aria-label="${esc(p.name)}">${swHTML(p)}<span class="nm"><span translate="no">${esc(p.name)}</span>${pTag(p) ? `<small>${pTag(p)}</small>` : ''}</span><span class="cnt">${cnt}</span>${st}</button>`;
-  }).join('');
+    return `<button class="pchip ${now ? 'now' : ''} ${rv && !before && rv.won.includes(i) ? 'won' : ''} ${!rv && S.out.includes(i) ? 'done' : ''}" data-peek="${i}" style="--pc:${pcol(p).c};--pt:${pcol(p).t}" aria-label="${esc(p.name)}">${swHTML(p)}<span class="nm"><span translate="no">${esc(p.name)}</span>${pTag(p) ? `<small>${pTag(p)}</small>` : ''}</span><span class="cnt">${cnt}</span>${st}</button>`;
+  };
+  $('#gPbar').innerHTML = P.map((_, i) => chip(i)).join('');
 
   // the person card
   const showName = !!rv || judging;
-  $('#gCard').innerHTML = qcHTML(S.card, { lvl: S.lvl, rv: showName, pts: true, newAt, cls: (animDeal ? 'drawn' : '') + (animRev ? ' flipin' : '') })
-    + `<p class="left">${esc(cardCountTxt())}</p>`;
+  const cardHTML = (name, cls) => qcHTML(S.card, { lvl: S.lvl, rv: name, pts: true, newAt, cls }) + `<p class="left">${esc(cardCountTxt())}</p>`;
+  $('#gCard').innerHTML = cardHTML(showName, (animDeal ? 'drawn' : '') + (animRev ? ' flipin' : ''));
 
   // board
   $('#gHead').innerHTML = boardHead();
@@ -1756,7 +1875,26 @@ function renderGame() {
 
   if (newAt !== null && UI.lvlKey) SND('flip');
   UI.dealKey = dealKey; UI.lvlKey = lvlKey;
-  if (animRev) { UI.revKey = revKey; announce(); SND('flip'); if (P.some((_, p) => person(p))) SND(rv.won.some(person) ? 'right' : 'wrong', 0.45); }
+  if (animRev) {
+    UI.revKey = revKey;
+    const heard = w => { announce(); if (P.some((_, p) => person(p))) SND(rv.won.some(person) ? 'right' : 'wrong', w); };
+    if (FAST || rv.rows.some(r => r.said) || !moment(rv, chip, heard, cardHTML)) { SND('flip'); heard(0.45); }      // said aloud: everybody has seen the answer already
+  }
+}
+// every answer in turn, the wrong ones first, then the person, then who knew it
+function moment(rv, chip, heard, cardHTML) {
+  const P = S.players, c = PEOPLE[rv.card], solo = S.mode === 'solo', key = momKey(), given = rv.rows.filter(r => !r.none).sort((a, b) => (a.ok ? 1 : 0) - (b.ok ? 1 : 0) || a.pts - b.pts), best = Math.max(0, ...rv.rows.filter(r => r.ok).map(r => r.pts)), top = rv.rows.filter(r => r.ok && r.pts === best).map(r => r.p);
+  const unit = n => T(n === 1 ? 'point' : 'points');
+  return MOMENT.run({
+    key, n: P.length, chip, col: p => pcol(P[p]), name: p => P[p].name,
+    ask: !given.length ? T('Nobody answered.') : solo || given.length < 2 ? T('And the answer is …') : T('{n} answers. Who knew it?', { n: MOMENT.word(given.length) }),
+    first: () => { $('#gCard').innerHTML = cardHTML(false, ''); },
+    pre: given.map(r => ({ p: r.p, sub: pN(PEOPLE[r.id]) })),
+    ans: { line: pN(c), sub: lifeTxt(c), f: () => { $('#gCard').innerHTML = cardHTML(true, 'flipin'); } },
+    win: top.length ? { ps: top, line: solo ? T('You knew it') : T(top.length > 1 ? '{a} got it right' : rv.won.length > 1 ? '{a} knew it first' : '{a} knew it', { a: MOMENT.list(top.map(p => P[p].name)) }), big: '+' + best, unit: unit(best), f: () => heard(0) }
+      : { ps: [], line: T(solo ? 'Not this time.' : 'Nobody got it.'), f: () => heard(0) },
+    done: () => { if (S && S.phase === 'reveal' && momKey() === key) renderGame(); },
+  });
 }
 const cardCountTxt = () => T('Card {n} of {t}', { n: S.round, t: S.target });
 function chipStatus(i) {
@@ -1770,7 +1908,7 @@ function boardHead() {
   if (S.phase === 'judge') return `<h3>${esc(T('Check the answer'))}</h3>`;
   return `<h3>${esc(T('Clue {a} of {b}', { a: S.lvl, b: CLUES }))}</h3><span class="meta">${esc(T('A right answer now scores {n}', { n: ptsTxt(ptsAt(S.lvl)) }))}</span>`;
 }
-const row = (p, sub, right = '', cls = '') => `<div class="rrow ${cls}" style="--pc:${pcol(S.players[p]).c}">${swHTML(S.players[p])}<span class="nm" translate="no">${nm(p)}${sub ? `<small>${sub}</small>` : ''}</span>${right}</div>`;
+const row = (p, sub, right = '', cls = '') => `<div class="rrow ${cls}" data-mp="${p}" style="--pc:${pcol(S.players[p]).c}">${swHTML(S.players[p])}<span class="nm" translate="no">${nm(p)}${sub ? `<small>${sub}</small>` : ''}</span>${right}</div>`;
 function boardBody(todo) {
   const P = S.players;
   if (S.phase === 'reveal') return resultsHTML();
