@@ -902,6 +902,7 @@ window.I18N_DE = Object.assign(window.I18N_DE || {}, {
   'Continents': 'Kontinente',
   'All places': 'Alle Orte',
   'Only {n:d} places – choose more categories or continents.': 'Nur {n} Orte – wähle mehr Kategorien oder Kontinente.',
+  'Choose at least one category.': 'Wähle mindestens eine Kategorie.',
   'Only 1 place – choose more categories or continents.': 'Nur 1 Ort – wähle mehr Kategorien oder Kontinente.',
   'You need at least two players.': 'Ihr braucht mindestens zwei Spieler.',
   '{n:d} places – they may run out before the limit.': '{n} Orte – sie könnten vor dem Limit ausgehen.',
@@ -1607,7 +1608,7 @@ const LV = { cpu1: { n: 'Easy', km: 1400 }, cpu2: { n: 'Medium', km: 700 }, cpu3
 const LIMITS = { limit: [2000, 5000, 15000, 0], solo: [2000, 5000, 15000] }, TIMES = [[0, 'No clock'], [30, '30 seconds'], [10, '10 seconds']];      // limit 0: play until you stop
 const ALLC = CATS.map(c => c.k), ALLR = REGS.map(r => r.k);
 const setup = Object.assign({ mode: 'limit', n: 3, names: ['', '', '', '', '', ''], types: ['h', 'h', 'cpu2', 'cpu2', 'cpu2', 'cpu2'], cats: ALLC, regs: ALLR, diff: 2, lim: 5000, limSolo: 5000, time: 0 }, store.get('ubi-setup') || {});
-setup.cats = ALLC.filter(k => (setup.cats || []).includes(k)); if (!setup.cats.length) setup.cats = ALLC.slice();
+{ const had = (setup.cats || []).length; setup.cats = ALLC.filter(k => (setup.cats || []).includes(k)); if (had && !setup.cats.length) setup.cats = ALLC.slice(); }      // none chosen stays none
 setup.regs = ALLR.filter(k => (setup.regs || []).includes(k)); if (!setup.regs.length) setup.regs = ALLR.slice();
 if (!LIMITS[setup.mode]) setup.mode = 'limit';
 if (!LIMITS.limit.includes(setup.lim)) setup.lim = 5000;
@@ -2142,7 +2143,7 @@ function renderSetup() {
   const maxLocal = Math.max(1, 6 - rem.length);
   if (ONLINE) setup.n = Math.min(Math.max(1, setup.n), maxLocal); else if (!solo) setup.n = Math.min(6, Math.max(2, setup.n));
   const pool = poolOf(setup), nP = solo ? 1 : setup.n + rem.length, target = targetOf(setup);
-  const tooFew = pool.length < 5, small = !tooFew && pool.length < 20;
+  const none = !setup.cats.length, tooFew = pool.length < 5, small = !tooFew && pool.length < 20;
   const noHuman = !solo && setup.types.slice(0, setup.n).filter(t => t === 'h').length + rem.length === 0, alone = !solo && nP < 2;
   const count = (key, v) => PL.filter(c => fits(c, Object.assign({}, setup, { [key]: [v] }))).length;
   const modes = [['limit', 'Kilometre limit', 'The kilometres you’re off add up. Over the limit you’re out – the last one in wins.'], ['solo', 'Solo practice', 'Just you and the map. How many places can you find before the limit?']].filter(m => !(ONLINE && m[0] === 'solo'));
@@ -2173,7 +2174,7 @@ function renderSetup() {
         <p class="lbl">Difficulty</p><div class="seg" id="dSeg">${DIFFS.map(([k, n]) => `<button data-diff="${k}" aria-pressed="${setup.diff === k}">${n}</button>`).join('')}</div></section>
       <section id="phSec" hidden><p class="lbl">Photos</p><p class="hint" id="phStat"></p><button class="btn ghost" id="phGo"></button></section>
     </div>
-    <div class="wnav"><span class="wwarn ${tooFew || noHuman || alone ? 'bad' : ''}">${tooFew ? `Only ${pool.length} ${pool.length === 1 ? 'place' : 'places'} – choose more categories or continents.` : noHuman ? 'At least one player has to be a person.' : alone ? 'You need at least two players.' : small ? `${num(pool.length)} places – they may run out before the limit.` : `${num(pool.length)} places in the deck`}</span>
+    <div class="wnav"><span class="wwarn ${tooFew || noHuman || alone ? 'bad' : ''}">${none ? 'Choose at least one category.' : tooFew ? `Only ${pool.length} ${pool.length === 1 ? 'place' : 'places'} – choose more categories or continents.` : noHuman ? 'At least one player has to be a person.' : alone ? 'You need at least two players.' : small ? `${num(pool.length)} places – they may run out before the limit.` : `${num(pool.length)} places in the deck`}</span>
       <button class="btn ghost" id="sBack">Back</button><button class="btn" id="sGo" ${tooFew || noHuman || alone ? 'disabled' : ''}>${solo ? 'Start practice' : 'Start game'}</button></div>`;
   wireSetup(); dupHint(); photoStat();
   olLobbyPush();
@@ -2188,8 +2189,8 @@ function wireSetup() {
     const d = b.dataset;
     if (d.mode) setup.mode = d.mode;
     else if (d.n) setup.n = +d.n;
-    else if (d.cat) setup.cats = flip(setup.cats, ALLC, d.cat);
-    else if (d.grp) { const G = CATS.filter(c => !!c.r === (d.grp === 'r')).map(c => c.k), all = G.every(k => setup.cats.includes(k)), rest = setup.cats.filter(k => !G.includes(k)); const nx = all ? (rest.length ? rest : ALLC.filter(k => !G.includes(k))) : ALLC.filter(k => G.includes(k) || rest.includes(k)); setup.cats = nx; }
+    else if (d.cat) setup.cats = ALLC.filter(k => setup.cats.includes(k) !== (k === d.cat));
+    else if (d.grp) { const G = CATS.filter(c => !!c.r === (d.grp === 'r')).map(c => c.k), all = G.every(k => setup.cats.includes(k)), rest = setup.cats.filter(k => !G.includes(k)); setup.cats = all ? rest : ALLC.filter(k => G.includes(k) || rest.includes(k)); }      // “None” leaves the other group alone, also when it is empty
     else if (d.reg) setup.regs = flip(setup.regs, ALLR, d.reg);
     else if (d.diff) setup.diff = +d.diff;
     else if (d.t) { if (setup.mode === 'solo') setup.limSolo = +d.t; else setup.lim = +d.t; }
@@ -2220,7 +2221,7 @@ async function photoStat() {
   try { have = new Set((await (await caches.open(PHOTOS)).keys()).map(r => r.url)); } catch (e) { return; }
   const st = $('#phStat'), go = $('#phGo'); if (!st || !go) return;
   const n = urls.filter(u => have.has(new URL(u).href)).length;
-  sec.hidden = false;
+  sec.hidden = !urls.length && !PH.busy;
   st.textContent = PH.busy ? `Saving photos: ${num(PH.n)} of ${num(PH.all)}` : n === urls.length ? `All ${num(n)} photos of these places are saved on this device.` : `The photos come from Wikimedia Commons and are saved on this device once you have seen them: ${num(n)} of ${num(urls.length)}.${PH.bad ? ' Some didn’t load – try again later.' : ''}`;
   go.hidden = !PH.busy && n === urls.length; go.textContent = PH.busy ? 'Stop' : 'Save all for playing offline';
 }
